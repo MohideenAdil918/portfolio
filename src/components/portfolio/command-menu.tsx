@@ -48,7 +48,11 @@ export function CommandMenu() {
 
   const go = useCallback((id: string) => {
     setOpen(false);
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+    if (id.startsWith("#")) {
+      document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.open(id, "_blank", "noopener,noreferrer");
+    }
   }, []);
 
   const copyEmail = useCallback(() => {

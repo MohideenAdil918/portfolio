@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, Mail } from "lucide-react";
-import { contactIntro, profile, socials } from "@/lib/data";
+import { Check, Copy, Mail, ArrowUpRight } from "lucide-react";
+import { contactIntro, footerColumns, profile, socials } from "@/lib/data";
 import { EASE } from "./motion-primitives";
 
 /* ------------------------------------------------------------------ */
-/*  CONTACT CTA — big statement + copy-email interaction + social      */
-/*  pills, in the parthh.in monochrome system.                         */
+/*  CONTACT CTA — big statement + copy-email interaction + socials.    */
+/*  FOOTER — giant Clash Display headline with inline avatar bubbles,  */
+/*  a white rounded link-card with columns, and a copyright bar with   */
+/*  brand-colored social hover states.                                 */
 /* ------------------------------------------------------------------ */
 
 const socialPaths: Record<string, string> = {
@@ -82,10 +84,7 @@ export function Contact() {
           transition={{ duration: 0.7, ease: EASE, delay: 0.28 }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
-          <a
-            href={`mailto:${profile.email}`}
-            className="x-pill group"
-          >
+          <a href={`mailto:${profile.email}`} className="x-pill group">
             <span aria-hidden="true" className="x-pill-spin absolute inset-[-200%]" />
             <span aria-hidden="true" className="absolute inset-px rounded-full bg-white dark:bg-neutral-950" />
             <span className="relative z-10 inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold text-neutral-900 dark:text-white">
@@ -121,7 +120,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label={s.label}
-              className="group flex h-11 w-11 items-center justify-center rounded-full bg-white dark:bg-[#111] ring-1 ring-black/10 dark:ring-white/10 shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.8)] dark:shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-110 hover:ring-black/25 dark:hover:ring-white/30"
+              className="group flex h-11 w-11 items-center justify-center rounded-full bg-white dark:bg-[#111113] ring-1 ring-black/10 dark:ring-white/10 shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.8)] dark:shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-110 hover:ring-black/25 dark:hover:ring-white/30"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -139,67 +138,131 @@ export function Contact() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  FOOTER — parthh.in style: quiet strip with brand, quick links and  */
-/*  a built-with line.                                                 */
+/*  FOOTER                                                             */
 /* ------------------------------------------------------------------ */
 
-export function Footer() {
+function AvatarBubble({ className = "" }: { className?: string }) {
   return (
-    <footer className="w-full bg-neutral-100 dark:bg-black pt-12 md:pt-16 pb-8 px-4 md:px-10 border-t border-black/5 dark:border-neutral-900 transition-colors duration-500">
-      <div className="wrap">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10">
-          <div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-bold tracking-widest">
-              {profile.firstName.slice(0, 2).toUpperCase()}
-            </span>
-            <p className="mt-4 max-w-xs t-sm text-neutral-500 dark:text-neutral-400">
-              {profile.bio}
-            </p>
-          </div>
+    <span
+      aria-hidden="true"
+      className={`relative rounded-full overflow-hidden bg-gradient-to-br from-tangerine via-magenta to-electric shrink-0 ${className}`}
+    >
+      <span className="absolute inset-0 flex items-center justify-center text-white font-black">
+        {profile.firstName.slice(0, 2).toUpperCase()}
+      </span>
+    </span>
+  );
+}
 
-          <nav aria-label="Footer" className="flex gap-14">
-            <div>
-              <p className="t-micro text-neutral-400 dark:text-neutral-500 mb-3">Pages</p>
-              <ul className="space-y-2">
-                {["#top", "#work", "#skills", "#contact"].map((h, i) => (
-                  <li key={h}>
-                    <a
-                      href={h}
-                      className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                    >
-                      {["Home", "Work", "Skills", "Contact"][i]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+function FooterLink({ label, href }: { label: string; href: string }) {
+  return (
+    <a
+      href={href}
+      {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+      className="group flex items-center gap-2 w-fit"
+    >
+      <span className="relative inline-block text-sm md:text-base text-neutral-600 dark:text-white tracking-wide font-fjalla">
+        {label}
+        <span
+          aria-hidden="true"
+          className="absolute left-0 bottom-0 w-full h-[1px] bg-black dark:bg-white origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+        />
+      </span>
+      <ArrowUpRight className="w-3 h-3 text-neutral-900 dark:text-white opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
+    </a>
+  );
+}
+
+export function Footer() {
+  const initials = profile.firstName.slice(0, 2).toUpperCase();
+  return (
+    <footer className="w-full bg-neutral-100 dark:bg-black pt-10 md:pt-20 pb-6 md:pb-10 px-4 md:px-10 border-t border-black/5 dark:border-neutral-900 transition-colors duration-500">
+      <div className="mx-auto max-w-[1400px]">
+        {/* giant headline row */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-2 md:gap-10 mb-12 md:mb-32">
+          <div className="flex flex-col gap-4 md:gap-8 flex-1">
+            <div className="flex items-center gap-4 -ml-1 w-fit">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-bold tracking-widest">
+                {initials}
+              </span>
+              <span className="text-sm font-fjalla tracking-wide text-neutral-500 uppercase">
+                {profile.name}
+              </span>
             </div>
-            <div>
-              <p className="t-micro text-neutral-400 dark:text-neutral-500 mb-3">Socials</p>
-              <ul className="space-y-2">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                    >
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
+            <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium text-neutral-900 dark:text-white tracking-tight leading-[0.9] font-clash">
+              Let&apos;s build{" "}
+              <AvatarBubble className="inline-block align-baseline w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 border-2 border-white dark:border-transparent shadow-lg dark:shadow-none -mb-1 md:-mb-2" />{" "}
+              <span className="font-nyght italic font-medium text-colorfull animate-gradient-x">
+                {contactIntro.headingAccent}
+              </span>
+            </h2>
+          </div>
+          <div className="flex-shrink-0 hidden md:flex justify-end pb-2">
+            <AvatarBubble className="w-[200px] h-[200px]" />
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-black/5 dark:border-neutral-900 pt-6">
-          <p className="font-geist-mono text-[11px] text-neutral-500 dark:text-neutral-500">
-            © {new Date().getFullYear()} {profile.name} — All rights reserved.
+        {/* white link card */}
+        <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl py-6 px-4 md:py-10 md:px-10 mb-10 md:mb-20 shadow-sm dark:shadow-none transition-colors duration-500">
+          <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-16">
+            <div className="flex flex-col gap-6 max-w-lg">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-[10px] font-bold tracking-widest">
+                  {initials}
+                </span>
+                <span className="text-base font-outfit font-semibold text-neutral-900 dark:text-white">
+                  {profile.name}
+                </span>
+              </div>
+              <p className="text-neutral-500 dark:text-neutral-400 text-sm md:text-base leading-relaxed font-fjalla max-w-md">
+                {profile.bio}
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-3 lg:gap-x-12 w-full lg:w-auto">
+              {footerColumns.map((col) => (
+                <div key={col.title} className="flex flex-col gap-4">
+                  <p className="text-neutral-400 dark:text-neutral-500 font-medium mb-2 font-outfit text-sm">
+                    {col.title}
+                  </p>
+                  <div className="flex flex-col gap-3">
+                    {col.links.map((l) => (
+                      <FooterLink key={l.label} label={l.label} href={l.href} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+            <p className="text-[10px] text-neutral-400 dark:text-neutral-500 leading-relaxed font-outfit">
+              This portfolio is a personal demo — the sample projects, honors and testimonials
+              show the structure. Swap in your own story from{" "}
+              <span className="font-geist-mono">src/lib/data.ts</span>.
+            </p>
+          </div>
+        </div>
+
+        {/* bottom bar */}
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-black/5 dark:border-neutral-900 transition-colors duration-500">
+          <p className="text-neutral-500 text-sm font-fjalla tracking-wide uppercase">
+            © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
-          <p className="font-geist-mono text-[11px] text-neutral-500 dark:text-neutral-500">
-            Built with Next.js, Tailwind & Motion
-          </p>
+          <div className="flex items-center gap-4">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.label}
+                className={`text-neutral-500 transition-colors duration-300 ${s.hover}`}
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                  <path d={socialPaths[s.icon]} />
+                </svg>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
