@@ -1,0 +1,262 @@
+   440→                          <h3> .text-2xl lg:text-3xl font-bold text-neutral-900 dark:text-white font-outfit leading-tight
+   441→                            "Rune"
+   442→                          <p> .my-3 text-sm lg:text-base font-light text-neutral-600 dark:text-gray-300 font-outfit leading-relaxed max-w-prose
+   443→                            "🚀 Rune is your all-in-one productivity toolkit featuring 145+ powerful tools for learning, creating, and working smarter. From text & writing tools, PDF managem"
+   444→                          <ul> .mt-2 lg:mt-4 flex flex-col gap-y-2 text-sm lg:text-base text-neutral-600 dark:text-gray-200/85
+   445→                            <li> .flex items-start text-sm font-outfit
+   446→                              <svg> .mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black fill-red-600 text-red-400 bg-red-600/20
+   447→                                <path>
+   448→                              <span> .leading-tight
+   449→                                "145+ free tools including text editors, PDF converters, and image processors"
+   450→                            <li> .flex items-start text-sm font-outfit
+   451→                              <svg> .mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black fill-red-600 text-red-400 bg-red-600/20
+   452→                                <path>
+   453→                              <span> .leading-tight
+   454→                                "AI-powered tools for writing, summarizing, and content creation"
+   455→                            <li> .flex items-start text-sm font-outfit
+   456→                              <svg> .mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black fill-red-600 text-red-400 bg-red-600/20
+   457→                                <path>
+   458→                              <span> .leading-tight
+   459→                                "Developer utilities with JSON formatter, regex tester, and code tools"
+   460→                          <div> .mt-6 lg:mt-8 flex flex-wrap gap-2 lg:gap-3 text-xs lg:text-sm
+   461→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   462→                              <span> .relative h-4 w-4 shrink-0
+   463→                                <img> .h-4 w-4 object-contain dark:hidden src=/icons/React_light.svg alt=''
+   464→                                <img> .hidden h-4 w-4 object-contain dark:block src=/icons/React_dark.svg alt=''
+   465→                              <span> .text-sm
+   466→                                "React"
+   467→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   468→                              <img> .h-4 w-4 object-contain  src=/icons/typescript.svg alt=''
+   469→                              <span> .text-sm
+   470→                                "TypeScript"
+   471→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   472→                              <img> .h-4 w-4 object-contain invert dark:invert-0 src=/icons/nextjs_icon_dark.svg alt=''
+   473→                              <span> .text-sm
+   474→                                "Next.js"
+   475→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   476→                              <img> .h-4 w-4 object-contain  src=/icons/tailwindcss.svg alt=''
+   477→                              <span> .text-sm
+   478→                                "Tailwind CSS"
+   479→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   480→                              <img> .h-4 w-4 object-contain dark:invert src=/icons/RuneLogo.svg alt=''
+   481→                              <span> .text-sm
+   482→                                "RuneAI"
+   483→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   484→                              <span> .relative h-4 w-4 shrink-0
+   485→                                <img> .h-4 w-4 object-contain dark:hidden src=/icons/framer_light.svg alt=''
+   486→                                <img> .hidden h-4 w-4 object-contain dark:block src=/icons/framer_dark.svg alt=''
+   487→                              <span> .text-sm
+   488→                                "Framer Motion"
+   489→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   490→                              <img> .h-4 w-4 object-contain  src=/icons/nodejs.svg alt=''
+   491→                              <span> .text-sm
+   492→                                "Node.js"
+   493→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   494→                              <span> .relative h-4 w-4 shrink-0
+   495→                                <img> .h-4 w-4 object-contain dark:hidden src=/icons/Vercel_light.svg alt=''
+   496→                                <img> .hidden h-4 w-4 object-contain dark:block src=/icons/Vercel_dark.svg alt=''
+   497→                              <span> .text-sm
+   498→                                "Vercel"
+   499→                <div> .right-container flex flex-col gap-8 sm:gap-10 lg:gap-y-24 w-full lg:flex-1 lg:min-w-0
+   500→                  <div> .project-card w-full lg:project-card-animate
+   501→                    <div> .flex flex-col w-full lg:max-w-[865px]
+   502→                      <a href=https://rune.codes> .project-frame group relative block w-full lg:max-w-[865px] lg:h-auto lg:min-h-[350px]
+   503→                        <div> .relative w-full h-full
+   504→                          <div> .hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(200px,262px)_minmax(400px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full
+   505→                            <div> .flex flex-col gap-4 lg:gap-[30px]
+   506→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   507→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   508→                                  <div> .relative w-[55%] max-w-[190px]
+   509→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   510→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   511→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   512→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   513→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   514→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   515→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   516→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   517→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   518→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Updated/Rune1.PNG alt='Rune Mobile View 1'
+   519→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   520→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   521→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   522→                                  <div> .relative w-[55%] max-w-[190px]
+   523→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   524→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   525→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   526→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   527→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   528→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   529→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   530→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   531→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   532→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Updated/Rune2.PNG alt='Rune Mobile View 2'
+   533→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   534→                            <div> .h-full
+   535→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   536→                                <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   537→                                  <div> .relative w-full h-full flex flex-col items-center justify-center
+   538→                                    <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   539→                                      <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   540→                                        <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   541→                                          <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   542→                                          <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   543→                                        <div> .relative w-full h-full bg-white
+   544→                                          <img> .w-full h-full object-cover object-top src=/images/projects/Project Images/runemain.png alt='Rune'
+   545→                                          <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   546→                                      <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   547→                          <div> .sm:hidden aspect-[16/10]
+   548→                            <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   549→                              <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   550→                                <div> .relative w-full h-full flex flex-col items-center justify-center
+   551→                                  <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   552→                                    <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   553→                                      <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   554→                                        <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   555→                                        <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   556→                                      <div> .relative w-full h-full bg-white
+   557→                                        <img> .w-full h-full object-cover object-top src=/images/projects/Project Images/runemain.png alt='Rune'
+   558→                                        <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   559→                                    <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   560→                      <div> .mobile-project-info mt-4 sm:mt-5 p-4 sm:p-5 bg-neutral-100 dark:bg-white/5 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 lg:hidden
+   561→                        <div> .flex items-center mb-2 sm:mb-3
+   562→                          <div> .mr-2 sm:mr-3 h-1 w-5 sm:w-6 rounded-full bg-red-600
+   563→                          <h3> .text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white font-outfit
+   564→                            "Rune"
+   565→                        <p> .text-neutral-600 dark:text-gray-300 mb-3 sm:mb-4 leading-relaxed font-outfit text-sm sm:text-base
+   566→                          "🚀 Rune is your all-in-one productivity toolkit featuring 145+ powerful tools for learning, creating, and working smarter. From text & writing tools, PDF managem"
+   567→                        <ul> .list-none p-0 mb-4 sm:mb-5
+   568→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   569→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   570→                              <path>
+   571→                            "145+ free tools including text editors, PDF converters, and image processors"
+   572→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   573→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   574→                              <path>
+   575→                            "AI-powered tools for writing, summarizing, and content creation"
+   576→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   577→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   578→                              <path>
+   579→                            "Developer utilities with JSON formatter, regex tester, and code tools"
+   580→                        <div> .flex flex-wrap gap-1.5 sm:gap-2
+   581→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   582→                            <span> .relative h-4 w-4 shrink-0
+   583→                              <img> .h-4 w-4 object-contain dark:hidden src=/icons/React_light.svg alt=''
+   584→                              <img> .hidden h-4 w-4 object-contain dark:block src=/icons/React_dark.svg alt=''
+   585→                            <span> .text-sm
+   586→                              "React"
+   587→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   588→                            <img> .h-4 w-4 object-contain  src=/icons/typescript.svg alt=''
+   589→                            <span> .text-sm
+   590→                              "TypeScript"
+   591→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   592→                            <img> .h-4 w-4 object-contain invert dark:invert-0 src=/icons/nextjs_icon_dark.svg alt=''
+   593→                            <span> .text-sm
+   594→                              "Next.js"
+   595→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   596→                            <img> .h-4 w-4 object-contain  src=/icons/tailwindcss.svg alt=''
+   597→                            <span> .text-sm
+   598→                              "Tailwind CSS"
+   599→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   600→                            <img> .h-4 w-4 object-contain dark:invert src=/icons/RuneLogo.svg alt=''
+   601→                            <span> .text-sm
+   602→                              "RuneAI"
+   603→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   604→                            <span> .relative h-4 w-4 shrink-0
+   605→                              <img> .h-4 w-4 object-contain dark:hidden src=/icons/framer_light.svg alt=''
+   606→                              <img> .hidden h-4 w-4 object-contain dark:block src=/icons/framer_dark.svg alt=''
+   607→                            <span> .text-sm
+   608→                              "Framer Motion"
+   609→                  <div> .project-card w-full lg:project-card-animate
+   610→                    <div> .flex flex-col w-full lg:max-w-[865px]
+   611→                      <a href=https://ui.wensity.com> .project-frame group relative block w-full lg:max-w-[865px] lg:h-auto lg:min-h-[350px]
+   612→                        <div> .relative w-full h-full
+   613→                          <div> .hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(200px,262px)_minmax(400px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full
+   614→                            <div> .flex flex-col gap-4 lg:gap-[30px]
+   615→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   616→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   617→                                  <div> .relative w-[55%] max-w-[190px]
+   618→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   619→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   620→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   621→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   622→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   623→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   624→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   625→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   626→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   627→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Mobile/Mobile_Wensity1.webp alt='Wensity UI Mobile View 1'
+   628→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   629→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   630→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   631→                                  <div> .relative w-[55%] max-w-[190px]
+   632→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   633→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   634→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   635→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   636→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   637→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   638→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   639→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   640→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   641→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Mobile/Mobile_Wensity2.webp alt='Wensity UI Mobile View 2'
+   642→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   643→                            <div> .h-full
+   644→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   645→                                <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   646→                                  <div> .relative w-full h-full flex flex-col items-center justify-center
+   647→                                    <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   648→                                      <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   649→                                        <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   650→                                          <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   651→                                          <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   652→                                        <div> .relative w-full h-full bg-white
+   653→                                          <img> .w-full h-full object-contain object-top src=/images/projects/Project Images/wensityui.webp alt='Wensity UI'
+   654→                                          <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   655→                                      <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   656→                          <div> .sm:hidden aspect-[16/10]
+   657→                            <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   658→                              <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   659→                                <div> .relative w-full h-full flex flex-col items-center justify-center
+   660→                                  <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   661→                                    <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   662→                                      <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   663→                                        <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   664→                                        <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   665→                                      <div> .relative w-full h-full bg-white
+   666→                                        <img> .w-full h-full object-contain object-top src=/images/projects/Project Images/wensityui.webp alt='Wensity UI'
+   667→                                        <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   668→                                    <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   669→                      <div> .mobile-project-info mt-4 sm:mt-5 p-4 sm:p-5 bg-neutral-100 dark:bg-white/5 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 lg:hidden
+   670→                        <div> .flex items-center mb-2 sm:mb-3
+   671→                          <div> .mr-2 sm:mr-3 h-1 w-5 sm:w-6 rounded-full bg-red-600
+   672→                          <h3> .text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white font-outfit
+   673→                            "Wensity UI"
+   674→                        <p> .text-neutral-600 dark:text-gray-300 mb-3 sm:mb-4 leading-relaxed font-outfit text-sm sm:text-base
+   675→                          "🚀 Wensity UI is a motion-rich component library delivering smooth, production-ready blocks, templates, and primitives. Powered by the Wensity CLI, you can scaff"
+   676→                        <ul> .list-none p-0 mb-4 sm:mb-5
+   677→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   678→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   679→                              <path>
+   680→                            "Motion-rich, production-ready components with smooth animations out of the box"
+   681→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   682→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   683→                              <path>
+   684→                            "Pre-built blocks and templates to ship entire pages in minutes"
+   685→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   686→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   687→                              <path>
+   688→                            "Wensity CLI for blazing-fast project scaffolding and component installation"
+   689→                        <div> .flex flex-wrap gap-1.5 sm:gap-2
+   690→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   691→                            <img> .h-4 w-4 object-contain invert dark:invert-0 src=/icons/nextjs_icon_dark.svg alt=''
+   692→                            <span> .text-sm
+   693→                              "Next.js"
+   694→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   695→                            <span> .relative h-4 w-4 shrink-0
+   696→                              <img> .h-4 w-4 object-contain dark:hidden src=/icons/React_light.svg alt=''
+   697→                              <img> .hidden h-4 w-4 object-contain dark:block src=/icons/React_dark.svg alt=''
+   698→                            <span> .text-sm
+   699→                              "React"
+
+[showing lines 440-699 of 1379; use offset=700 with limit to continue reading]

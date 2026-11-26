@@ -1,0 +1,702 @@
+     1→<body> .antialiased bg-neutral-50 dark:bg-black text-neutral-900 dark:text-[#ededed] font-outfit
+     2→    <div> .portfolio-guardrails
+     3→    <div> .portfolio-page-shell
+     4→      <nav> .fixed top-0 left-0 w-full z-[100] hidden md:flex justify-center pointer-events-none px-6
+     5→        <div> .w-full h-16 md:h-20 flex items-center justify-between transition-all pointer-events-auto
+     6→          <div> .flex items-center gap-4 w-[200px]
+     7→            <a href=/> .relative flex items-center justify-center transition-all duration-300 hover:scale-105 group
+     8→              <img> .object-contain dark:hidden src=/logos/updated/PS-WhiteBg-Circle.svg alt='Logo'
+     9→              <img> .object-contain hidden dark:block src=/logos/updated/PS-transparent-darkmode.svg alt='Logo'
+    10→            <div> .hidden lg:flex items-center gap-3 border-l border-white/10 pl-4 overflow-hidden
+    11→              <div> .relative group/emerald
+    12→                <div> .absolute inset-0 bg-green-600/20 blur-lg rounded-full opacity-50 group-hover/emerald:opacity-100 transition-opacity duration-500
+    13→                <img> .relative z-10 w-4.5 h-4.5 drop-shadow-[0_0_8px_rgba(22,163,74,0.5)] src=/icons/emerald.svg alt='Emerald'
+    14→              <div> .flex flex-col
+    15→                <span> .font-outfit text-[8px] tracking-[0.3em] uppercase text-neutral-500 dark:text-white/50 leading-none whitespace-nowrap
+    16→                  "Creative Engineer"
+    17→                <span> .font-outfit text-[9px] tracking-[0.15em] text-green-600 uppercase mt-1 whitespace-nowrap font-medium
+    18→                  "Building the Future"
+    19→          <div> .flex-1 flex justify-center relative z-50
+    20→            <div> .flex items-center gap-6 transition-none
+    21→              <div> .relative isolate hidden md:flex items-center rounded-full overflow-visible bg-[#111111] border border-white/[0.11] ring-1 ring-black/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.11),inset_0_-1px_0_rgba
+    22→                <ul> .relative flex items-center m-0 px-1.5 py-1 h-full list-none z-[3] gap-0
+    23→                  <li> .relative flex h-full
+    24→                    <a href=/> .nav-pill relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border cursor-pointer px-4 py-1.5 transition-all duration-500 active-pill text-black
+    25→                      <span> .hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white
+    26→                      <div> .absolute inset-0 -z-10 w-full rounded-full bg-white/[0.025]
+    27→                        <div> .absolute -top-[9px] left-1/2 h-1 w-8 -translate-x-1/2 rounded-t-full bg-white
+    28→                          <div> .absolute -top-2 -left-2 h-6 w-12 rounded-full bg-white/10 blur-md
+    29→                          <div> .absolute -top-1 h-6 w-8 rounded-full bg-white/10 blur-md
+    30→                          <div> .absolute top-0 left-2 h-4 w-4 rounded-full bg-white/10 blur-sm
+    31→                      <span> .label-stack relative inline-block leading-[1] z-[2]
+    32→                        <span> .pill-label relative z-[2] inline-block leading-[1] font-outfit text-sm font-light transition-[text-shadow,color] duration-500
+    33→                          "Home"
+    34→                        <span> .pill-label-hover absolute left-0 top-0 z-[3] inline-block font-outfit text-sm font-light text-black
+    35→                          "Home"
+    36→                  <li> .relative flex h-full
+    37→                    <a href=/about> .nav-pill relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border cursor-pointer px-4 py-1.5 transition-all duration-500 text-white/65 hover:text-wh
+    38→                      <span> .hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white
+    39→                      <span> .label-stack relative inline-block leading-[1] z-[2]
+    40→                        <span> .pill-label relative z-[2] inline-block leading-[1] font-outfit text-sm font-light transition-[text-shadow,color] duration-500
+    41→                          "About"
+    42→                        <span> .pill-label-hover absolute left-0 top-0 z-[3] inline-block font-outfit text-sm font-light text-black
+    43→                          "About"
+    44→                  <li> .relative flex h-full
+    45→                    <a href=/projects> .nav-pill relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border cursor-pointer px-4 py-1.5 transition-all duration-500 text-white/65 hover:text-wh
+    46→                      <span> .hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white
+    47→                      <span> .label-stack relative inline-block leading-[1] z-[2]
+    48→                        <span> .pill-label relative z-[2] inline-block leading-[1] font-outfit text-sm font-light transition-[text-shadow,color] duration-500
+    49→                          "Work"
+    50→                        <span> .pill-label-hover absolute left-0 top-0 z-[3] inline-block font-outfit text-sm font-light text-black
+    51→                          "Work"
+    52→                  <li> .relative flex h-full
+    53→                    <a href=/blogs> .nav-pill relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border cursor-pointer px-4 py-1.5 transition-all duration-500 text-white/65 hover:text-wh
+    54→                      <span> .hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white
+    55→                      <span> .label-stack relative inline-block leading-[1] z-[2]
+    56→                        <span> .pill-label relative z-[2] inline-block leading-[1] font-outfit text-sm font-light transition-[text-shadow,color] duration-500
+    57→                          "Blogs"
+    58→                        <span> .pill-label-hover absolute left-0 top-0 z-[3] inline-block font-outfit text-sm font-light text-black
+    59→                          "Blogs"
+    60→                  <li> .relative flex h-full group
+    61→                    <button> .nav-pill relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border cursor-pointer px-4 py-1.5 transition-all duration-500 text-white/65 hover:text-wh
+    62→                      <span> .hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white
+    63→                      <span> .label-stack relative inline-block leading-[1] z-[2]
+    64→                        <span> .pill-label relative z-[2] inline-flex items-center gap-1 leading-[1] font-outfit text-sm font-light transition-[text-shadow,color] duration-500
+    65→                          "More"
+    66→                          <svg> .lucide lucide-chevron-down w-3 h-3 opacity-70
+    67→                            <path>
+    68→                        <span> .pill-label-hover absolute left-0 top-0 z-[3] inline-flex items-center gap-1 font-outfit text-sm font-light text-black
+    69→                          "More"
+    70→                          <svg> .lucide lucide-chevron-down w-3 h-3
+    71→                            <path>
+    72→                    <div> .absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 w-[530px] bg-white/95 dark:bg-[#0a0a0a]/90 backdrop-blur-xl border border-neutral-200 dark:border-white/10 rounded-3xl p-2 opacity-0 invisible 
+    73→                      <a href=/labs> .w-[260px] shrink-0 relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/[0.14] dark:border-t-white/[0.25] hover:border-black/20 dark:hover:border-white/30 bg-neutral-200 dark:
+    74→                        <svg> .absolute inset-0 m-auto w-44 h-44 group-hover/labs:scale-105 transition-transform duration-500 ease-out
+    75→                          <g> .nc-icon-wrapper
+    76→                            <path>
+    77→                            <path>
+    78→                            <path>
+    79→                            <path>
+    80→                            <path>
+    81→                            <defs>
+    82→                              <lineargradient#nav-labs-box-icon-g1>
+    83→                                <stop>
+    84→                                <stop>
+    85→                              <lineargradient#nav-labs-box-icon-g2>
+    86→                                <stop>
+    87→                                <stop>
+    88→                              <lineargradient#nav-labs-box-icon-g3>
+    89→                                <stop>
+    90→                                <stop>
+    91→                              <lineargradient#nav-labs-box-icon-g4>
+    92→                                <stop>
+    93→                                <stop>
+    94→                              <lineargradient#nav-labs-box-icon-g5>
+    95→                                <stop>
+    96→                                <stop>
+    97→                        <div> .absolute top-5 left-5 z-10
+    98→                          <h3> .font-outfit text-xl font-bold text-neutral-900 dark:text-white
+    99→                            "Labs"
+   100→                      <div> .flex-1 flex flex-col gap-2 min-w-0
+   101→                        <a href=/links> .group flex items-center gap-4 p-3 rounded-2xl bg-neutral-100/80 dark:bg-white/5 hover:bg-neutral-200/80 dark:hover:bg-white/10 border border-transparent dark:border-white/5 transition-all duration-200
+   102→                          <svg> .w-6 h-6 shrink-0
+   103→                            <g>
+   104→                              <path>
+   105→                              <path>
+   106→                              <path>
+   107→                              <path>
+   108→                              <defs>
+   109→                                <lineargradient#nav-links-icon-g1>
+   110→                                  <stop>
+   111→                                  <stop>
+   112→                                <lineargradient#nav-links-icon-g2>
+   113→                                  <stop>
+   114→                                  <stop>
+   115→                                <lineargradient#nav-links-icon-g3>
+   116→                                  <stop>
+   117→                                  <stop>
+   118→                                <lineargradient#nav-links-icon-g4>
+   119→                                  <stop>
+   120→                                  <stop>
+   121→                          <div> .flex flex-col gap-0.5 truncate
+   122→                            <span> .text-[15px] font-outfit font-semibold text-neutral-900 dark:text-white leading-none truncate
+   123→                              "Links"
+   124→                            <span> .text-[13px] font-outfit text-neutral-500 dark:text-neutral-400 font-normal truncate
+   125→                              "Socials & Profiles"
+   126→                        <a href=/uses> .group flex items-center gap-4 p-3 rounded-2xl bg-neutral-100/80 dark:bg-white/5 hover:bg-neutral-200/80 dark:hover:bg-white/10 border border-transparent dark:border-white/5 transition-all duration-200
+   127→                          <svg> .w-6 h-6 shrink-0
+   128→                            <g>
+   129→                              <path>
+   130→                              <path>
+   131→                              <path>
+   132→                              <path>
+   133→                              <defs>
+   134→                                <lineargradient#nav-uses-icon-g1>
+   135→                                  <stop>
+   136→                                  <stop>
+   137→                                <lineargradient#nav-uses-icon-g2>
+   138→                                  <stop>
+   139→                                  <stop>
+   140→                                <lineargradient#nav-uses-icon-g3>
+   141→                                  <stop>
+   142→                                  <stop>
+   143→                                <lineargradient#nav-uses-icon-g4>
+   144→                                  <stop>
+   145→                                  <stop>
+   146→                          <div> .flex flex-col gap-0.5 truncate
+   147→                            <span> .text-[15px] font-outfit font-semibold text-neutral-900 dark:text-white leading-none truncate
+   148→                              "Uses"
+   149→                            <span> .text-[13px] font-outfit text-neutral-500 dark:text-neutral-400 font-normal truncate
+   150→                              "My gear & software"
+   151→                        <a href=/guestbook> .group flex items-center gap-4 p-3 rounded-2xl bg-neutral-100/80 dark:bg-white/5 hover:bg-neutral-200/80 dark:hover:bg-white/10 border border-transparent dark:border-white/5 transition-all duration-200
+   152→                          <svg> .w-6 h-6 shrink-0
+   153→                            <g>
+   154→                              <path>
+   155→                              <path>
+   156→                              <path>
+   157→                              <defs>
+   158→                                <lineargradient#nav-guestbook-icon-g1>
+   159→                                  <stop>
+   160→                                  <stop>
+   161→                                <lineargradient#nav-guestbook-icon-g2>
+   162→                                  <stop>
+   163→                                  <stop>
+   164→                                <lineargradient#nav-guestbook-icon-g3>
+   165→                                  <stop>
+   166→                                  <stop>
+   167→                          <div> .flex flex-col gap-0.5 truncate
+   168→                            <span> .text-[15px] font-outfit font-semibold text-neutral-900 dark:text-white leading-none truncate
+   169→                              "Guestbook"
+   170→                            <span> .text-[13px] font-outfit text-neutral-500 dark:text-neutral-400 font-normal truncate
+   171→                              "Sign my wall"
+   172→                  <li> .relative flex h-full items-center
+   173→                    <div> .w-[1px] h-4 bg-white/10 mx-2
+   174→                  <li> .relative flex h-full
+   175→                    <button> .group relative inline-flex items-center justify-center h-full overflow-hidden rounded-full bg-white/[0.035] border border-white/[0.09] px-3 py-1.5 text-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,
+   176→                      <div> .flex items-center gap-1.5 min-w-[14px]
+   177→                        <svg> .text-white/70 transition-colors duration-300 group-hover:text-white
+   178→                          <path>
+   179→                          <path>
+   180→                          <path>
+   181→                  <li> .relative flex h-full
+   182→                    <a href=/book-call> .book-call-pill group relative isolate inline-flex items-center justify-center h-full overflow-hidden rounded-full border px-4 py-1.5 text-sm whitespace-nowrap transition-all duration-300 font-outfit c
+   183→                      <span> .relative z-[2]
+   184→                        "Book a Call"
+   185→                      <div> .book-call-glow absolute bottom-0 left-0 h-px w-full rounded-full
+   186→          <div> .hidden md:flex items-center justify-end w-[200px]
+   187→            <button> .group relative isolate flex items-center justify-center w-11 h-11 rounded-full bg-[#111111] border border-white/[0.11] ring-1 ring-black/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.11),inset_0_-1px_0_
+   188→              <span> .relative z-[2] text-white/70 transition-colors duration-300 group-hover:text-white
+   189→                <svg>
+   190→                  <path>
+   191→      <div> .md:hidden fixed top-4 left-0 w-full flex justify-center z-[100] px-4
+   192→        <div> .w-full flex justify-center
+   193→          <svg> .hidden
+   194→            <defs>
+   195→              <filter#glass-blur>
+   196→                <feturbulence>
+   197→                <fedisplacementmap>
+   198→          <div> .relative cursor-pointer bg-white/80 dark:bg-[#0a0a0a]/60 backdrop-blur-xl border border-neutral-200 dark:border-white/10 shadow-lg shadow-black/10 dark:shadow-black/20 overflow-hidden
+   199→            <div> .liquid-glass-bend absolute inset-0 backdrop-blur-xl z-0
+   200→            <div> .absolute inset-0 z-10
+   201→            <div> .absolute inset-0 z-20
+   202→            <div> .flex flex-col w-full relative z-30
+   203→              <div> .h-[48px] w-full flex items-center px-5 shrink-0 gap-3
+   204→                <a href=/> .relative z-30
+   205→                  <img> .object-contain dark:hidden src=/logos/updated/PS-WhiteBg-Circle.svg alt='Logo'
+   206→                  <img> .object-contain hidden dark:block src=/logos/updated/PS-transparent-darkmode.svg alt='Logo'
+   207→                <svg> .opacity-30
+   208→                  <line> .text-neutral-500 dark:text-white
+   209→                <span> .font-outfit text-neutral-800 dark:text-white/90 text-xs font-medium tracking-wide flex-1
+   210→                  "Parth Sharma"
+   211→                <button> .relative z-30 flex items-center justify-center w-8 h-8 rounded-full bg-neutral-200/50 dark:bg-white/10 hover:bg-neutral-300/50 dark:hover:bg-white/20 transition-all duration-300
+   212→                  <svg> .text-neutral-600 dark:text-white
+   213→                    <path>
+   214→                    <path>
+   215→                    <path>
+   216→              <div> .flex flex-col gap-0.5 px-3 pb-4 max-h-[65vh] overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-neutral-300 dark:scrollbar-thumb-white/20 scrollbar-track-transparent
+   217→                <a href=/> .flex items-center gap-3 px-4 py-3 rounded-xl font-outfit transition-all bg-neutral-200/80 dark:bg-white/10 text-neutral-900 dark:text-white font-medium
+   218→                  <span> .opacity-70
+   219→                    <svg> .lucide lucide-house w-5 h-5
+   220→                      <path>
+   221→                      <path>
+   222→                  <span> .text-sm
+   223→                    "Home"
+   224→                <a href=/about> .flex items-center gap-3 px-4 py-3 rounded-xl font-outfit transition-all text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5
+   225→                  <span> .opacity-70
+   226→                    <svg> .lucide lucide-user w-5 h-5
+   227→                      <path>
+   228→                      <circle>
+   229→                  <span> .text-sm
+   230→                    "About"
+   231→                <a href=/projects> .flex items-center gap-3 px-4 py-3 rounded-xl font-outfit transition-all text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5
+   232→                  <span> .opacity-70
+   233→                    <svg> .lucide lucide-briefcase w-5 h-5
+   234→                      <path>
+   235→                      <rect>
+   236→                  <span> .text-sm
+   237→                    "Work"
+   238→                <a href=/blogs> .flex items-center gap-3 px-4 py-3 rounded-xl font-outfit transition-all text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5
+   239→                  <span> .opacity-70
+   240→                    <svg> .lucide lucide-file-text w-5 h-5
+   241→                      <path>
+   242→                      <path>
+   243→                      <path>
+   244→                      <path>
+   245→                      <path>
+   246→                  <span> .text-sm
+   247→                    "Blogs"
+   248→                <div> .h-px bg-neutral-200 dark:bg-white/10 my-1 mx-2
+   249→                <a href=/links> .flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5 font-outfit transition-all
+   250→                  <svg> .w-5 h-5 opacity-70
+   251→                    <g>
+   252→                      <path>
+   253→                      <path>
+   254→                      <path>
+   255→                      <path>
+   256→                      <defs>
+   257→                        <lineargradient#nav-links-icon-g1>
+   258→                          <stop>
+   259→                          <stop>
+   260→                        <lineargradient#nav-links-icon-g2>
+   261→                          <stop>
+   262→                          <stop>
+   263→                        <lineargradient#nav-links-icon-g3>
+   264→                          <stop>
+   265→                          <stop>
+   266→                        <lineargradient#nav-links-icon-g4>
+   267→                          <stop>
+   268→                          <stop>
+   269→                  <span> .text-sm
+   270→                    "Links"
+   271→                <a href=/uses> .flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5 font-outfit transition-all
+   272→                  <svg> .w-5 h-5 opacity-70
+   273→                    <g>
+   274→                      <path>
+   275→                      <path>
+   276→                      <path>
+   277→                      <path>
+   278→                      <defs>
+   279→                        <lineargradient#nav-uses-icon-g1>
+   280→                          <stop>
+   281→                          <stop>
+   282→                        <lineargradient#nav-uses-icon-g2>
+   283→                          <stop>
+   284→                          <stop>
+   285→                        <lineargradient#nav-uses-icon-g3>
+   286→                          <stop>
+   287→                          <stop>
+   288→                        <lineargradient#nav-uses-icon-g4>
+   289→                          <stop>
+   290→                          <stop>
+   291→                  <span> .text-sm
+   292→                    "Uses"
+   293→                <a href=/guestbook> .flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5 font-outfit transition-all
+   294→                  <svg> .w-5 h-5 opacity-70
+   295→                    <g>
+   296→                      <path>
+   297→                      <path>
+   298→                      <path>
+   299→                      <defs>
+   300→                        <lineargradient#nav-guestbook-icon-g1>
+   301→                          <stop>
+   302→                          <stop>
+   303→                        <lineargradient#nav-guestbook-icon-g2>
+   304→                          <stop>
+   305→                          <stop>
+   306→                        <lineargradient#nav-guestbook-icon-g3>
+   307→                          <stop>
+   308→                          <stop>
+   309→                  <span> .text-sm
+   310→                    "Guestbook"
+   311→                <a href=/book-call> .flex items-center gap-3 px-4 py-3 rounded-xl bg-neutral-900 dark:bg-white/10 text-white dark:text-white hover:bg-neutral-800 dark:hover:bg-white/15 font-outfit transition-all
+   312→                  <svg> .lucide lucide-phone w-5 h-5 opacity-70
+   313→                    <path>
+   314→                  <span> .text-sm font-medium
+   315→                    "Book a Call"
+   316→                <button> .flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5 font-outfit transition-all w-fu
+   317→                  <div> .w-5 h-5 flex items-center justify-center opacity-70
+   318→                    <svg>
+   319→                      <path>
+   320→                  <span> .text-sm
+   321→                    "Command Menu"
+   322→      <main>
+   323→        <section> .relative h-[100dvh] w-full bg-neutral-50 dark:bg-[#000000] overflow-hidden flex flex-col justify-between
+   324→          <div> .w-full
+   325→          <div> .absolute top-32 md:top-28 left-1/2 -translate-x-1/2 z-20
+   326→            <a href=https://ui.wensity.com> .x-pill group relative inline-flex rounded-full p-px overflow-hidden animate-fade-up
+   327→              <span> .absolute inset-[-200%] animate-spin-border
+   328→              <span> .absolute inset-px rounded-full bg-white dark:bg-neutral-950
+   329→              <span> .relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-neutral-600 dark:text-white/60 transition-colors duration-200 group-hover:text-neutral-900 dark:group-hover
+   330→                <span>
+   331→                  "Visit Wensity UI"
+   332→                <svg> .h-3.5 w-3.5 flex-shrink-0 text-neutral-900 dark:text-white
+   333→                  <path>
+   334→                  <path>
+   335→                <svg> .h-3 w-3 fill-current opacity-40 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5
+   336→                  <path>
+   337→          <div> .flex flex-col items-center justify-center w-full z-10
+   338→            <div> .name-container gsap-hero-title select-none
+   339→              <h1> .text-[16vw] font-black leading-none text-neutral-900 dark:text-white tracking-[-0.05em] uppercase
+   340→                "Parth"
+   341→            <div> .mt-8 text-center space-y-4
+   342→              <p> .tagline-part gsap-hero-tagline text-sm md:text-xl tracking-[0.4em] uppercase text-neutral-500 dark:text-white/40
+   343→                "I design and build products that"
+   344→              <p> .tagline-part gsap-hero-tagline font-serif text-4xl md:text-7xl italic text-neutral-900 dark:text-white lowercase leading-tight
+   345→                "deliver real impact."
+   346→          <div> .w-full flex justify-between items-end z-30 pointer-events-none
+   347→            <div> .flex flex-col items-center gap-3
+   348→              <svg>
+   349→                <g> .nc-icon-wrapper
+   350→                  <path>
+   351→                  <path>
+   352→                  <path>
+   353→                  <path>
+   354→                  <defs>
+   355→                    <lineargradient#hero-location-1752500502795-7643734_location_existing_0_3hck3s8is>
+   356→                      <stop>
+   357→                      <stop>
+   358→                    <lineargradient#hero-location-1752500502795-7643734_location_existing_1_rnsdhx3ni>
+   359→                      <stop>
+   360→                      <stop>
+   361→                    <lineargradient#hero-location-1752500502795-7643734_location_existing_2_m5o284vxa>
+   362→                      <stop>
+   363→                      <stop>
+   364→                    <filter#hero-location-1752500502795-7643734_location_filter_ppvzl22s3>
+   365→                      <fegaussianblur>
+   366→                    <clippath#hero-location-1752500502795-7643734_location_clipPath_8jsp4u6i9>
+   367→                      <path>
+   368→                    <mask#hero-location-1752500502795-7643734_location_mask_ftozeeca8>
+   369→                      <rect>
+   370→                      <path>
+   371→              <div> .text-xs md:text-sm tracking-wider uppercase text-center
+   372→                <span> .text-neutral-900 dark:text-white font-medium
+   373→                  "BASED IN Noida,"
+   374→                <span> .text-neutral-500 dark:text-white/50
+   375→                  "INDIA"
+   376→            <div> .flex flex-col items-center gap-3
+   377→              <svg>
+   378→                <g> .nc-icon-wrapper
+   379→                  <path>
+   380→                  <path>
+   381→                  <path>
+   382→                  <path>
+   383→                  <path>
+   384→                  <defs>
+   385→                    <lineargradient#hero-stack-1752500502765-1629809_app-stack_existing_0_7rc9rg3ep>
+   386→                      <stop>
+   387→                      <stop>
+   388→                    <lineargradient#hero-stack-1752500502765-1629809_app-stack_existing_1_1zg495t0r>
+   389→                      <stop>
+   390→                      <stop>
+   391→                    <lineargradient#hero-stack-1752500502765-1629809_app-stack_existing_2_nu478vkuo>
+   392→                      <stop>
+   393→                      <stop>
+   394→                    <lineargradient#hero-stack-1752500502765-1629809_app-stack_existing_3_ufuzjtqyg>
+   395→                      <stop>
+   396→                      <stop>
+   397→                    <filter#hero-stack-1752500502765-1629809_app-stack_filter_fsjf1us0i>
+   398→                      <fegaussianblur>
+   399→                    <clippath#hero-stack-1752500502765-1629809_app-stack_clipPath_fd5fidq46>
+   400→                      <path>
+   401→                    <mask#hero-stack-1752500502765-1629809_app-stack_mask_r8fdhnnhy>
+   402→                      <rect>
+   403→                      <path>
+   404→              <div> .text-xs md:text-sm tracking-wider uppercase text-center
+   405→                <span> .text-neutral-900 dark:text-white font-medium
+   406→                  "Full Stack Dev,"
+   407→                <span> .text-neutral-500 dark:text-white/50
+   408→                  "& DESIGNER"
+   409→        <div> .relative w-full min-h-screen bg-transparent flex flex-col lg:justify-center lg:items-center overflow-visible lg:overflow-hidden
+   410→          <div> .relative w-full h-auto lg:h-0 lg:pb-[75%]
+   411→            <div> .relative lg:absolute inset-0 bg-transparent flex flex-col gap-6 p-4 pb-20 lg:p-0 lg:pb-0 lg:block
+   412→        <div> .bg-neutral-50 dark:bg-black
+   413→          <section#projects-section> .w-full min-h-screen flex flex-col justify-start items-center z-20 font-outfit px-4 sm:px-6 lg:px-4 py-12 sm:py-16 lg:pt-16 pb-24 sm:pb-32 lg:pb-[200px]
+   414→            <div> .w-full text-center mb-6 sm:mb-8 md:mb-12 relative pt-8 sm:pt-16 md:pt-28 pb-10 sm:pb-16 md:pb-20
+   415→              <div> .absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 sm:w-75 sm:h-75 md:w-100 md:h-100 opacity-20 pointer-events-none
+   416→                <div> .absolute inset-0 rounded-full bg-linear-to-r from-purple-500/30 to-blue-500/30 blur-[60px] animate-pulse
+   417→              <div> .relative flex flex-col items-center px-4
+   418→                <p> .text-xs sm:text-sm uppercase tracking-wider text-neutral-500 dark:text-gray-300 mb-1 sm:mb-2 font-outfit
+   419→                  "Crafting modern experiences"
+   420→                <div> .flex items-center
+   421→                  <h2> .font-outfit font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-neutral-900 dark:text-white
+   422→                    "VENTURE"
+   423→                  <h2> .work-text ml-1.5 sm:ml-2 md:ml-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl
+   424→                    "SHOWCASE"
+   425→            <div> .flex flex-col w-full lg:max-w-[1488.8px]
+   426→              <div> .flex flex-col lg:flex-row w-full relative
+   427→                <div#left-box-container> .hidden lg:block lg:w-[40%] xl:w-[35%] lg:min-w-[340px] relative
+   428→                  <div#sticky-box> .z-50 w-full relative flex
+   429→                    <div> .absolute -right-6 top-0 h-full w-8 z-10
+   430→                      <div> .relative h-full w-full
+   431→                        <div> .absolute top-0 bottom-0 left-1/2 w-1.5 -translate-x-1/2 rounded-full bg-neutral-200 dark:bg-neutral-800 shadow-[inset_0_2px_1.5px_rgba(165,174,184,0.62)] dark:shadow-[inset_0_2px_1.5px_rgba(165,174,18
+   432→                          <div> .absolute inset-0 w-full origin-top rounded-full bg-gradient-to-t from-orange-600 from-[0%] via-yellow-500 via-[10%] to-transparent
+   433→                        <div> .absolute -right-0.5 z-10 flex
+   434→                          <div> .relative h-9 w-9 overflow-hidden rounded-full border-2 border-white dark:border-neutral-900 bg-white dark:bg-neutral-900 shadow-md
+   435→                            <img> .object-cover src=/images/my-image/Main-Avatar.jpeg alt='Profile'
+   436→                    <div> .flex-1 w-full
+   437→                      <div> .flex w-full h-auto lg:h-[400px] relative
+   438→                        <div> .my-4 mr-4 rounded-full flex-shrink-0 bg-red-600
+   439→                        <div> .flex flex-col items-start w-full
+   440→                          <h3> .text-2xl lg:text-3xl font-bold text-neutral-900 dark:text-white font-outfit leading-tight
+   441→                            "Rune"
+   442→                          <p> .my-3 text-sm lg:text-base font-light text-neutral-600 dark:text-gray-300 font-outfit leading-relaxed max-w-prose
+   443→                            "🚀 Rune is your all-in-one productivity toolkit featuring 145+ powerful tools for learning, creating, and working smarter. From text & writing tools, PDF managem"
+   444→                          <ul> .mt-2 lg:mt-4 flex flex-col gap-y-2 text-sm lg:text-base text-neutral-600 dark:text-gray-200/85
+   445→                            <li> .flex items-start text-sm font-outfit
+   446→                              <svg> .mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black fill-red-600 text-red-400 bg-red-600/20
+   447→                                <path>
+   448→                              <span> .leading-tight
+   449→                                "145+ free tools including text editors, PDF converters, and image processors"
+   450→                            <li> .flex items-start text-sm font-outfit
+   451→                              <svg> .mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black fill-red-600 text-red-400 bg-red-600/20
+   452→                                <path>
+   453→                              <span> .leading-tight
+   454→                                "AI-powered tools for writing, summarizing, and content creation"
+   455→                            <li> .flex items-start text-sm font-outfit
+   456→                              <svg> .mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black fill-red-600 text-red-400 bg-red-600/20
+   457→                                <path>
+   458→                              <span> .leading-tight
+   459→                                "Developer utilities with JSON formatter, regex tester, and code tools"
+   460→                          <div> .mt-6 lg:mt-8 flex flex-wrap gap-2 lg:gap-3 text-xs lg:text-sm
+   461→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   462→                              <span> .relative h-4 w-4 shrink-0
+   463→                                <img> .h-4 w-4 object-contain dark:hidden src=/icons/React_light.svg alt=''
+   464→                                <img> .hidden h-4 w-4 object-contain dark:block src=/icons/React_dark.svg alt=''
+   465→                              <span> .text-sm
+   466→                                "React"
+   467→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   468→                              <img> .h-4 w-4 object-contain  src=/icons/typescript.svg alt=''
+   469→                              <span> .text-sm
+   470→                                "TypeScript"
+   471→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   472→                              <img> .h-4 w-4 object-contain invert dark:invert-0 src=/icons/nextjs_icon_dark.svg alt=''
+   473→                              <span> .text-sm
+   474→                                "Next.js"
+   475→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   476→                              <img> .h-4 w-4 object-contain  src=/icons/tailwindcss.svg alt=''
+   477→                              <span> .text-sm
+   478→                                "Tailwind CSS"
+   479→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   480→                              <img> .h-4 w-4 object-contain dark:invert src=/icons/RuneLogo.svg alt=''
+   481→                              <span> .text-sm
+   482→                                "RuneAI"
+   483→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   484→                              <span> .relative h-4 w-4 shrink-0
+   485→                                <img> .h-4 w-4 object-contain dark:hidden src=/icons/framer_light.svg alt=''
+   486→                                <img> .hidden h-4 w-4 object-contain dark:block src=/icons/framer_dark.svg alt=''
+   487→                              <span> .text-sm
+   488→                                "Framer Motion"
+   489→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   490→                              <img> .h-4 w-4 object-contain  src=/icons/nodejs.svg alt=''
+   491→                              <span> .text-sm
+   492→                                "Node.js"
+   493→                            <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   494→                              <span> .relative h-4 w-4 shrink-0
+   495→                                <img> .h-4 w-4 object-contain dark:hidden src=/icons/Vercel_light.svg alt=''
+   496→                                <img> .hidden h-4 w-4 object-contain dark:block src=/icons/Vercel_dark.svg alt=''
+   497→                              <span> .text-sm
+   498→                                "Vercel"
+   499→                <div> .right-container flex flex-col gap-8 sm:gap-10 lg:gap-y-24 w-full lg:flex-1 lg:min-w-0
+   500→                  <div> .project-card w-full lg:project-card-animate
+   501→                    <div> .flex flex-col w-full lg:max-w-[865px]
+   502→                      <a href=https://rune.codes> .project-frame group relative block w-full lg:max-w-[865px] lg:h-auto lg:min-h-[350px]
+   503→                        <div> .relative w-full h-full
+   504→                          <div> .hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(200px,262px)_minmax(400px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full
+   505→                            <div> .flex flex-col gap-4 lg:gap-[30px]
+   506→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   507→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   508→                                  <div> .relative w-[55%] max-w-[190px]
+   509→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   510→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   511→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   512→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   513→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   514→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   515→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   516→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   517→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   518→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Updated/Rune1.PNG alt='Rune Mobile View 1'
+   519→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   520→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   521→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   522→                                  <div> .relative w-[55%] max-w-[190px]
+   523→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   524→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   525→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   526→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   527→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   528→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   529→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   530→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   531→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   532→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Updated/Rune2.PNG alt='Rune Mobile View 2'
+   533→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   534→                            <div> .h-full
+   535→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   536→                                <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   537→                                  <div> .relative w-full h-full flex flex-col items-center justify-center
+   538→                                    <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   539→                                      <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   540→                                        <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   541→                                          <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   542→                                          <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   543→                                        <div> .relative w-full h-full bg-white
+   544→                                          <img> .w-full h-full object-cover object-top src=/images/projects/Project Images/runemain.png alt='Rune'
+   545→                                          <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   546→                                      <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   547→                          <div> .sm:hidden aspect-[16/10]
+   548→                            <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   549→                              <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   550→                                <div> .relative w-full h-full flex flex-col items-center justify-center
+   551→                                  <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   552→                                    <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   553→                                      <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   554→                                        <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   555→                                        <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   556→                                      <div> .relative w-full h-full bg-white
+   557→                                        <img> .w-full h-full object-cover object-top src=/images/projects/Project Images/runemain.png alt='Rune'
+   558→                                        <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   559→                                    <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   560→                      <div> .mobile-project-info mt-4 sm:mt-5 p-4 sm:p-5 bg-neutral-100 dark:bg-white/5 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 lg:hidden
+   561→                        <div> .flex items-center mb-2 sm:mb-3
+   562→                          <div> .mr-2 sm:mr-3 h-1 w-5 sm:w-6 rounded-full bg-red-600
+   563→                          <h3> .text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white font-outfit
+   564→                            "Rune"
+   565→                        <p> .text-neutral-600 dark:text-gray-300 mb-3 sm:mb-4 leading-relaxed font-outfit text-sm sm:text-base
+   566→                          "🚀 Rune is your all-in-one productivity toolkit featuring 145+ powerful tools for learning, creating, and working smarter. From text & writing tools, PDF managem"
+   567→                        <ul> .list-none p-0 mb-4 sm:mb-5
+   568→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   569→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   570→                              <path>
+   571→                            "145+ free tools including text editors, PDF converters, and image processors"
+   572→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   573→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   574→                              <path>
+   575→                            "AI-powered tools for writing, summarizing, and content creation"
+   576→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   577→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   578→                              <path>
+   579→                            "Developer utilities with JSON formatter, regex tester, and code tools"
+   580→                        <div> .flex flex-wrap gap-1.5 sm:gap-2
+   581→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   582→                            <span> .relative h-4 w-4 shrink-0
+   583→                              <img> .h-4 w-4 object-contain dark:hidden src=/icons/React_light.svg alt=''
+   584→                              <img> .hidden h-4 w-4 object-contain dark:block src=/icons/React_dark.svg alt=''
+   585→                            <span> .text-sm
+   586→                              "React"
+   587→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   588→                            <img> .h-4 w-4 object-contain  src=/icons/typescript.svg alt=''
+   589→                            <span> .text-sm
+   590→                              "TypeScript"
+   591→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   592→                            <img> .h-4 w-4 object-contain invert dark:invert-0 src=/icons/nextjs_icon_dark.svg alt=''
+   593→                            <span> .text-sm
+   594→                              "Next.js"
+   595→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   596→                            <img> .h-4 w-4 object-contain  src=/icons/tailwindcss.svg alt=''
+   597→                            <span> .text-sm
+   598→                              "Tailwind CSS"
+   599→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   600→                            <img> .h-4 w-4 object-contain dark:invert src=/icons/RuneLogo.svg alt=''
+   601→                            <span> .text-sm
+   602→                              "RuneAI"
+   603→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   604→                            <span> .relative h-4 w-4 shrink-0
+   605→                              <img> .h-4 w-4 object-contain dark:hidden src=/icons/framer_light.svg alt=''
+   606→                              <img> .hidden h-4 w-4 object-contain dark:block src=/icons/framer_dark.svg alt=''
+   607→                            <span> .text-sm
+   608→                              "Framer Motion"
+   609→                  <div> .project-card w-full lg:project-card-animate
+   610→                    <div> .flex flex-col w-full lg:max-w-[865px]
+   611→                      <a href=https://ui.wensity.com> .project-frame group relative block w-full lg:max-w-[865px] lg:h-auto lg:min-h-[350px]
+   612→                        <div> .relative w-full h-full
+   613→                          <div> .hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(200px,262px)_minmax(400px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full
+   614→                            <div> .flex flex-col gap-4 lg:gap-[30px]
+   615→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   616→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   617→                                  <div> .relative w-[55%] max-w-[190px]
+   618→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   619→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   620→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   621→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   622→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   623→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   624→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   625→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   626→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   627→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Mobile/Mobile_Wensity1.webp alt='Wensity UI Mobile View 1'
+   628→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   629→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg
+   630→                                <div> .absolute inset-x-0 top-4 sm:top-5 flex justify-center
+   631→                                  <div> .relative w-[55%] max-w-[190px]
+   632→                                    <div> .absolute inset-0 rounded-[18px] sm:rounded-[22px]
+   633→                                    <div> .absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full
+   634→                                    <div> .absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full
+   635→                                    <div> .absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full
+   636→                                    <div> .absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm
+   637→                                    <div> .absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm
+   638→                                    <div> .absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm
+   639→                                    <div> .absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20
+   640→                                    <div> .relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden
+   641→                                      <img> .w-full h-auto object-cover object-top src=/images/projects/Project Images/Mobile/Mobile_Wensity2.webp alt='Wensity UI Mobile View 2'
+   642→                                      <div> .absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none
+   643→                            <div> .h-full
+   644→                              <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   645→                                <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   646→                                  <div> .relative w-full h-full flex flex-col items-center justify-center
+   647→                                    <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   648→                                      <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   649→                                        <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   650→                                          <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   651→                                          <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   652→                                        <div> .relative w-full h-full bg-white
+   653→                                          <img> .w-full h-full object-contain object-top src=/images/projects/Project Images/wensityui.webp alt='Wensity UI'
+   654→                                          <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   655→                                      <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   656→                          <div> .sm:hidden aspect-[16/10]
+   657→                            <div> .relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full
+   658→                              <div> .p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center
+   659→                                <div> .relative w-full h-full flex flex-col items-center justify-center
+   660→                                  <div> .relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu
+   661→                                    <div> .relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5
+   662→                                      <div> .absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm
+   663→                                        <div> .w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner
+   664→                                        <div> .absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40
+   665→                                      <div> .relative w-full h-full bg-white
+   666→                                        <img> .w-full h-full object-contain object-top src=/images/projects/Project Images/wensityui.webp alt='Wensity UI'
+   667→                                        <div> .absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50
+   668→                                    <div> .absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80
+   669→                      <div> .mobile-project-info mt-4 sm:mt-5 p-4 sm:p-5 bg-neutral-100 dark:bg-white/5 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 lg:hidden
+   670→                        <div> .flex items-center mb-2 sm:mb-3
+   671→                          <div> .mr-2 sm:mr-3 h-1 w-5 sm:w-6 rounded-full bg-red-600
+   672→                          <h3> .text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white font-outfit
+   673→                            "Wensity UI"
+   674→                        <p> .text-neutral-600 dark:text-gray-300 mb-3 sm:mb-4 leading-relaxed font-outfit text-sm sm:text-base
+   675→                          "🚀 Wensity UI is a motion-rich component library delivering smooth, production-ready blocks, templates, and primitives. Powered by the Wensity CLI, you can scaff"
+   676→                        <ul> .list-none p-0 mb-4 sm:mb-5
+   677→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   678→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   679→                              <path>
+   680→                            "Motion-rich, production-ready components with smooth animations out of the box"
+   681→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   682→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   683→                              <path>
+   684→                            "Pre-built blocks and templates to ship entire pages in minutes"
+   685→                          <li> .flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit
+   686→                            <svg> .w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 fill-red-600 text-red-400 bg-red-600/20
+   687→                              <path>
+   688→                            "Wensity CLI for blazing-fast project scaffolding and component installation"
+   689→                        <div> .flex flex-wrap gap-1.5 sm:gap-2
+   690→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   691→                            <img> .h-4 w-4 object-contain invert dark:invert-0 src=/icons/nextjs_icon_dark.svg alt=''
+   692→                            <span> .text-sm
+   693→                              "Next.js"
+   694→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+   695→                            <span> .relative h-4 w-4 shrink-0
+   696→                              <img> .h-4 w-4 object-contain dark:hidden src=/icons/React_light.svg alt=''
+   697→                              <img> .hidden h-4 w-4 object-contain dark:block src=/icons/React_dark.svg alt=''
+   698→                            <span> .text-sm
+   699→                              "React"
+   700→                          <div> .flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(
+
+[showing lines 1-700 of 1379; use offset=701 with limit to continue reading]
