@@ -1,41 +1,41 @@
-import { Header } from "@/components/portfolio/header";
+import { PillNav } from "@/components/portfolio/pill-nav";
 import { Hero } from "@/components/portfolio/hero";
-import { Showcase } from "@/components/portfolio/showcase";
+import { Bento } from "@/components/portfolio/bento";
+import { Projects } from "@/components/portfolio/projects";
 import { Skills } from "@/components/portfolio/skills";
-import { WordMarquee } from "@/components/portfolio/word-marquee";
+import { RibbonMarquee } from "@/components/portfolio/ribbon";
+import { About } from "@/components/portfolio/about";
 import { Voices } from "@/components/portfolio/voices";
-import { Contact, Footer } from "@/components/portfolio/contact";
+import { LiveTouch } from "@/components/portfolio/livetouch";
+import { Footer } from "@/components/portfolio/footer";
 import { CommandMenu } from "@/components/portfolio/command-menu";
 
-/* One-pager mirroring the reference structure:                          */
-/* Hero → scroll spacer → Venture Showcase → Skillset card               */
-/* → qualities marquee → Voices → Contact → Footer                       */
-
-export default function Page() {
+/* Section order mirrors parthh.in:
+   hero → bento → projects → skills → ribbon marquee → about
+   → testimonials → "behind the curtains" cards → footer. */
+export default function Home() {
   return (
-    <>
-      <Header />
+    <div className="portfolio-page-shell" id="top">
+      {/* diagonal edge railings (wide screens) */}
+      <div className="portfolio-guardrails" aria-hidden="true" />
+
+      <PillNav />
+      <CommandMenu />
+
       <main>
         <Hero />
-        {/* blank scroll spacer between hero and showcase (matches reference pacing) */}
-        <div
-          aria-hidden="true"
-          className="relative w-full min-h-screen bg-transparent flex flex-col lg:justify-center lg:items-center overflow-visible lg:overflow-hidden"
-        >
-          <div className="relative w-full h-auto lg:h-0 lg:pb-[75%]">
-            <div className="relative lg:absolute inset-0 bg-transparent flex flex-col gap-6 p-4 pb-20 lg:p-0 lg:pb-0 lg:block" />
-          </div>
-        </div>
+        <Bento />
         <div className="bg-neutral-50 dark:bg-black">
-          <Showcase />
+          <Projects />
         </div>
         <Skills />
-        <WordMarquee />
+        <RibbonMarquee />
+        <About />
         <Voices />
-        <Contact />
-        <Footer />
+        <LiveTouch />
       </main>
-      <CommandMenu />
-    </>
+
+      <Footer />
+    </div>
   );
 }

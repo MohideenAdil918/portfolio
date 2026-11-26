@@ -8,7 +8,6 @@ import {
   FolderGit2,
   Mail,
   Map,
-  MessageCircle,
   User,
 } from "lucide-react";
 import {
@@ -94,12 +93,7 @@ export function CommandMenu() {
               <CommandItem key={p.name} onSelect={() => go("#work")}>
                 <FolderGit2 aria-hidden="true" className="mr-2 h-4 w-4" />
                 {p.name}
-                <span
-                  className="ml-auto t-micro"
-                  style={{ color: p.accent }}
-                >
-                  {p.status}
-                </span>
+                <span className="ml-auto t-micro text-neutral-400">{p.id}</span>
               </CommandItem>
             ))}
           </CommandGroup>
@@ -133,11 +127,7 @@ export function CommandMenu() {
                   window.open(s.href, "_blank", "noopener,noreferrer");
                 }}
               >
-                {s.icon === "whatsapp" ? (
-                  <MessageCircle aria-hidden="true" className="mr-2 h-4 w-4" />
-                ) : (
-                  <User aria-hidden="true" className="mr-2 h-4 w-4" />
-                )}
+                <User aria-hidden="true" className="mr-2 h-4 w-4" />
                 {s.label}
                 <ArrowDownRight
                   aria-hidden="true"

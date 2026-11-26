@@ -8,179 +8,254 @@
 export const profile = {
   name: "Arjun Mehta",
   firstName: "Arjun",
-  role: "Full Stack Dev, & Designer",
-  roleShort: "Full Stack Dev & Designer",
+  role: "Full Stack Dev,",
+  roleSuffix: "& DESIGNER",
   // hero: small tracked line + big serif italic line
   taglineSmall: "I design and build products that",
   taglineSerif: "deliver real impact.",
-  availability: "Open to freelance & full-time",
+  availability: "Available for work",
   location: "Bengaluru,",
   locationCountry: "INDIA",
+  locationShort: "Bengaluru, IN",
   email: "hello@arjunmehta.dev",
   bio: "Full Stack Developer from Bengaluru. I build websites, mobile apps, and practical AI tools — from the first brief to the deployed product.",
+  eyebrowRole: "Creative Engineer",
+  eyebrowTagline: "Building the Future",
 };
 
-/* Dock nav: four primary pills + a More mega-dropdown. */
+/* Pill nav: four primary pills + a More mega-dropdown. */
 export const nav = [
   { label: "Home", href: "#top" },
   { label: "Work", href: "#work" },
   { label: "Skills", href: "#skills" },
-  { label: "Voices", href: "#voices" },
+  { label: "About", href: "#about" },
 ];
 
 export const navMore = [
-  { label: "Contact", note: "Say hello", href: "#contact" },
+  { label: "Voices", note: "Testimonials", href: "#voices" },
   { label: "GitHub", note: "Code & projects", href: "https://github.com/yourname" },
-  { label: "WhatsApp", note: "Quick chat", href: "https://wa.me/910000000000" },
+  { label: "Guestbook", note: "Sign my wall", href: "#guestbook" },
+];
+
+export const socials = [
+  { label: "GitHub", href: "https://github.com/yourname", hover: "#22c55e" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/yourname", hover: "#0A66C2" },
+  { label: "X", href: "https://x.com/yourname", hover: "#1DA1F2" },
 ];
 
 /* ------------------------- showcase (VENTURE) ----------------------------- */
 
 export interface ShowcaseProject {
+  id: string;
   name: string;
-  status: string;
-  accent: string; // dash + check color
-  thumb: [string, string]; // gradient pair for the generated mock screen
-  glyph: string; // glyph shown on the mock screen
+  url: string;
+  screen: "dashboard" | "chat" | "store" | "menu" | "mobile" | "field";
+  imageFit: "cover" | "contain" | "fill";
+  gradient: string;
+  textColor: string;
+  shadow: string;
+  headerText: string;
+  color: string;
   description: string;
-  bullets: string[];
-  tags: string[];
-  href?: string;
+  features: string[];
+  tech: { name: string; icon: string }[];
 }
 
 export const showcase: ShowcaseProject[] = [
   {
-    name: "Nimbus Dashboard",
-    status: "Published",
-    accent: "#dc2626",
-    thumb: ["#101418", "#1f2937"],
-    glyph: "N",
+    id: "nimbus",
+    name: "Nimbus",
+    url: "#",
+    screen: "dashboard",
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(41, 50, 203) 49.9%, rgb(41, 50, 203) 81.7%, rgb(121, 128, 255) 99.88%, rgb(249, 215, 147) 113.5%)",
+    textColor: "text-blue-300",
+    shadow: "shadow-[0_0_30px_#2932CB]",
+    headerText:
+      "Real-time analytics workspace with live dashboards, alerts, and reports in one calm surface.",
+    color: "blue",
     description:
-      "Nimbus is a real-time analytics workspace for small teams — dashboards, alerts, and reports in one calm, fast surface. Built for teams that want numbers without the noise.",
-    bullets: [
+      "Nimbus is a real-time analytics workspace for small teams — dashboards, alerts, and scheduled reports in one fast surface. Built for teams that want numbers without the noise.",
+    features: [
       "Live dashboards with sub-second chart updates over WebSockets",
       "Role-based workspaces with granular, per-view permissions",
       "Scheduled reports that land in Slack and email automatically",
     ],
-    tags: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Postgres", "Redis"],
-    href: "#",
+    tech: [
+      { name: "NextJS", icon: "nextjs_icon_dark" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Redis", icon: "nodejs" },
+    ],
   },
   {
+    id: "insightboard",
     name: "InsightBoard AI",
-    status: "Competition build",
-    accent: "#dc2626",
-    thumb: ["#0d0a14", "#312e81"],
-    glyph: "I",
+    url: "#",
+    screen: "chat",
+    imageFit: "contain",
+    gradient:
+      "linear-gradient(10deg, rgb(88, 28, 135) 49.9%, rgb(88, 28, 135) 81.7%, rgb(168, 85, 247) 99.88%, rgb(233, 213, 255) 113.5%)",
+    textColor: "text-purple-200",
+    shadow: "shadow-[0_0_30px_#7E22CE]",
+    headerText:
+      "RAG-powered document intelligence with citations, streaming answers, and semantic search.",
+    color: "purple",
     description:
-      "InsightBoard AI turns messy documents into decision-ready summaries. A RAG pipeline with citations keeps every claim traceable, and the whole thing won its hackathon bracket.",
-    bullets: [
+      "InsightBoard AI turns messy documents into decision-ready summaries. A RAG pipeline with citations keeps every claim traceable — the whole thing won its hackathon bracket.",
+    features: [
       "Retrieval-augmented answers with inline citations to source pages",
       "Streaming responses with token-level latency under 300ms",
       "Document library with OCR, chunking, and semantic search",
     ],
-    tags: ["Next.js", "LangChain", "FastAPI", "Postgres", "Framer Motion"],
-    href: "#",
+    tech: [
+      { name: "NextJS", icon: "nextjs_icon_dark" },
+      { name: "Motion", icon: "Motion_dark" },
+      { name: "FastAPI", icon: "Express.js_dark" },
+      { name: "PostgreSQL", icon: "postgresql" },
+    ],
   },
   {
+    id: "fluxmart",
     name: "Fluxmart Store",
-    status: "Published",
-    accent: "#2563eb",
-    thumb: ["#0a1020", "#1e3a8a"],
-    glyph: "F",
+    url: "#",
+    screen: "store",
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(19, 78, 74) 49.9%, rgb(19, 78, 74) 81.7%, rgb(45, 212, 191) 99.88%, rgb(204, 251, 241) 113.5%)",
+    textColor: "text-teal-200",
+    shadow: "shadow-[0_0_30px_#134E4A]",
+    headerText:
+      "Headless commerce storefront with a one-page checkout that actually converts.",
+    color: "green",
     description:
       "Fluxmart is a headless commerce storefront with a checkout that converts. Sub-second page loads, optimistic cart updates, and payments that just work.",
-    bullets: [
+    features: [
       "Edge-rendered catalogue with instant search and faceted filters",
       "One-page checkout with Stripe, UPI, and wallet support",
       "Admin panel for inventory, orders, and discount rules",
     ],
-    tags: ["Next.js", "Stripe", "Postgres", "Vercel", "TypeScript"],
-    href: "#",
+    tech: [
+      { name: "NextJS", icon: "nextjs_icon_dark" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Stripe", icon: "zod" },
+      { name: "Vercel", icon: "Vercel_dark" },
+    ],
   },
   {
+    id: "cafe",
     name: "Cafe Aroma",
-    status: "Client work",
-    accent: "#dc2626",
-    thumb: ["#140d06", "#7c2d12"],
-    glyph: "C",
+    url: "#",
+    screen: "menu",
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(136, 19, 55) 49.9%, rgb(136, 19, 55) 81.7%, rgb(190, 24, 93) 99.88%, rgb(251, 207, 232) 113.5%)",
+    textColor: "text-rose-200",
+    shadow: "shadow-[0_0_30px_#9F1239]",
+    headerText:
+      "Editorial site for a specialty coffee roaster — menu, story, and online ordering.",
+    color: "red",
     description:
       "A warm, editorial site for a specialty coffee roaster — menu, story, and online ordering. Built with the owner, not just for them, so updates take minutes.",
-    bullets: [
+    features: [
       "CMS-driven menu that the staff updates from their phones",
       "Ordering flow with pickup slots and WhatsApp confirmation",
       "Lighthouse 98+ across the board on 3G hardware",
     ],
-    tags: ["Next.js", "Prisma", "Cloudinary", "Tailwind CSS"],
-    href: "#",
+    tech: [
+      { name: "NextJS", icon: "nextjs_icon_dark" },
+      { name: "Prisma", icon: "Prisma_dark" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+    ],
   },
   {
-    name: "FitTrack Mobile",
-    status: "In progress",
-    accent: "#ea580c",
-    thumb: ["#0c1210", "#365314"],
-    glyph: "W",
+    id: "fittrack",
+    name: "FitTrack",
+    url: "#",
+    screen: "mobile",
+    imageFit: "fill",
+    gradient:
+      "linear-gradient(12deg, rgb(63, 63, 70) 49.9%, rgb(63, 63, 70) 81.7%, rgb(113, 113, 122) 99.88%, rgb(250, 250, 250) 113.5%)",
+    textColor: "text-zinc-200",
+    shadow: "shadow-[0_0_30px_#71717A]",
+    headerText:
+      "Offline-first training companion — log lifts anywhere, sync later, see trends.",
+    color: "neutral",
     description:
       "FitTrack is an offline-first training companion — log lifts anywhere, sync later. Charts that actually motivate, not decorate.",
-    bullets: [
+    features: [
       "Offline-first storage with conflict-free background sync",
       "Personal-record detection with plate-math calculator",
       "Weekly trends rendered with custom canvas charts",
     ],
-    tags: ["Flutter", "Firebase", "Riverpod", "Charts"],
-    href: "#",
+    tech: [
+      { name: "Flutter", icon: "expo" },
+      { name: "Firebase", icon: "bun" },
+      { name: "TypeScript", icon: "typescript" },
+    ],
   },
   {
-    name: "AgroSense Assist",
-    status: "Competition build",
-    accent: "#dc2626",
-    thumb: ["#0a1208", "#14532d"],
-    glyph: "A",
+    id: "agrosense",
+    name: "AgroSense",
+    url: "#",
+    screen: "field",
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(22, 101, 52) 49.9%, rgb(22, 101, 52) 81.7%, rgb(74, 222, 128) 99.88%, rgb(254, 249, 195) 113.5%)",
+    textColor: "text-green-200",
+    shadow: "shadow-[0_0_30px_#166534]",
+    headerText:
+      "Sensor pipeline + AI assistant delivering irrigation and disease alerts over SMS.",
+    color: "green",
     description:
       "AgroSense pairs low-cost sensors with an AI assistant so small-hold farmers get irrigation and disease alerts in plain language, over SMS. Runner-up at CodeStorm 2026.",
-    bullets: [
+    features: [
       "Sensor pipeline with anomaly detection for moisture and pH",
       "Multilingual assistant over SMS with zero-app onboarding",
       "Field dashboard tuned for patchy rural connectivity",
     ],
-    tags: ["Next.js", "Gemini", "Twilio", "FastAPI"],
-    href: "#",
+    tech: [
+      { name: "NextJS", icon: "nextjs_icon_dark" },
+      { name: "Gemini", icon: "Sanity_dark" },
+      { name: "FastAPI", icon: "Express.js_dark" },
+      { name: "Docker", icon: "docker" },
+    ],
   },
 ];
 
 /* ------------------------------ skillset ---------------------------------- */
 
-export const skillset: { name: string; hue: string; icon?: string }[] = [
-  { name: "ReactJS", hue: "#61DAFB", icon: "react" },
-  { name: "NextJS", hue: "#ffffff", icon: "nextjs" },
-  { name: "TypeScript", hue: "#3178C6", icon: "typescript" },
-  { name: "Tailwind CSS", hue: "#38BDF8", icon: "tailwind" },
-  { name: "Motion", hue: "#0055FF", icon: "framer" },
-  { name: "Framer Motion", hue: "#0055FF", icon: "framer" },
-  { name: "GSAP", hue: "#88CE02", icon: "gsap" },
-  { name: "Three.js", hue: "#ffffff", icon: "three" },
-  { name: "NodeJS", hue: "#5FA04E", icon: "nodejs" },
-  { name: "ExpressJS", hue: "#a3a3a3", icon: "express" },
-  { name: "FastAPI", hue: "#009688", icon: "fastapi" },
-  { name: "PostgreSQL", hue: "#4169E1", icon: "postgres" },
-  { name: "MongoDB", hue: "#47A248", icon: "mongodb" },
-  { name: "Prisma", hue: "#a3a3a3", icon: "prisma" },
-  { name: "Redis", hue: "#FF4438", icon: "redis" },
-  { name: "LangChain", hue: "#22c55e", icon: "langchain" },
-  { name: "Gemini", hue: "#3b82f6", icon: "gemini" },
-  { name: "Claude", hue: "#D97757", icon: "anthropic" },
-  { name: "Zod", hue: "#3E67B1", icon: "zod" },
-  { name: "Flutter", hue: "#02569B", icon: "flutter" },
-  { name: "Docker", hue: "#2496ED", icon: "docker" },
-  { name: "Git", hue: "#F05032", icon: "git" },
-  { name: "GitHub", hue: "#ffffff", icon: "github" },
-  { name: "Vercel", hue: "#ffffff", icon: "vercel" },
-  { name: "AWS", hue: "#eab308", icon: "aws" },
-  { name: "Linux", hue: "#FCC624", icon: "linux" },
+export const skillset: { name: string; icon: string; variant?: "light" | "invert" | "invertDark" }[] = [
+  { name: "ReactJS", icon: "React_dark", variant: "light" },
+  { name: "NextJS", icon: "nextjs_icon_dark", variant: "invert" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+  { name: "Motion", icon: "Motion_dark", variant: "light" },
+  { name: "Sanity", icon: "Sanity_dark", variant: "light" },
+  { name: "Contentful", icon: "contentful", variant: "invertDark" },
+  { name: "NodeJS", icon: "nodejs" },
+  { name: "ExpressJS", icon: "Express.js_dark", variant: "light" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "MongoDB", icon: "MongoDB_dark", variant: "light" },
+  { name: "Prisma", icon: "Prisma_dark", variant: "light" },
+  { name: "Zustand", icon: "zustand-original" },
+  { name: "Zod", icon: "zod" },
+  { name: "pnpm", icon: "Pnpm_dark", variant: "light" },
+  { name: "Bun", icon: "bun" },
+  { name: "Git", icon: "git" },
+  { name: "GitHub", icon: "GitHub_dark", variant: "light" },
+  { name: "Vercel", icon: "Vercel_dark", variant: "light" },
+  { name: "AWS", icon: "Amazon Web Services_dark", variant: "light" },
+  { name: "Docker", icon: "docker" },
+  { name: "Expo", icon: "expo", variant: "invertDark" },
+  { name: "Clerk", icon: "Clerk_dark", variant: "light" },
+  { name: "Linux", icon: "linux" },
 ];
 
 export const skillsIntro = {
   eyebrow: "MY SKILLSET",
-  headingPlain: "The Magic",
+  headingPlain: "The Magic ",
   headingAccent: "Behind",
 };
 
@@ -198,93 +273,181 @@ export const qualities = [
   "Captivating",
 ];
 
-/* -------------------------------- voices ---------------------------------- */
+/* ------------------------------- about ------------------------------------ */
+
+export const aboutIntro = {
+  label: "A QUICK GLANCE",
+  headline: "Building the bridge between ideas and ",
+  headlineHighlight: "experiences",
+  paragraphs: [
+    "I'm Arjun Mehta, a full-stack developer who turns complex technical challenges into high-speed web products. I manage the entire stack with a focus on clean, reusable code and seamless performance — from the first brief to the deployed product.",
+    "As the builder of Fluxmart and InsightBoard, I ship products end-to-end: storefronts that convert, AI tools people actually use, and dashboards that stay calm under load.",
+    "My code is built to last, helping your product reach the next level!",
+  ],
+  ctaText: "Dive in deeper",
+  ctaLink: "#contact",
+};
+
+export const aboutCarousel = [
+  { title: "I Eat", icon: "utensils", from: "#7c2d12", to: "#f59e0b" },
+  { title: "I Travel", icon: "plane", from: "#0e7490", to: "#67e8f9" },
+  { title: "I Code", icon: "code", from: "#1e1b4b", to: "#818cf8" },
+];
+
+/* ------------------------------- voices ----------------------------------- */
 
 export interface Voice {
-  quote: string;
-  name: string;
-  role: string;
-  hue: string;
+  content: string;
+  author: string;
+  position: string;
+  logo: "trend" | "info" | "layers" | "google" | "amazon" | "microsoft" | "meta";
 }
 
 export const voicesIntro = {
   eyebrow: "WHAT OTHERS SAY",
-  headingPlain: "The Voices",
+  headingPlain: "The Voices ",
   headingAccent: "Behind",
 };
 
 export const voices: Voice[] = [
   {
-    quote:
-      "Arjun shipped our storefront in five weeks and it genuinely converts. The checkout he built pays for itself every single month.",
-    name: "Priya Raghavan",
-    role: "Founder, Fluxmart",
-    hue: "#3b82f6",
+    content:
+      "Arjun's attention to detail and focus on smooth interfaces helped refine our product significantly. His frontend skills stand out clearly.",
+    author: "Priya Raghavan",
+    position: "Founder, Fluxmart",
+    logo: "trend",
   },
   {
-    quote:
-      "He treats motion like a craft — nothing bounces for the sake of it, and the site still feels alive. Clients notice it before they can name it.",
-    name: "Dhruv Anand",
-    role: "Design Lead, Studio North",
-    hue: "#ff00cc",
+    content:
+      "Working with Arjun has been genuinely positive. He brings strong full-stack knowledge and a fresh perspective to every problem, making collaboration smooth.",
+    author: "Dhruv Anand",
+    position: "Design Lead, Studio North",
+    logo: "info",
   },
   {
-    quote:
-      "The AI summary tool he prototyped at HackSprint became our product. Same architecture, same care — judges and users agreed.",
-    name: "Kavya Shetty",
-    role: "CTO, InsightBoard",
-    hue: "#22c55e",
+    content:
+      "Arjun contributed solid improvements through structured thinking and clear communication. He's someone you can rely on when building quality interfaces.",
+    author: "Kavya Shetty",
+    position: "CTO, InsightBoard",
+    logo: "layers",
   },
   {
-    quote:
-      "Deadlines held, code was clean, and when the scope grew he told us the trade-offs instead of pretending. Rare combination.",
-    name: "Rohit Iyer",
-    role: "Owner, Cafe Aroma",
-    hue: "#ff8000",
+    content:
+      "Arjun stands out as a reliable contributor. His clean code and user-friendly interfaces consistently add value with dependable initiative.",
+    author: "Rohit Iyer",
+    position: "Owner, Cafe Aroma",
+    logo: "google",
+  },
+  {
+    content:
+      "Arjun is a great developer who understood our needs and improved things effectively. His attention to detail made collaboration comfortable.",
+    author: "Meera Krishnan",
+    position: "PM, Retail Platform",
+    logo: "amazon",
+  },
+  {
+    content:
+      "Arjun brings balanced technical understanding and practical thinking. His full-stack knowledge simplified complex ideas into usable, elegant interfaces.",
+    author: "Vikram Shah",
+    position: "Senior Developer, Fintech",
+    logo: "microsoft",
+  },
+  {
+    content:
+      "I've worked with Arjun on challenging tasks. His structured, calm approach and grasp of frontend concepts helps move work forward efficiently.",
+    author: "Sara Thomas",
+    position: "Engineering Manager, SaaS",
+    logo: "meta",
   },
 ];
 
-/* ------------------------------- contact ---------------------------------- */
+/* ------------------------------ bento ------------------------------------- */
 
-export const socials = [
-  { label: "GitHub", href: "https://github.com/yourname", icon: "github" as const, hover: "hover:text-green-600 dark:hover:text-green-500" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/yourname", icon: "linkedin" as const, hover: "hover:text-[#0A66C2]" },
-  { label: "Instagram", href: "https://instagram.com/yourname", icon: "instagram" as const, hover: "hover:text-[#E4405F]" },
-  { label: "WhatsApp", href: "https://wa.me/910000000000", icon: "whatsapp" as const, hover: "hover:text-[#25D366]" },
+export const philosophyItems = [
+  {
+    label: "Motion",
+    title: "Micro-interactions",
+    description: "Subtle movement that confirms intent — never distracting.",
+  },
+  {
+    label: "Type",
+    title: "Typography",
+    description: "Clean hierarchy and rhythm for effortless scanning.",
+  },
+  {
+    label: "Feedback",
+    title: "Responsiveness",
+    description: "Every hover, click, and focus gets a crisp response.",
+  },
+  {
+    label: "Craft",
+    title: "Attention to detail",
+    description: "Polish lives in the edges: spacing, timing, and states.",
+  },
 ];
 
-export const contactIntro = {
-  eyebrow: "GET IN TOUCH",
-  headingPlain: "Let's build",
-  headingAccent: "something real.",
-  note: "Project enquiries · India & worldwide",
+export const globeLocations = [
+  { key: "india", label: "India", lat: 20.5937, lng: 78.9629 },
+  { key: "usa", label: "USA", lat: 37.0902, lng: -95.7129 },
+  { key: "uk", label: "UK", lat: 55.3781, lng: -3.436 },
+];
+
+/* ---------------------------- livetouch ----------------------------------- */
+
+export const curtainsIntro = {
+  eyebrow: "Behind the Curtains",
+  headingPlain: "Decoding logic",
+  headingAccent: "&& the lyrics",
 };
 
-/* footer link columns (the white rounded card) */
-export const footerColumns: { title: string; links: { label: string; href: string }[] }[] = [
+/* ------------------------------- footer ----------------------------------- */
+
+export const footerIntro = {
+  headingTop: "Let's create",
+  headingBottom: "something real.",
+  signature: "Arjun Mehta",
+  blurb:
+    "Building digital experiences that matter, one line of code at a time. Crafting interfaces that feel alive, solving problems that make a difference, and turning ideas into reality. Every pixel has a purpose. Every interaction tells a story.",
+};
+
+export const footerColumns: { title: string; links: { name: string; href: string }[] }[] = [
   {
-    title: "Pages",
+    title: "General",
     links: [
-      { label: "Home", href: "#top" },
-      { label: "Work", href: "#work" },
-      { label: "Skills", href: "#skills" },
-      { label: "Voices", href: "#voices" },
+      { name: "Home", href: "#top" },
+      { name: "Work", href: "#work" },
+      { name: "Skills", href: "#skills" },
+      { name: "Voices", href: "#voices" },
     ],
   },
   {
-    title: "Connect",
+    title: "About",
     links: [
-      { label: "Email", href: "mailto:hello@arjunmehta.dev" },
-      { label: "WhatsApp", href: "https://wa.me/910000000000" },
-      { label: "Book a Call", href: "mailto:hello@arjunmehta.dev" },
+      { name: "About Me", href: "#about" },
+      { name: "Projects", href: "#work" },
+      { name: "Contact", href: "#contact" },
     ],
   },
   {
-    title: "Socials",
+    title: "Startup",
     links: [
-      { label: "GitHub", href: "https://github.com/yourname" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/yourname" },
-      { label: "Instagram", href: "https://instagram.com/yourname" },
+      { name: "Fluxmart", href: "#" },
+      { name: "Fluxmart Admin", href: "#" },
+      { name: "InsightBoard", href: "#" },
+    ],
+  },
+  {
+    title: "Products",
+    links: [
+      { name: "Nimbus", href: "#" },
+      { name: "FitTrack", href: "#" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy Policy", href: "#" },
+      { name: "Terms & Conditions", href: "#" },
     ],
   },
 ];
