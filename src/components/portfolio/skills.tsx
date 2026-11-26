@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { marqueeSkills, skillCategories, skillsIntro } from "@/lib/data";
+import { SplitReveal } from "./motion-primitives";
 
 /**
  * The stack — dual-direction skill marquees up top, then a filterable field
@@ -102,15 +103,9 @@ export function Skills() {
               <span className="h-2 w-2 rounded-full bg-sky" aria-hidden="true" />
               {skillsIntro.eyebrow}
             </p>
-            <motion.h2
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="t-heading-lg mt-5"
-            >
-              {skillsIntro.heading}
-            </motion.h2>
+            <h2 className="t-heading-lg mt-5">
+              <SplitReveal text={skillsIntro.heading} />
+            </h2>
             <p className="t-sm mt-4 max-w-[56ch] text-stone">{skillsIntro.body}</p>
           </div>
 

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { honors, honorsIntro } from "@/lib/data";
+import { SplitReveal } from "./motion-primitives";
 
 /**
  * Recognition — grass band with award cards that stack like pillows on scroll.
@@ -25,15 +26,9 @@ export function Honors() {
           <span className="h-2 w-2 rounded-full bg-white" aria-hidden="true" />
           {honorsIntro.eyebrow}
         </motion.p>
-        <motion.h2
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="t-heading-lg mt-4 max-w-[16ch]"
-        >
-          {honorsIntro.heading}
-        </motion.h2>
+        <h2 className="t-heading-lg mt-4 max-w-[16ch]">
+          <SplitReveal text={honorsIntro.heading} delay={0.1} />
+        </h2>
 
         <div className="mx-auto mt-[clamp(24px,4vh,48px)] w-full max-w-[600px]">
           {honors.map((h, i) => (

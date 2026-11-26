@@ -1,7 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { profile, projects, stats } from "@/lib/data";
+import { EASE } from "./motion-primitives";
 
 /** CSS-mock "screenshot" used on deck cards and work cards (swap for real images). */
 export function MockShot({
@@ -41,12 +43,12 @@ export function MockShot({
   );
 }
 
-const fadeUp = {
+const rise = {
   hidden: { opacity: 0, y: 24 },
   show: (d: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: d, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.7, delay: d, ease: EASE },
   }),
 };
 
@@ -54,16 +56,26 @@ export function Hero() {
   const deck = [...projects, ...projects].slice(0, 24); // 24 cards around the ring
   const angle = 360 / deck.length;
 
+  // hero content fades away as the page scrolls over the sticky band
+  const ref = useRef<HTMLElement>(null);
+  const { scrollY } = useScroll();
+  const [vh] = [typeof window !== "undefined" ? window.innerHeight : 900];
+  const opacity = useTransform(scrollY, [0, vh * 0.85], [1, 0]);
+  const y = useTransform(scrollY, [0, vh * 0.85], [0, -70]);
+
+  const name = profile.name.toUpperCase();
+
   return (
     <section
       id="top"
+      ref={ref}
       aria-label="Intro"
       className="sticky top-0 z-0 flex min-h-[100lvh] flex-col overflow-hidden bg-grass"
     >
-      <div className="flex w-full grow flex-col">
+      <motion.div style={{ opacity, y }} className="flex w-full grow flex-col">
         <div className="wrap flex grow flex-col items-center justify-center pb-4 pt-24 text-center">
           <motion.p
-            variants={fadeUp}
+            variants={rise}
             initial="hidden"
             animate="show"
             custom={0.05}
@@ -78,17 +90,29 @@ export function Hero() {
 
           <h1 className="overflow-hidden px-2">
             <motion.span
-              variants={fadeUp}
+              className="block whitespace-nowrap text-[clamp(2.6rem,11.5vw,8.75rem)] font-medium leading-[0.95] tracking-[-0.06em]"
               initial="hidden"
               animate="show"
-              custom={0.15}
-              className="block whitespace-nowrap text-[clamp(2.6rem,11.5vw,8.75rem)] font-medium leading-[0.95] tracking-[-0.06em]"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.045, delayChildren: 0.18 } } }}
+              aria-label={name}
             >
-              {profile.name.toUpperCase()}
+              {name.split("").map((ch, i) => (
+                <motion.span
+                  key={`${ch}-${i}`}
+                  aria-hidden="true"
+                  className="inline-block will-change-transform"
+                  variants={{
+                    hidden: { y: "110%", rotate: 3 },
+                    show: { y: 0, rotate: 0, transition: { duration: 0.65, ease: EASE } },
+                  }}
+                >
+                  {ch === " " ? "\u00A0" : ch}
+                </motion.span>
+              ))}
             </motion.span>
           </h1>
           <motion.p
-            variants={fadeUp}
+            variants={rise}
             initial="hidden"
             animate="show"
             custom={0.3}
@@ -97,7 +121,7 @@ export function Hero() {
             {profile.role}
           </motion.p>
           <motion.p
-            variants={fadeUp}
+            variants={rise}
             initial="hidden"
             animate="show"
             custom={0.42}
@@ -107,7 +131,7 @@ export function Hero() {
           </motion.p>
           {/* parthh.in-style impact line */}
           <motion.p
-            variants={fadeUp}
+            variants={rise}
             initial="hidden"
             animate="show"
             custom={0.5}
@@ -119,7 +143,7 @@ export function Hero() {
 
         {/* rotating deck */}
         <motion.div
-          variants={fadeUp}
+          variants={rise}
           initial="hidden"
           animate="show"
           custom={0.6}
@@ -146,7 +170,7 @@ export function Hero() {
 
         {/* stat chips */}
         <motion.div
-          variants={fadeUp}
+          variants={rise}
           initial="hidden"
           animate="show"
           custom={0.75}
@@ -156,7 +180,7 @@ export function Hero() {
           <span className="pill bg-white/70 text-ink">{stats.podiums} podiums</span>
           <span className="pill bg-white/70 text-ink">{stats.clients} client builds</span>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

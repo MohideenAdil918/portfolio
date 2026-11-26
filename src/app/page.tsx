@@ -5,9 +5,11 @@ import { Method } from "@/components/portfolio/method";
 import { Work } from "@/components/portfolio/work";
 import { Spotlight } from "@/components/portfolio/spotlight";
 import { Skills } from "@/components/portfolio/skills";
+import { WordMarquee } from "@/components/portfolio/word-marquee";
 import { Honors } from "@/components/portfolio/honors";
 import { About } from "@/components/portfolio/about";
 import { Contact, Footer } from "@/components/portfolio/contact";
+import { CommandMenu } from "@/components/portfolio/command-menu";
 
 /** Hand-off wave: cream band above, colored fill below. */
 function Wave({ fill }: { fill: string }) {
@@ -41,12 +43,14 @@ export default function Home() {
           <Work />
           <Spotlight />
           <Skills />
+          <WordMarquee />
           <Honors />
           <About />
           <Contact />
           <Footer />
         </div>
       </main>
+      <CommandMenu />
     </div>
   );
 }

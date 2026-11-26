@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, profile } from "@/lib/data";
 
@@ -64,15 +65,20 @@ export function Header() {
           </a>
           <nav aria-label="Site" className="hidden md:block">
             <ul className="flex items-center gap-8" role="list">
-              {nav.map((item) => (
-                <li key={item.href}>
+              {nav.map((item, i) => (
+                <motion.li
+                  key={item.href}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.15 + i * 0.06 }}
+                >
                   <a
                     href={item.href}
                     className="text-[13px] font-medium uppercase tracking-[0.12em] opacity-60 transition-opacity duration-300 hover:opacity-100"
                   >
                     {item.label}
                   </a>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </nav>

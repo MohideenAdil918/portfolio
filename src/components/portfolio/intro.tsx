@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { profile, stats } from "@/lib/data";
+import { Magnetic, SplitReveal } from "./motion-primitives";
 
 const tally = [
   {
@@ -81,27 +82,25 @@ export function Intro() {
           <span className="h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
           {profile.role} · {profile.location}
         </p>
-        <motion.h2
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease }}
-          className="t-heading mt-8 max-w-[24ch]"
-        >
-          I build websites, mobile apps, and practical AI tools. I use AI
-          throughout development and understand the code well enough to review,
-          debug, and refine it.
-        </motion.h2>
+        <h2 className="t-heading mt-8 max-w-[24ch]">
+          <SplitReveal
+            text="I build websites, mobile apps, and practical AI tools. I use AI throughout development and understand the code well enough to review, debug, and refine it."
+          />
+        </h2>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#work" className="pill bg-grass text-ink">
-            See the work
-            <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
-          </a>
-          <a href="#method" className="pill pillow rounded-full">
-            How I ship
-            <span className="h-2 w-2 rounded-full bg-coral" aria-hidden="true" />
-          </a>
+          <Magnetic>
+            <a href="#work" className="pill bg-grass text-ink">
+              See the work
+              <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="#method" className="pill pillow rounded-full">
+              How I ship
+              <span className="h-2 w-2 rounded-full bg-coral" aria-hidden="true" />
+            </a>
+          </Magnetic>
         </div>
 
         {/* tallies */}

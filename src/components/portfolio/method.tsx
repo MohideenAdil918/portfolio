@@ -1,21 +1,59 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { methodSteps, toolbox } from "@/lib/data";
+import { EASE, SplitReveal } from "./motion-primitives";
 
 /**
  * "How I build" — night band with a winding road that draws itself on scroll.
- * Stations (pills) sit on the curve, alternating up / down like the original.
+ * Stations (pills) sit on the curve; a white traveler dot rides the road,
+ * sampled from the real path geometry (like the original's data-traveller).
  */
 export function Method() {
   const ref = useRef<HTMLElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
 
   const roadLength = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
+
+  // sample the road once, then ride it imperatively on scroll (no re-renders)
+  const pathReadyRef = useRef<{ xs: number[]; ys: number[] } | null>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const p = pathRef.current;
+    if (!p) return;
+    const L = p.getTotalLength();
+    const N = 90;
+    const xs: number[] = [];
+    const ys: number[] = [];
+    for (let i = 0; i <= N; i++) {
+      const pt = p.getPointAtLength((L * i) / N);
+      xs.push(pt.x);
+      ys.push(pt.y);
+    }
+    pathReadyRef.current = { xs, ys };
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const s = pathReadyRef.current;
+    const dot = dotRef.current;
+    if (!s || !dot) return;
+    const t = Math.min(Math.max(v / 0.8, 0), 1);
+    const idx = t * (s.xs.length - 1);
+    const i0 = Math.floor(idx);
+    const i1 = Math.min(i0 + 1, s.xs.length - 1);
+    const f = idx - i0;
+    const x = s.xs[i0] + (s.xs[i1] - s.xs[i0]) * f;
+    const y = s.ys[i0] + (s.ys[i1] - s.ys[i0]) * f;
+    dot.style.left = `${(x / 1200) * 100}%`;
+    dot.style.top = `${(y / 520) * 100}%`;
+    dot.style.opacity = v > 0.02 && v < 0.8 ? "1" : "0";
+  });
 
   return (
     <section
@@ -31,15 +69,9 @@ export function Method() {
             <span className="h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
             How I build
           </p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="t-heading-lg mt-5 max-w-[20ch]"
-          >
-            AI-assisted builds. Hands-on coding.
-          </motion.h2>
+          <h2 className="t-heading-lg mt-5 max-w-[20ch]">
+            <SplitReveal text="AI-assisted builds. Hands-on coding." />
+          </h2>
         </div>
 
         <div className="wrap mt-6 w-full md:mt-10">
@@ -52,6 +84,7 @@ export function Method() {
               fill="none"
             >
               <path
+                ref={pathRef}
                 d="M90 140 C 190 140 230 380 330 380 S 500 140 600 140 S 770 380 870 380 S 1010 140 1110 140"
                 stroke="var(--color-night-soft)"
                 strokeWidth="10"
@@ -65,6 +98,15 @@ export function Method() {
                 style={{ pathLength: roadLength }}
               />
             </svg>
+
+            {/* traveler dot riding the road */}
+            <div
+              ref={dotRef}
+              style={{ left: "7.5%", top: "26.9%", opacity: 0 }}
+              className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200"
+            >
+              <span className="block h-3.5 w-3.5 rounded-full border-[3px] border-grass bg-white shadow-[0_2px_10px_rgba(0,0,0,0.35)]" />
+            </div>
 
             <ol
               role="list"
@@ -87,7 +129,7 @@ export function Method() {
                     transition={{
                       duration: 0.5,
                       delay: 0.12 * i,
-                      ease: [0.22, 1, 0.36, 1],
+                      ease: EASE,
                     }}
                     className="block"
                   >
@@ -104,7 +146,7 @@ export function Method() {
           </div>
         </div>
 
-        {/* toolbox marquee */}
+        {/* toolbox */}
         <div className="wrap mt-8 w-full md:mt-12">
           <p className="t-micro text-fog">Working with</p>
           <div className="mt-4 flex flex-wrap gap-2.5">

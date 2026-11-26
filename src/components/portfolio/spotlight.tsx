@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { spotlight, projects } from "@/lib/data";
 import { MockShot } from "./hero";
+import { SplitReveal } from "./motion-primitives";
 
 /**
  * "Inside a live build" — a featured case study with numbered panels,
@@ -22,15 +23,9 @@ export function Spotlight() {
             <span className="h-2 w-2 rounded-full bg-coral" aria-hidden="true" />
             {spotlight.eyebrow}
           </p>
-          <motion.h2
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7, ease }}
-            className="t-heading mt-6 max-w-[18ch]"
-          >
-            Start with the interface.
-          </motion.h2>
+          <h2 className="t-heading mt-6 max-w-[18ch]">
+            <SplitReveal text="Start with the interface." />
+          </h2>
           <p className="t-sm mt-4 max-w-[42ch] text-stone">
             {spotlight.caseStudyText}
           </p>
@@ -54,6 +49,17 @@ export function Spotlight() {
               {spotlight.visitCta}
             </a>
           </div>
+          {/* parthh.in-style tech chips */}
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
+            {featured.tags.map((t) => (
+              <li
+                key={t}
+                className="t-micro rounded-full border border-ink/10 bg-white px-3 py-1.5 text-stone"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* numbered panels */}

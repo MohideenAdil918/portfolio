@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ledger, offer, profile } from "@/lib/data";
+import { Magnetic, SplitReveal } from "./motion-primitives";
 
 /**
  * About — bio heading with the coral squiggle, a bordered ledger of
@@ -20,15 +21,9 @@ export function About() {
               <span className="h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
               About
             </p>
-            <motion.h2
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, ease }}
-              className="t-heading mt-6 max-w-[24ch]"
-            >
-              {profile.bio}
-            </motion.h2>
+            <h2 className="t-heading mt-6 max-w-[24ch]">
+              <SplitReveal text={profile.bio} />
+            </h2>
             <svg
               viewBox="0 0 240 26"
               fill="none"
@@ -90,10 +85,12 @@ export function About() {
                   </li>
                 ))}
               </ul>
-              <a href={`mailto:${profile.email}`} className="pill bg-grass text-ink">
-                {offer.cta}
-                <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
-              </a>
+              <Magnetic>
+                <a href={`mailto:${profile.email}`} className="pill bg-grass text-ink">
+                  {offer.cta}
+                  <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
+                </a>
+              </Magnetic>
             </div>
           </motion.div>
         </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Github, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { nav, profile, socials } from "@/lib/data";
+import { Magnetic, Pop, SplitReveal } from "./motion-primitives";
 
 function SocialIcon({ icon }: { icon: (typeof socials)[number]["icon"] }) {
   const cls = "h-[19px] w-[19px]";
@@ -53,7 +54,9 @@ export function Contact() {
           {profile.enquiryLine}
         </p>
 
-        <h2 className="t-display mt-8">Let&rsquo;s build.</h2>
+        <h2 className="t-display mt-8">
+          <SplitReveal text="Let’s build." />
+        </h2>
         <svg
           viewBox="0 0 240 26"
           fill="none"
@@ -70,13 +73,15 @@ export function Contact() {
         </svg>
 
         <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="pill pillow rounded-full py-3.5"
-          >
-            {profile.email}
-            <span className="h-2 w-2 rounded-full bg-sky" aria-hidden="true" />
-          </a>
+          <Magnetic>
+            <a
+              href={`mailto:${profile.email}`}
+              className="pill pillow rounded-full py-3.5"
+            >
+              {profile.email}
+              <span className="h-2 w-2 rounded-full bg-sky" aria-hidden="true" />
+            </a>
+          </Magnetic>
           <button
             type="button"
             onClick={copyEmail}
@@ -99,17 +104,19 @@ export function Contact() {
           role="list"
           aria-label="Profiles"
         >
-          {socials.map((s) => (
+          {socials.map((s, i) => (
             <li key={s.label}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="pillow flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 hover:-translate-y-1"
-              >
-                <SocialIcon icon={s.icon} />
-              </a>
+              <Pop order={i}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="pillow flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <SocialIcon icon={s.icon} />
+                </a>
+              </Pop>
             </li>
           ))}
         </ul>
@@ -138,24 +145,28 @@ export function Footer() {
       </svg>
       <div className="bg-sun pt-10 pb-[max(28px,env(safe-area-inset-bottom))] text-ink">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-          <p className="flex items-center gap-3">
+          <Pop order={0} className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-white">
               <span className="h-4 w-4 rounded-full bg-grass" aria-hidden="true" />
             </span>
             <span className="t-label">{profile.name}</span>
-          </p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2" role="list">
-            {nav.slice(0, 3).map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="u-link t-sm">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="t-micro tnum text-ink/70">
-            © {year} {profile.name} · {profile.location}
-          </p>
+          </Pop>
+          <Pop order={1} className="inline-flex">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2" role="list">
+              {nav.slice(0, 3).map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="u-link t-sm">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Pop>
+          <Pop order={2} className="inline-flex">
+            <p className="t-micro tnum text-ink/70">
+              © {year} {profile.name} · {profile.location}
+            </p>
+          </Pop>
         </div>
       </div>
     </footer>
