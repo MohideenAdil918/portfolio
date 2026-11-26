@@ -20,7 +20,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { nav, profile, projects, socials } from "@/lib/data";
+import { nav, navMore, profile, showcase, socials } from "@/lib/data";
 
 /**
  * Command menu (borrowed from parthh.in) — a ⌘K / Ctrl-K palette with
@@ -37,8 +37,13 @@ export function CommandMenu() {
         setOpen((o) => !o);
       }
     };
+    const viaEvent = () => setOpen(true);
     document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
+    window.addEventListener("open-command-menu", viaEvent);
+    return () => {
+      document.removeEventListener("keydown", down);
+      window.removeEventListener("open-command-menu", viaEvent);
+    };
   }, []);
 
   const go = useCallback((id: string) => {
@@ -58,7 +63,7 @@ export function CommandMenu() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open Command Menu"
-        className="pillow fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full shadow-[0_12px_28px_-10px_rgba(30,32,27,0.45)] transition-transform duration-300 hover:-translate-y-1"
+        className="md:hidden fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1"
       >
         <CommandIcon size={18} strokeWidth={1.75} aria-hidden="true" />
         <span className="sr-only">⌘K</span>
@@ -70,18 +75,18 @@ export function CommandMenu() {
           <CommandEmpty>No results.</CommandEmpty>
 
           <CommandGroup heading="Navigate">
-            {nav.map((item) => (
+            {[...nav, ...navMore].map((item) => (
               <CommandItem key={item.href} onSelect={() => go(item.href)}>
                 <Map aria-hidden="true" className="mr-2 h-4 w-4" />
                 {item.label}
-                <span className="ml-auto t-micro text-stone">{item.href}</span>
+                <span className="ml-auto t-micro text-neutral-400">{item.href}</span>
               </CommandItem>
             ))}
           </CommandGroup>
           <CommandSeparator />
 
           <CommandGroup heading="Projects">
-            {projects.slice(0, 6).map((p) => (
+            {showcase.map((p) => (
               <CommandItem key={p.name} onSelect={() => go("#work")}>
                 <FolderGit2 aria-hidden="true" className="mr-2 h-4 w-4" />
                 {p.name}
@@ -105,7 +110,7 @@ export function CommandMenu() {
             >
               <Copy aria-hidden="true" className="mr-2 h-4 w-4" />
               {copied ? "Copied!" : "Copy email"}
-              <span className="ml-auto t-micro text-stone">{profile.email}</span>
+              <span className="ml-auto t-micro text-neutral-400">{profile.email}</span>
             </CommandItem>
             <CommandItem
               onSelect={() => {
@@ -132,7 +137,7 @@ export function CommandMenu() {
                 {s.label}
                 <ArrowDownRight
                   aria-hidden="true"
-                  className="ml-auto h-3.5 w-3.5 text-stone"
+                  className="ml-auto h-3.5 w-3.5 text-neutral-400"
                 />
               </CommandItem>
             ))}

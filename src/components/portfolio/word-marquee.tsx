@@ -1,47 +1,49 @@
 "use client";
 
+import { qualities } from "@/lib/data";
 import { StarGlyph } from "./motion-primitives";
 
-const WORDS = ["DESIGN", "BUILD", "SHIP", "ITERATE", "LEARN"];
+/* ------------------------------------------------------------------ */
+/*  Qualities marquee — parthh.in's "User-Friendly ★ Adaptive ★ …"     */
+/*  band: uppercase tracked words with star separators on a dark       */
+/*  strip, looping in both directions.                                 */
+/* ------------------------------------------------------------------ */
 
-/**
- * Giant word marquee with star separators — borrowed from parthh.in's
- * "User-Friendly ★ …" ticker. Purely decorative, edge-faded with a mask.
- */
-export function WordMarquee() {
-  const half = (key: string) => (
-    <div key={key} className="flex w-max items-center">
-      {[0, 1].map((rep) =>
-        WORDS.map((w, i) => (
-          <span key={`${key}-${rep}-${i}`} className="flex items-center">
-            <span className="t-heading-lg whitespace-nowrap px-7 text-ink/85">
-              {w}
-            </span>
-            <StarGlyph className="h-5 w-5 shrink-0" />
-          </span>
-        ))
-      )}
-    </div>
-  );
-
+function Row({ reverse }: { reverse: boolean }) {
   return (
     <div
-      aria-hidden="true"
-      className="overflow-hidden border-y border-ink/10 bg-cream py-8"
-      style={{
-        maskImage:
-          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        WebkitMaskImage:
-          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-      }}
+      className={`marquee-track ${reverse ? "reverse" : ""}`}
+      style={{ "--marquee-dur": reverse ? "44s" : "36s" } as React.CSSProperties}
     >
-      <div
-        className="marquee-track"
-        style={{ "--marquee-dur": "32s" } as React.CSSProperties}
-      >
-        {half("a")}
-        {half("b")}
-      </div>
+      {[0, 1].map((rep) => (
+        <div key={rep} className="inline-flex items-center">
+          {qualities.map((q, i) => (
+            <span key={`${q}-${rep}-${i}`} className="inline-flex items-center gap-2 lg:gap-4">
+              <span className="whitespace-nowrap px-2 text-sm md:text-lg lg:text-xl font-semibold uppercase tracking-[0.2em] text-gray-50">
+                {q}
+              </span>
+              <StarGlyph
+                className="h-4 w-4 lg:w-6 lg:h-6 shrink-0"
+                color={i % 3 === 0 ? "#ff8000" : i % 3 === 1 ? "#ff00cc" : "#0044ff"}
+              />
+            </span>
+          ))}
+        </div>
+      ))}
     </div>
+  );
+}
+
+export function WordMarquee() {
+  return (
+    <section
+      aria-hidden="true"
+      className="overflow-hidden bg-neutral-950 dark:bg-[#050505] py-10 lg:py-14 border-y border-white/5"
+    >
+      <div className="space-y-8">
+        <Row reverse={false} />
+        <Row reverse={true} />
+      </div>
+    </section>
   );
 }
