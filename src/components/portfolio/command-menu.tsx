@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ArrowDownRight,
-  Command as CommandIcon,
   Copy,
   FolderGit2,
   Mail,
@@ -62,16 +61,6 @@ export function CommandMenu() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open Command Menu"
-        className="md:hidden fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1"
-      >
-        <CommandIcon size={18} strokeWidth={1.75} aria-hidden="true" />
-        <span className="sr-only">⌘K</span>
-      </button>
-
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Search the site…" />
         <CommandList className="nice-scroll">

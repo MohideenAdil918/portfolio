@@ -23,18 +23,20 @@ export const profile = {
   eyebrowTagline: "Building the Future",
 };
 
-/* Pill nav: four primary pills + a More mega-dropdown. */
+/* Pill nav — mirrors parthh.in's [Home About Work …] pill rhythm.
+   Four primary pills + a More mega-dropdown (Labs card + rows) +
+   divider + theme toggle + Book a Call, all inside one dark pill. */
 export const nav = [
   { label: "Home", href: "#top" },
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
 ];
 
 export const navMore = [
-  { label: "Voices", note: "Testimonials", href: "#voices" },
-  { label: "GitHub", note: "Code & projects", href: "https://github.com/arjunmehta" },
-  { label: "Guestbook", note: "Sign my wall", href: "#guestbook" },
+  { label: "Links", sub: "Socials & Profiles", href: "#contact" },
+  { label: "Uses", sub: "My gear & software", href: "#skills" },
+  { label: "Guestbook", sub: "Sign my wall", href: "#voices" },
 ];
 
 export const socials = [
