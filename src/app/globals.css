@@ -357,6 +357,62 @@ button,
   animation: 6s infinite gradient-x;
 }
 
+/* ---- rainbow-border pill CTA (guestbook button, 1:1 from root.css) ---- */
+
+.runeai-gemini-btn {
+  cursor: pointer;
+  color: var(--foreground);
+  background-image: linear-gradient(#fff, #fff),
+    linear-gradient(#fff 50%, #12121399 80%, #12121300),
+    linear-gradient(90deg, #ff4500, #ff8c00, orange, #ffb347);
+  background-size: 200%;
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+  border: 1px solid #0000;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: 2s linear infinite runeai-rainbow;
+  display: inline-flex;
+  position: relative;
+}
+
+.runeai-gemini-btn:before {
+  content: "";
+  z-index: 0;
+  filter: blur(0.75rem);
+  background: linear-gradient(90deg, #ff4500, #ff8c00, orange, #ffb347) 0 0 / 200%;
+  width: 100%;
+  height: 20%;
+  animation: 2s linear infinite runeai-rainbow;
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.runeai-gemini-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px #4285f438, 0 6px 14px #ea433529;
+}
+
+.dark .runeai-gemini-btn {
+  color: #fff;
+  background-image: linear-gradient(#0a0a0a, #0a0a0a),
+    linear-gradient(#0a0a0a 50%, #fff9 80%, #0000),
+    linear-gradient(90deg, #ff4500, #ff8c00, orange, #ffb347);
+}
+
+@keyframes runeai-rainbow {
+  0% {
+    background-position: 0%;
+  }
+  to {
+    background-position: 200%;
+  }
+}
+
 /* hero gsap pipeline states */
 .gsap-hero-title,
 .gsap-hero-tagline {
@@ -449,6 +505,23 @@ button,
   position: relative;
 }
 
+/* content stays clear of the edge railings (1:1 root.css) */
+@media (min-width: 768px) {
+  .portfolio-page-shell {
+    padding-inline: calc(var(--guardrail-offset) + var(--guardrail-width));
+  }
+  .portfolio-page-shell > nav {
+    left: calc(var(--guardrail-offset) + var(--guardrail-width)) !important;
+    width: calc(100% - ((var(--guardrail-offset) + var(--guardrail-width)) * 2)) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio-page-shell {
+    overflow-x: clip;
+  }
+}
+
 .portfolio-guardrails {
   z-index: 35;
   position: fixed;
@@ -492,7 +565,7 @@ button,
   .portfolio-guardrails::before,
   .portfolio-guardrails::after {
     opacity: 0.5;
-    width: calc(var(--guardrail-width) * 0.5);
+    width: 24px;
   }
 }
 
