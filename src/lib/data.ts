@@ -33,14 +33,14 @@ export const nav = [
 
 export const navMore = [
   { label: "Voices", note: "Testimonials", href: "#voices" },
-  { label: "GitHub", note: "Code & projects", href: "https://github.com/yourname" },
+  { label: "GitHub", note: "Code & projects", href: "https://github.com/arjunmehta" },
   { label: "Guestbook", note: "Sign my wall", href: "#guestbook" },
 ];
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/yourname", hover: "#22c55e" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/yourname", hover: "#0A66C2" },
-  { label: "X", href: "https://x.com/yourname", hover: "#1DA1F2" },
+  { label: "GitHub", href: "https://github.com/arjunmehta", hover: "#22c55e" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/arjunmehta", hover: "#0A66C2" },
+  { label: "X", href: "https://x.com/arjunmehta", hover: "#1DA1F2" },
 ];
 
 /* ------------------------- showcase (VENTURE) ----------------------------- */

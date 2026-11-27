@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { Eye, ArrowRight } from "lucide-react";
-import { showcase, type ShowcaseProject } from "@/lib/data";
+import { ArrowRight } from "lucide-react";
+import { showcase, profile, type ShowcaseProject } from "@/lib/data";
 import { PhoneMock } from "./phone-mock";
 import { ScreenMock, screenAccent } from "./screen-mock";
 
@@ -414,11 +414,38 @@ export function Projects() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
+
+  const setCardRef = (el: HTMLDivElement | null, i: number) => {
+    cardRefs.current[i] = el;
+  };
+
+  /* the sticky details panel follows whichever card crosses the
+     upper-middle of the viewport — same behaviour as the original
+     ScrollTrigger onEnter/onEnterBack sync */
+  useEffect(() => {
+    if (!mounted) return;
+    const els = cardRefs.current.filter(Boolean) as HTMLDivElement[];
+    if (els.length === 0) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = els.indexOf(entry.target as HTMLDivElement);
+            if (idx >= 0) setActiveIndex(idx);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [mounted]);
 
   /* scroll progress over the whole card column */
   const { scrollYProgress } = useScroll({
@@ -437,8 +464,8 @@ export function Projects() {
       style={{ margin: 0, border: 0, position: "relative" }}
     >
       {mounted && <SectionHeading />}
-      <div className="flex flex-col w-full lg:max-w-[1488.8px]" style={{ margin: 0, border: 0, padding: 0, position: "relative" }}>
-        <div className="flex flex-col lg:flex-row w-full relative" style={{ gap: "clamp(2rem, 5vw, 4rem)", position: "relative" }}>
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col lg:max-w-[1400px]">
+        <div className="flex w-full flex-col lg:flex-row relative" style={{ gap: "clamp(2rem, 5vw, 4rem)", position: "relative" }}>
           {/* sticky box (CSS sticky replaces the GSAP pin) */}
           <div id="left-box-container" ref={containerRef} className="hidden lg:block lg:w-[40%] xl:w-[35%] lg:min-w-[340px] relative">
             <div
@@ -480,7 +507,7 @@ export function Projects() {
           {/* cards column */}
           <div className="right-container flex flex-col gap-8 sm:gap-10 lg:gap-y-24 w-full lg:flex-1 lg:min-w-0">
             {showcase.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} onRef={() => {}} onActive={setActiveIndex} />
+              <ProjectCard key={project.id} project={project} index={i} onRef={setCardRef} onActive={setActiveIndex} />
             ))}
           </div>
         </div>
@@ -489,7 +516,7 @@ export function Projects() {
         <div className="w-full flex justify-center items-center py-6 pb-16 sm:py-8 sm:pb-20 lg:py-20 lg:pb-20">
           <a
             className="group flex w-fit items-center justify-center gap-2 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors duration-300 font-outfit"
-            href="https://github.com/yourname"
+            href="https://github.com/arjunmehta"
             target="_blank"
             rel="noopener noreferrer"
           >

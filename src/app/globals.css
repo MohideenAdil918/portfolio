@@ -126,10 +126,14 @@
 
 /* ============ base ============ */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* must live in @layer base — unlayered rules would override every
+   Tailwind margin/padding utility (@layer utilities loses to unlayered CSS) */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 @theme inline {

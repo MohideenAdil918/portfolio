@@ -271,23 +271,27 @@ export function PillNav() {
         </div>
       </nav>
 
-      {/* mobile top bar */}
-      <div className="md:hidden fixed top-0 left-0 w-full z-[100] flex items-center justify-between px-4 h-14 bg-gradient-to-b from-[var(--background)] to-transparent">
-        <Link href="#top" className="flex items-center gap-2">
-          <span className="size-8 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center font-clash font-bold text-sm">
-            AM
-          </span>
-          <span className="font-clash font-semibold text-sm">{profile.name}</span>
-        </Link>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <button
-            aria-label="Open menu"
-            onClick={() => setMobileOpen(true)}
-            className="flex size-9 items-center justify-center rounded-full border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/5"
-          >
-            <Menu className="size-4" />
-          </button>
+      {/* mobile top pill — blurred glass bar (parthh.in mobile header) */}
+      <div className="md:hidden fixed top-4 left-0 w-full flex justify-center z-[100] px-4">
+        <div className="w-full flex justify-center">
+          <div className="h-[48px] w-full flex items-center px-3 shrink-0 gap-3 rounded-2xl bg-white/80 dark:bg-[#0a0a0a]/60 backdrop-blur-xl border border-neutral-200 dark:border-white/10 shadow-lg shadow-black/10 dark:shadow-black/20 overflow-hidden">
+            <Link href="#top" className="flex items-center gap-2">
+              <span className="size-8 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center font-clash font-bold text-sm">
+                AM
+              </span>
+              <span className="font-clash font-semibold text-sm">{profile.name}</span>
+            </Link>
+            <div className="flex items-center gap-2 ml-auto">
+              <ThemeToggle />
+              <button
+                aria-label="Open menu"
+                onClick={() => setMobileOpen(true)}
+                className="flex size-9 items-center justify-center rounded-full border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/5"
+              >
+                <Menu className="size-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 

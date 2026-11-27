@@ -1,0 +1,6 @@
+===== :root block (315 chars) =====
+:root{--font-outfit:"Outfit";--font-clash:"Clash Display";--font-agile:"Agile";--font-nyght-serif:"Nyght Serif";--font-fjalla:"Fjalla One";--font-helvetica:"Helvetica Local";--font-snell-roundhand:"Snell Roundhand Local";--font-elicit:"Elicit Script";--font-autography:"Autography";--font-cabinet:"Cabinet Grotesk"}
+
+===== .dark block (928 chars) =====
+.dark{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--background:#0a0a0a;--foreground:#ededed;--app-cursor:url(/cursor.svg) 6 5, auto;--surface:#111113;--surface-muted:#18181b;--border:#ffffff14;--border-strong:#ffffff24;--muted-foreground:#a1a1aa;--chili-400:#fb7185;--chili-500:#f43f5e;--code-frame-bg:var(--surface);--code-header-bg:color-mix(in srgb, var(--surface-muted) 35%, var(--surface));--code-viewport-bg:#050506;--code-frame-shadow:0 1px 2px #0000007a, 0 24px 80px -48px #000000e6;--circuit-fill:#fff;--circuit-stop:#fff;--bracket-stop:#fff;--skill-flower-overlay:linear-gradient(to bottom, transparent 0%, #000000b3 20%, black 50%, black 100%);--skill-text-shadow:0px 4px 8px #ffffff0d, 0px 8px 30px #ffffff40;--github-level-0:#161b22;--github-level-1:#0e4429;--github-level-2:#006d32;--github-level-3:#26a641;--github-level-4:#39d353;--guardrail-pattern:#27272a;--guardrail-border:#ffffff1f}
+

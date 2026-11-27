@@ -1,0 +1,53 @@
+===== .animate-fade-up (1 rules) =====
+.animate-fade-up{animation:.8s ease-out .2s both fade-up}
+
+===== .animate-spin-border (1 rules) =====
+.animate-spin-border{animation:4s linear infinite spin-border}
+
+===== .animate-gradient-x (1 rules) =====
+.animate-gradient-x{background-size:200% 200%;animation:6s infinite gradient-x}
+
+===== .text-colorfull (1 rules) =====
+.text-colorfull{background:linear-gradient(288deg,#ff8000,#f0c 53.2394%,#04f);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text}
+
+===== .animate-marquee (1 rules) =====
+.animate-marquee{animation:marquee var(--duration,30s) linear infinite}
+
+===== .animate-spin-slow (1 rules) =====
+.animate-spin-slow{animation:4s linear infinite spin}
+
+===== .bg-gradient-animated (1 rules) =====
+.bg-gradient-animated{background:linear-gradient(90deg,#f97316,#eab308,#f59e0b,#f97316) 0 0/200% 200%;animation:3s infinite gradient-shift}
+
+===== .liquid-glass (1 rules) =====
+html.theme-transition .liquid-glass-bend,html.page-transition .liquid-glass-bend{filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+===== .font-nyght (1 rules) =====
+.font-nyght{font-family:var(--font-nyght-serif), "NyghtSerif Fallback", Georgia, serif;font-style:italic;font-weight:500}
+
+===== .font-clash (1 rules) =====
+.font-clash{font-family:var(--font-clash), sans-serif}
+
+===== .font-outfit (1 rules) =====
+.font-outfit{font-family:var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif}
+
+===== .font-cabinet (1 rules) =====
+.font-cabinet{font-family:var(--font-cabinet), sans-serif}
+
+===== .font-fjalla (1 rules) =====
+.font-fjalla{font-family:var(--font-fjalla), sans-serif}
+
+===== .gsap-animated (1 rules) =====
+.gsap-animated{opacity:1!important}
+
+===== .gsap-hero (2 rules) =====
+.gsap-hero-title,.gsap-hero-subtitle,.gsap-hero-tagline,.gsap-hero-description,.gsap-hero-badge,.gsap-hero-divider{opacity:0}
+
+.gsap-hero-initial{opacity:0;transform:translateY(100px)}
+
+===== .portfolio-page-shell (1 rules) =====
+.portfolio-page-shell{z-index:1;min-height:100vh;position:relative}
+
+===== .animate-pulse (1 rules) =====
+.animate-pulse{animation:2s cubic-bezier(.4,0,.6,1) infinite pulse}
+

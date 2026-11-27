@@ -1,0 +1,63 @@
+total css size: 147414
+--- @keyframes (14) ---
+@keyframes shimmer{0%{transform:translate(-100%)}to{transform:translate(100%)}}
+
+@keyframes fade-up{0%{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+@keyframes marquee{0%{transform:translate(0)}to{transform:translateX(calc(-100% - var(--gap)))}}
+
+@keyframes ping{75%,to{opacity:0;transform:scale(2)}}
+
+@keyframes pulse{50%{opacity:.5}}
+
+@keyframes slideInRight{0%{opacity:0;transform:translate(100%)}to{opacity:1;transform:translate(0)}}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@keyframes spin-border{0%{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+@keyframes circle-expand{0%{clip-path:circle(0%)}to{clip-path:circle(150%)}}
+
+@keyframes theme-circle-expand{0%{clip-path:circle(0 at var(--theme-transition-x) var(--theme-transition-y))}to{clip-path:circle(var(--theme-transition-radius) at var(--theme-transition-x) var(--theme-transition-y))}}
+
+@keyframes gradient-shift{0%{background-position:0%}50%{background-position:100%}to{background-position:0%}}
+
+@keyframes gradient-x{0%{background-position:0%}50%{background-position:100%}to{background-position:0%}}
+
+@keyframes fadeIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+@keyframes runeai-rainbow{0%{background-position:0%}to{background-position:200%}}
+
+--- @font-face (16) ---
+@font-face{font-family:Outfit;src:url(/fonts/Outfit-VariableFont_wght.ttf)format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+
+@font-face{font-family:Clash Display;src:url(/fonts/clash%20display/ClashDisplay-Variable.ttf)format("truetype");font-weight:200 700;font-style:normal;font-display:swap}
+
+@font-face{font-family:Agile;src:url(/fonts/agile.ttf)format("truetype");font-display:swap}
+
+@font-face{font-family:Nyght Serif;src:url(/fonts/NyghtSerif-Regular.ttf)format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+@font-face{font-family:Nyght Serif;src:url(/fonts/NyghtSerif-RegularItalic.ttf)format("truetype");font-weight:400;font-style:italic;font-display:swap}
+
+@font-face{font-family:Nyght Serif;src:url(/fonts/NyghtSerif-BoldItalic.ttf)format("truetype");font-weight:700;font-style:italic;font-display:swap}
+
+@font-face{font-family:Fjalla One;src:url(/fonts/Fjalla_One/FjallaOne-Regular.ttf)format("truetype");font-display:swap}
+
+@font-face{font-family:Helvetica Local;src:url(/fonts/hevaltica/Helvetica.ttf)format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+@font-face{font-family:Helvetica Local;src:url(/fonts/hevaltica/Helvetica-Bold.ttf)format("truetype");font-weight:700;font-style:normal;font-display:swap}
+
+@font-face{font-family:Snell Roundhand Local;src:url(/fonts/SnellRoundhand-Black-Script.otf)format("opentype");font-display:swap}
+
+@font-face{font-family:Elicit Script;src:url(/fonts/Elicit%20Script/Elicit%20Script%202.ttf)format("truetype");font-display:swap}
+
+@font-face{font-family:Autography;src:url(/fonts/Autography/Autography.otf)format("opentype");font-display:swap}
+
+@font-face{font-family:Cabinet Grotesk;src:url(/fonts/CabinetGrotesk/CabinetGrotesk-Regular.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+@font-face{font-family:Cabinet Grotesk;src:url(/fonts/CabinetGrotesk/CabinetGrotesk-Medium.woff2)format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+@font-face{font-family:Cabinet Grotesk;src:url(/fonts/CabinetGrotesk/CabinetGrotesk-Bold.woff2)format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+@font-face{font-family:Cabinet Grotesk;src:url(/fonts/CabinetGrotesk/CabinetGrotesk-Extrabold.woff2)format("woff2");font-weight:800;font-style:normal;font-display:swap}
+
