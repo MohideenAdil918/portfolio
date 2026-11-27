@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-BWaJ3C7D.js";import{C as t,Y as n,r}from"./proxy-C1WP_itP.js";import{ct as i}from"./jsx-runtime-D_VUSgLJ.js";var a=e(i(),1);function o(e){let i=n(()=>t(e)),{isStatic:o}=(0,a.useContext)(r);if(o){let[,t]=(0,a.useState)(e);(0,a.useEffect)(()=>i.on(`change`,t),[])}return i}export{o as t};

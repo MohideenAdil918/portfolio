@@ -8,12 +8,21 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import confetti from "canvas-confetti";
-import { Github, Linkedin, ArrowRight, MapPin, Twitter } from "lucide-react";
-import { philosophyItems, globeLocations, profile, aboutCarousel } from "@/lib/data";
+import { Github, Linkedin, ArrowRight, Twitter, MousePointer2 } from "lucide-react";
+import { philosophyItems, globeLocations, profile } from "@/lib/data";
 import { CobeGlobe } from "./globe";
 import { PhoneMock } from "./phone-mock";
 import { screenAccent } from "./screen-mock";
+import { GlassPin } from "./glass-icons";
+import { FlagIndia, FlagUSA, FlagUK } from "./flags";
+
+const ResendCube = dynamic(
+  () => import("./resend-cube").then((m) => m.ResendCube),
+  { ssr: false },
+);
 
 /* ------------------------------------------------------------------ */
 /*  Bento — 6 absolutely-positioned cells on desktop (identity cube,   */
@@ -28,6 +37,8 @@ const cellBorder =
 
 function IdentityCell() {
   const [time, setTime] = useState("");
+  const [isDesktop, setIsDesktop] = useState(false);
+
   useEffect(() => {
     const tick = () =>
       setTime(
@@ -38,6 +49,17 @@ function IdentityCell() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const apply = (matches: boolean) => {
+      setIsDesktop(matches);
+    };
+    apply(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => apply(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const socialHover: { color: string; rotate: number[]; y?: number[] }[] = [
     { color: "#0A66C2", rotate: [0, -5, 5, 0] },
     { color: "rgb(34 197 94)", rotate: [0, -10, 10, 0] },
@@ -46,11 +68,19 @@ function IdentityCell() {
 
   return (
     <div className="group relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] flex flex-col p-6 sm:p-8 overflow-hidden">
-      {/* mobile backdrop */}
-      <div className="lg:hidden absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-0 bg-gradient-to-br from-neutral-200 via-neutral-100 to-neutral-300 dark:from-neutral-900 dark:via-black dark:to-neutral-800" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/15 to-black/35" />
-      </div>
+      {/* mobile backdrop (original uses the cube photo) */}
+      {!isDesktop && (
+        <div className="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none" aria-hidden="true">
+          <Image
+            src="/images/mobile_cube.jpeg"
+            alt=""
+            fill
+            sizes="(max-width: 1023px) 100vw, 0px"
+            className="object-cover object-center saturate-125"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/15 to-black/35" />
+        </div>
+      )}
       <div className={cellBorder} />
 
       <div className="relative z-10 flex flex-col gap-1 mb-3">
@@ -61,47 +91,19 @@ function IdentityCell() {
           </span>
         </h1>
         <div className="flex items-center gap-2 mt-2 text-neutral-500 dark:text-white/40">
-          <MapPin size={12} />
+          <GlassPin size={12} uniqueId="identity-location-" />
           <span className="font-outfit text-xs uppercase tracking-wider font-medium">
             {profile.locationShort} • {time}
           </span>
         </div>
       </div>
 
-      {/* 3D cube */}
-      <div className="relative z-10 flex flex-1 items-center justify-center py-2 min-h-[160px] lg:min-h-[220px]">
-        <div className="cube-scene" style={{ perspective: 900 }}>
-          <div
-            className="cube"
-            style={{
-              width: "min(128px, 34vw)",
-              height: "min(128px, 34vw)",
-              position: "relative",
-              transformStyle: "preserve-3d",
-              animation: "cube-spin 14s linear infinite",
-            }}
-          >
-            {[
-              { t: "rotateY(0deg) translateZ(64px)" },
-              { t: "rotateY(90deg) translateZ(64px)" },
-              { t: "rotateY(180deg) translateZ(64px)" },
-              { t: "rotateY(-90deg) translateZ(64px)" },
-              { t: "rotateX(90deg) translateZ(64px)" },
-              { t: "rotateX(-90deg) translateZ(64px)" },
-            ].map((f, i) => (
-              <div
-                key={i}
-                className="absolute inset-0 border border-white/10 bg-white/[0.04] backdrop-blur-sm flex items-center justify-center font-clash font-bold text-2xl text-neutral-900 dark:text-white/80"
-                style={{ transform: f.t, backfaceVisibility: "visible" }}
-              >
-                {i % 3 === 0 ? "AM" : i % 3 === 1 ? "</>" : "✦"}
-              </div>
-            ))}
-          </div>
+      {/* 3D metallic cube (desktop only, like the original lazy load) */}
+      {isDesktop && (
+        <div className="relative z-10 flex-1 flex items-center justify-center py-2 min-h-[260px]">
+          <ResendCube />
         </div>
-      </div>
-
-      <style>{`@keyframes cube-spin { from { transform: rotateX(-18deg) rotateY(0); } to { transform: rotateX(-18deg) rotateY(360deg); } }`}</style>
+      )}
 
       {/* socials */}
       <div className="relative z-10 flex justify-center gap-3 pt-3 mt-auto border-t border-black/5 dark:border-white/5">
@@ -141,11 +143,6 @@ function PhilosophyCell() {
   const [index, setIndex] = useState(0);
   const item = philosophyItems[index] ?? philosophyItems[0];
 
-  useEffect(() => {
-    const id = setInterval(() => setIndex((v) => (v + 1) % philosophyItems.length), 3200);
-    return () => clearInterval(id);
-  }, []);
-
   const palette = [
     { hoverBg: "bg-purple-600", activeText: "text-purple-600 dark:text-purple-400" },
     { hoverBg: "bg-blue-600", activeText: "text-blue-600 dark:text-blue-400" },
@@ -166,13 +163,16 @@ function PhilosophyCell() {
         <div className="flex-1 flex flex-col justify-start pt-2">
           <div className="flex items-center gap-2 mb-4">
             <div className="flex items-center justify-center size-8 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-transparent">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-neutral-600 dark:text-white/70">
-                <path d="M12 0L14.595 9.405L24 12L14.595 14.595L12 24L9.405 14.595L0 12L9.405 9.405L12 0Z" />
-              </svg>
+              <MousePointer2 size={12} className="text-neutral-600 dark:text-white/70" />
             </div>
-            <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-500 dark:text-white/50 font-outfit">
-              Detail-driven UI
-            </span>
+            <div className="flex flex-col">
+              <span className="hidden lg:block text-[10px] tracking-[0.2em] uppercase text-neutral-500 dark:text-white/50 font-outfit">
+                Detail-driven UI
+              </span>
+              <span className="lg:hidden text-[10px] tracking-[0.2em] uppercase text-neutral-500 dark:text-white/50 font-outfit">
+                UI Philosophy
+              </span>
+            </div>
           </div>
           <motion.h2
             initial={false}
@@ -403,7 +403,11 @@ function ContactCell() {
               </svg>
             </div>
             <div className="relative py-2 flex-1">
-              <p className="text-[25px] text-neutral-900 dark:text-white tracking-tight flex overflow-hidden font-cabinet font-bold">
+              <p
+                className={`tracking-tight flex overflow-hidden font-cabinet font-bold ${
+                  email.length > 16 ? "text-[19px] sm:text-[22px]" : "text-[25px]"
+                } text-neutral-900 dark:text-white`}
+              >
                 {email.split("").map((ch, i) => (
                   <motion.span
                     key={i}
@@ -488,53 +492,37 @@ function ClockCell() {
     return () => cancelAnimationFrame(raf.current);
   }, []);
 
-  const hand = (len: string, width: number, color: string) => ({
-    position: "absolute" as const,
-    left: "50%",
-    top: "50%",
-    width,
-    height: len,
-    marginLeft: `calc(${width} / -2)`,
-    transformOrigin: "50% 100%",
-    borderTopLeftRadius: 999,
-    borderTopRightRadius: 999,
-    background: color,
-  });
+  const handImage = (
+    src: string,
+    alt: string,
+    sizes = "(max-width: 768px) 100vw, 33vw",
+    priority = false,
+  ) => (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      unoptimized
+      className="object-contain"
+      sizes={sizes}
+      priority={priority}
+    />
+  );
 
   return (
     <div className="relative w-[clamp(180px,45vw,200px)] h-[clamp(180px,45vw,200px)] -my-[95px] mx-auto lg:m-0 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-[22.5%] lg:h-[30%] rounded-full border border-black/10 dark:border-white/20 flex items-center justify-center z-[70] transition-transform duration-300 hover:scale-[1.02] bg-neutral-50 dark:bg-black">
       <div className="relative w-full h-full">
-        {/* dial */}
-        <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full">
-          {Array.from({ length: 12 }).map((_, i) => {
-            const a = (i * 30 * Math.PI) / 180;
-            const r1 = 88;
-            const r2 = i % 3 === 0 ? 78 : 83;
-            return (
-              <line
-                key={i}
-                x1={100 + r1 * Math.sin(a)}
-                y1={100 - r1 * Math.cos(a)}
-                x2={100 + r2 * Math.sin(a)}
-                y2={100 - r2 * Math.cos(a)}
-                className="stroke-neutral-400 dark:stroke-white/70"
-                strokeWidth={i % 3 === 0 ? 2.4 : 1.2}
-                strokeLinecap="round"
-              />
-            );
-          })}
-        </svg>
-        {/* hands */}
+        {/* dial + hands — the same four photorealistic layers as the original */}
+        {handImage("/images/clock/clockDial.png", "Clock dial", "(max-width: 768px) 100vw, 33vw", true)}
         <div ref={hourRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-          <div style={{ ...hand("26%", 6, "currentColor"), top: "24%" }} className="text-neutral-900 dark:text-white" />
+          {handImage("/images/clock/hourHand.png", "Hour hand")}
         </div>
         <div ref={minuteRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-          <div style={{ ...hand("38%", 4, "currentColor"), top: "12%" }} className="text-neutral-900 dark:text-white/80" />
+          {handImage("/images/clock/minuteHand.png", "Minute hand")}
         </div>
         <div ref={secondRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-          <div style={{ ...hand("42%", 1.6, "#ef4444"), top: "10%" }} />
+          {handImage("/images/clock/secondHand.png", "Second hand")}
         </div>
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-2.5 rounded-full bg-neutral-900 dark:bg-white" />
       </div>
     </div>
   );
@@ -544,18 +532,21 @@ function ClockCell() {
 
 function GlobeCell() {
   const [activeLocation, setActiveLocation] = useState("india");
-  const [globeDark, setGlobeDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      setGlobeDark(document.documentElement.classList.contains("dark"));
-      setMounted(true);
-    });
+    const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
 
   const current = globeLocations.find((l) => l.key === activeLocation) ?? globeLocations[0];
+
+  const flagFor = (key: string) => {
+    const cls = "relative z-10 w-6 h-[18px] rounded-[4px] object-cover shrink-0";
+    if (key === "india") return <FlagIndia className={cls} />;
+    if (key === "usa") return <FlagUSA className={cls} />;
+    return <FlagUK className={cls} />;
+  };
 
   return (
     <div className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[50.67%] lg:w-[46.17%] lg:h-[45.78%] isolate rounded-[24px] overflow-hidden bg-neutral-100 dark:bg-black">
@@ -563,7 +554,7 @@ function GlobeCell() {
       <div className="hidden lg:block absolute right-[-31.95%] top-[-41.26%] w-[58.84%] h-[79.13%] rounded-full bg-neutral-50 dark:bg-black border border-black/10 dark:border-white/20 z-40" />
 
       <div className="absolute -left-[20%] -bottom-[25%] w-[80%] aspect-square z-10">
-        {mounted && <CobeGlobe activeLocation={activeLocation} dark={globeDark} />}
+        {mounted && <CobeGlobe activeLocation={activeLocation} />}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgb(245,245,245)_70%)] dark:bg-[radial-gradient(circle_at_center,transparent_40%,black_70%)] z-20 pointer-events-none" />
       </div>
 
@@ -593,31 +584,23 @@ function GlobeCell() {
               className={`group/btn relative isolate text-sm rounded-full flex items-center gap-1.5 px-4 py-2.5 overflow-hidden border ring-1 transition-all duration-300 ${
                 active
                   ? "scale-[1.03] bg-white text-black border-white/90 ring-black/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(0,0,0,0.12),0_10px_22px_rgba(0,0,0,0.18)]"
-                  : "bg-[#111111] text-white/65 border-white/[0.11] ring-black/50 pill-3d hover:bg-[#151515] hover:text-white hover:border-white/[0.18]"
+                  : "bg-[#111111] text-white/65 border-white/[0.11] ring-black/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.11),inset_0_-1px_0_rgba(0,0,0,0.78),inset_0_0_0_1px_rgba(255,255,255,0.025),0_10px_26px_rgba(0,0,0,0.32)] hover:bg-[#151515] hover:text-white hover:border-white/[0.18]"
               }`}
             >
               <span className="pointer-events-none absolute inset-0 z-[1] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.045),transparent_54%)] opacity-100" />
               <span className="relative z-10 transition-colors duration-300">{loc.label}</span>
-              <span
-                className={`relative z-10 w-6 h-[18px] rounded-[4px] shrink-0 ${
-                  loc.key === "india"
-                    ? "bg-gradient-to-b from-orange-400 from-[33%] via-white via-[33%] to-green-600 to-[80%]"
-                    : loc.key === "usa"
-                      ? "bg-[repeating-linear-gradient(180deg,#b91c1c_0_3px,#fff_3px_6px)]"
-                      : "bg-gradient-to-br from-[#012169] via-white to-[#C8102E]"
-                }`}
-              />
+              {flagFor(loc.key)}
             </button>
           );
         })}
       </div>
 
       <div className="absolute bottom-6 right-6 z-50 flex flex-col gap-1 items-end">
-        <div className="flex items-center gap-2 text-white/40 dark:text-white/40 text-neutral-500">
-          <MapPin size={16} />
+        <div className="flex items-center gap-2 text-white/40">
+          <GlassPin size={20} uniqueId="systems-location-" />
           <span className="text-sm uppercase tracking-wider">Remote</span>
         </div>
-        <span className="text-neutral-900 dark:text-white text-base font-medium">{current.label}</span>
+        <span className="text-white text-base font-medium">{current.label}</span>
       </div>
 
       <div className="absolute -left-1/4 -bottom-1/4 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_70%)] pointer-events-none z-0 lg:blur-3xl" />

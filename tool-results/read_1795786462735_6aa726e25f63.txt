@@ -1,0 +1,1165 @@
+     1→import { a as e } from "./rolldown-runtime-BWaJ3C7D.js";
+     2→import { ct as t, t as n } from "./jsx-runtime-D_VUSgLJ.js";
+     3→import { t as r } from "./Image-CwHwcu2j.js";
+     4→import { t as i } from "./proxy-C1WP_itP.js";
+     5→import { t as a } from "./use-motion-value-9DmlGhxK.js";
+     6→import { t as o } from "./use-spring-gNAEhcmF.js";
+     7→import { t as s } from "./use-transform-SySk1PbZ.js";
+     8→import { t as c } from "./AnimatePresence-DWpXIFFb.js";
+     9→import { t as l } from "./gsap-Dm7UF3sG.js";
+    10→import { t as u } from "./ScrollTrigger-PHyRlFVX.js";
+    11→var d = e(t(), 1),
+    12→  f = n(),
+    13→  p = () =>
+    14→    (0, f.jsxs)(`div`, {
+    15→      className: `w-full text-center mb-6 sm:mb-8 md:mb-12 relative pt-8 sm:pt-16 md:pt-28 pb-10 sm:pb-16 md:pb-20`,
+    16→      children: [
+    17→        (0, f.jsx)(`div`, {
+    18→          className: `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 sm:w-75 sm:h-75 md:w-100 md:h-100 opacity-20 pointer-events-none`,
+    19→          children: (0, f.jsx)(`div`, {
+    20→            className: `absolute inset-0 rounded-full bg-linear-to-r from-purple-500/30 to-blue-500/30 blur-[60px] animate-pulse`,
+    21→          }),
+    22→        }),
+    23→        (0, f.jsxs)(`div`, {
+    24→          className: `relative flex flex-col items-center px-4`,
+    25→          children: [
+    26→            (0, f.jsx)(`p`, {
+    27→              className: `text-xs sm:text-sm uppercase tracking-wider text-neutral-500 dark:text-gray-300 mb-1 sm:mb-2 font-outfit`,
+    28→              children: `Crafting modern experiences`,
+    29→            }),
+    30→            (0, f.jsxs)(`div`, {
+    31→              className: `flex items-center`,
+    32→              children: [
+    33→                (0, f.jsx)(`h2`, {
+    34→                  className: `font-outfit font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-neutral-900 dark:text-white`,
+    35→                  children: `VENTURE`,
+    36→                }),
+    37→                (0, f.jsx)(`h2`, {
+    38→                  className: `work-text ml-1.5 sm:ml-2 md:ml-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl`,
+    39→                  children: `SHOWCASE`,
+    40→                }),
+    41→              ],
+    42→            }),
+    43→          ],
+    44→        }),
+    45→      ],
+    46→    }),
+    47→  m = {
+    48→    pink: {
+    49→      bg: `bg-pink-600`,
+    50→      star: `fill-pink-600 text-pink-400 bg-pink-600/20`,
+    51→    },
+    52→    emerald: {
+    53→      bg: `bg-emerald-600`,
+    54→      star: `fill-emerald-600 text-emerald-400 bg-emerald-600/20`,
+    55→    },
+    56→    green: {
+    57→      bg: `bg-green-600`,
+    58→      star: `fill-green-600 text-green-400 bg-green-600/20`,
+    59→    },
+    60→    brown: {
+    61→      bg: `bg-amber-700`,
+    62→      star: `fill-amber-700 text-amber-600 bg-amber-700/20`,
+    63→    },
+    64→    blue: {
+    65→      bg: `bg-blue-600`,
+    66→      star: `fill-blue-600 text-blue-400 bg-blue-600/20`,
+    67→    },
+    68→    purple: {
+    69→      bg: `bg-purple-600`,
+    70→      star: `fill-purple-600 text-purple-400 bg-purple-600/20`,
+    71→    },
+    72→    orange: {
+    73→      bg: `bg-orange-600`,
+    74→      star: `fill-orange-600 text-orange-400 bg-orange-600/20`,
+    75→    },
+    76→    neutral: {
+    77→      bg: `bg-neutral-500`,
+    78→      star: `fill-neutral-400 text-neutral-300 bg-neutral-600/20`,
+    79→    },
+    80→    red: { bg: `bg-red-600`, star: `fill-red-600 text-red-400 bg-red-600/20` },
+    81→    white: { bg: `bg-white`, star: `fill-white text-white bg-white/20` },
+    82→  },
+    83→  h = (e) => m[e] || m.pink,
+    84→  g = ({ className: e = `` }) =>
+    85→    (0, f.jsx)(`svg`, {
+    86→      width: `24`,
+    87→      height: `24`,
+    88→      viewBox: `0 0 24 24`,
+    89→      xmlns: `http://www.w3.org/2000/svg`,
+    90→      className: e,
+    91→      children: (0, f.jsx)(`path`, {
+    92→        d: `M12 1C12 1 12 8 10 10C8 12 1 12 1 12C1 12 8 12 10 14C12 16 12 23 12 23C12 23 12 16 14 14C16 12 23 12 23 12C23 12 16 12 14 10C12 8 12 1 12 1Z`,
+    93→      }),
+    94→    }),
+    95→  _ = ({ className: e = `` }) =>
+    96→    (0, f.jsxs)(`svg`, {
+    97→      xmlns: `http://www.w3.org/2000/svg`,
+    98→      width: `24`,
+    99→      height: `24`,
+   100→      viewBox: `0 0 24 24`,
+   101→      fill: `none`,
+   102→      stroke: `currentColor`,
+   103→      strokeWidth: `2`,
+   104→      strokeLinecap: `round`,
+   105→      strokeLinejoin: `round`,
+   106→      className: e,
+   107→      "aria-hidden": `true`,
+   108→      children: [
+   109→        (0, f.jsx)(`path`, { d: `M5 12h14` }),
+   110→        (0, f.jsx)(`path`, { d: `m12 5 7 7-7 7` }),
+   111→      ],
+   112→    }),
+   113→  v = `h-4 w-4 object-contain`;
+   114→function y({ src: e }) {
+   115→  if (e.includes(`_dark`) && !e.includes(`nextjs_icon_dark`)) {
+   116→    let t = e.replace(`_dark`, `_light`);
+   117→    return (0, f.jsxs)(`span`, {
+   118→      "aria-hidden": `true`,
+   119→      className: `relative h-4 w-4 shrink-0`,
+   120→      children: [
+   121→        (0, f.jsx)(r, {
+   122→          alt: ``,
+   123→          "aria-hidden": `true`,
+   124→          className: `${v} dark:hidden`,
+   125→          height: 16,
+   126→          src: t,
+   127→          unoptimized: !0,
+   128→          width: 16,
+   129→        }),
+   130→        (0, f.jsx)(r, {
+   131→          alt: ``,
+   132→          "aria-hidden": `true`,
+   133→          className: `hidden ${v} dark:block`,
+   134→          height: 16,
+   135→          src: e,
+   136→          unoptimized: !0,
+   137→          width: 16,
+   138→        }),
+   139→      ],
+   140→    });
+   141→  }
+   142→  let t = e.includes(`nextjs_icon_dark`)
+   143→    ? `invert dark:invert-0`
+   144→    : e.includes(`RuneLogo`)
+   145→      ? `dark:invert`
+   146→      : ``;
+   147→  return (0, f.jsx)(r, {
+   148→    alt: ``,
+   149→    "aria-hidden": `true`,
+   150→    className: `${v} ${t}`,
+   151→    height: 16,
+   152→    src: e,
+   153→    unoptimized: !0,
+   154→    width: 16,
+   155→  });
+   156→}
+   157→var b = ({ details: e }) => {
+   158→    let t = h(e.color);
+   159→    return (0, f.jsxs)(`div`, {
+   160→      className: `mobile-project-info mt-4 sm:mt-5 p-4 sm:p-5 bg-neutral-100 dark:bg-white/5 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 lg:hidden`,
+   161→      children: [
+   162→        (0, f.jsxs)(`div`, {
+   163→          className: `flex items-center mb-2 sm:mb-3`,
+   164→          children: [
+   165→            (0, f.jsx)(`div`, {
+   166→              "aria-hidden": `true`,
+   167→              className: `mr-2 sm:mr-3 h-1 w-5 sm:w-6 rounded-full ${t.bg}`,
+   168→            }),
+   169→            (0, f.jsx)(`h3`, {
+   170→              className: `text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white font-outfit`,
+   171→              children: e.title,
+   172→            }),
+   173→          ],
+   174→        }),
+   175→        (0, f.jsx)(`p`, {
+   176→          className: `text-neutral-600 dark:text-gray-300 mb-3 sm:mb-4 leading-relaxed font-outfit text-sm sm:text-base`,
+   177→          children: e.description,
+   178→        }),
+   179→        (0, f.jsx)(`ul`, {
+   180→          className: `list-none p-0 mb-4 sm:mb-5`,
+   181→          children: e.features.map((e, n) =>
+   182→            (0, f.jsxs)(
+   183→              `li`,
+   184→              {
+   185→                className: `flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit`,
+   186→                children: [
+   187→                  (0, f.jsx)(g, {
+   188→                    className: `w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 mt-0.5 shrink-0 rounded-full p-0.5 ${t.star}`,
+   189→                  }),
+   190→                  e,
+   191→                ],
+   192→              },
+   193→              n,
+   194→            ),
+   195→          ),
+   196→        }),
+   197→        (0, f.jsx)(`div`, {
+   198→          className: `flex flex-wrap gap-1.5 sm:gap-2`,
+   199→          children: e.tech
+   200→            .slice(0, 6)
+   201→            .map((e, t) =>
+   202→              (0, f.jsxs)(
+   203→                `div`,
+   204→                {
+   205→                  className: `flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.8)] transition-colors duration-300 hover:bg-muted/80 dark:hover:bg-[#111111] hover:text-[#111111] dark:hover:text-white dark:shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.2)]`,
+   206→                  children: [
+   207→                    (0, f.jsx)(y, { src: e.icon }),
+   208→                    (0, f.jsx)(`span`, {
+   209→                      className: `text-sm`,
+   210→                      children: e.name,
+   211→                    }),
+   212→                  ],
+   213→                },
+   214→                t,
+   215→              ),
+   216→            ),
+   217→        }),
+   218→      ],
+   219→    });
+   220→  },
+   221→  x = ({ x: e, y: t, isVisible: n }) =>
+   222→    (0, f.jsx)(c, {
+   223→      children:
+   224→        n &&
+   225→        (0, f.jsx)(i.div, {
+   226→          className: `pointer-events-none fixed z-50`,
+   227→          style: { left: e, top: t },
+   228→          initial: { opacity: 0, scale: 0.5 },
+   229→          animate: { opacity: 1, scale: 1 },
+   230→          exit: { opacity: 0, scale: 0.5 },
+   231→          transition: {
+   232→            opacity: { duration: 0.15 },
+   233→            scale: { duration: 0.15 },
+   234→          },
+   235→          children: (0, f.jsx)(`div`, {
+   236→            className: `-translate-x-1/2 -translate-y-1/2`,
+   237→            children: (0, f.jsxs)(`div`, {
+   238→              className: `pointer-events-none rounded-full border border-neutral-200/50 dark:border-white/10 bg-white/90 dark:bg-black/80 backdrop-blur-md shadow-xl text-neutral-900 dark:text-white`,
+   239→              children: [
+   240→                (0, f.jsx)(i.div, {
+   241→                  className: `rounded-full font-medium leading-none bg-transparent size-[96px] relative`,
+   242→                  animate: { rotate: 360 },
+   243→                  transition: { duration: 8, repeat: 1 / 0, ease: `linear` },
+   244→                  children: (0, f.jsx)(`div`, {
+   245→                    className: `absolute top-1/2 left-1/2 size-20 -translate-x-1/2 -translate-y-1/2`,
+   246→                    children: (0, f.jsxs)(`svg`, {
+   247→                      viewBox: `0 0 100 100`,
+   248→                      overflow: `visible`,
+   249→                      fill: `transparent`,
+   250→                      className: `w-full h-full absolute inset-0`,
+   251→                      children: [
+   252→                        (0, f.jsx)(`path`, {
+   253→                          id: `curve-viewdetails`,
+   254→                          d: `M 0 50 L 0 50 A 1 1 0 0 1 100 50 L 100 50 L 100 50 A 1 1 0 0 1 0 50 L 0 50`,
+   255→                          strokeWidth: `none`,
+   256→                          fill: `transparent`,
+   257→                        }),
+   258→                        (0, f.jsx)(`text`, {
+   259→                          children: (0, f.jsx)(`textPath`, {
+   260→                            href: `#curve-viewdetails`,
+   261→                            startOffset: `0`,
+   262→                            dominantBaseline: `hanging`,
+   263→                            style: {
+   264→                              fontSize: `14px`,
+   265→                              fontWeight: 500,
+   266→                              wordSpacing: `4px`,
+   267→                              letterSpacing: `1.8px`,
+   268→                            },
+   269→                            className: `fill-neutral-900 dark:fill-[rgba(255,255,255,0.95)]`,
+   270→                            children: `VISIT PROJECT · VISIT PROJECT ·`,
+   271→                          }),
+   272→                        }),
+   273→                      ],
+   274→                    }),
+   275→                  }),
+   276→                }),
+   277→                (0, f.jsxs)(`svg`, {
+   278→                  xmlns: `http://www.w3.org/2000/svg`,
+   279→                  width: 24,
+   280→                  height: 24,
+   281→                  viewBox: `0 0 24 24`,
+   282→                  fill: `none`,
+   283→                  stroke: `currentColor`,
+   284→                  strokeWidth: 2,
+   285→                  strokeLinecap: `round`,
+   286→                  strokeLinejoin: `round`,
+   287→                  className: `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-12 rounded-full bg-neutral-100 dark:bg-white/15 p-3 text-neutral-900 dark:text-white shadow-sm`,
+   288→                  "aria-hidden": `true`,
+   289→                  children: [
+   290→                    (0, f.jsx)(`path`, {
+   291→                      d: `M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0`,
+   292→                    }),
+   293→                    (0, f.jsx)(`circle`, { cx: `12`, cy: `12`, r: `3` }),
+   294→                  ],
+   295→                }),
+   296→              ],
+   297→            }),
+   298→          }),
+   299→        }),
+   300→    }),
+   301→  S = ({ imageSrc: e, alt: t, gradient: n, delay: a = 0 }) =>
+   302→    (0, f.jsx)(i.div, {
+   303→      className: `relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg`,
+   304→      style: { background: n, height: `190.41px` },
+   305→      initial: { opacity: 0, y: 20 },
+   306→      animate: { opacity: 1, y: 0 },
+   307→      transition: { duration: 0.5, delay: a },
+   308→      children: (0, f.jsx)(`div`, {
+   309→        className: `absolute inset-x-0 top-4 sm:top-5 flex justify-center`,
+   310→        children: (0, f.jsxs)(`div`, {
+   311→          className: `relative w-[55%] max-w-[190px]`,
+   312→          style: { padding: `2px` },
+   313→          children: [
+   314→            (0, f.jsx)(`div`, {
+   315→              className: `absolute inset-0 rounded-[18px] sm:rounded-[22px]`,
+   316→              style: {
+   317→                background: `linear-gradient(145deg, #5a5a5a 0%, #2a2a2a 20%, #1a1a1a 40%, #3a3a3a 60%, #4a4a4a 80%, #2a2a2a 100%)`,
+   318→                boxShadow: `inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.4)`,
+   319→              },
+   320→            }),
+   321→            (0, f.jsx)(`div`, {
+   322→              className: `absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full`,
+   323→              style: {
+   324→                background: `linear-gradient(180deg, #666 0%, #999 20%, #777 40%, #aaa 60%, #888 80%, #555 100%)`,
+   325→              },
+   326→            }),
+   327→            (0, f.jsx)(`div`, {
+   328→              className: `absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full`,
+   329→              style: {
+   330→                background: `linear-gradient(180deg, #555 0%, #888 20%, #666 40%, #999 60%, #777 80%, #666 100%)`,
+   331→              },
+   332→            }),
+   333→            (0, f.jsx)(`div`, {
+   334→              className: `absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full`,
+   335→              style: {
+   336→                background: `linear-gradient(90deg, #444 0%, #888 30%, #bbb 50%, #888 70%, #444 100%)`,
+   337→              },
+   338→            }),
+   339→            (0, f.jsx)(`div`, {
+   340→              className: `absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm`,
+   341→              style: { background: `linear-gradient(90deg, #777, #333)` },
+   342→            }),
+   343→            (0, f.jsx)(`div`, {
+   344→              className: `absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm`,
+   345→              style: { background: `linear-gradient(90deg, #777, #333)` },
+   346→            }),
+   347→            (0, f.jsx)(`div`, {
+   348→              className: `absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm`,
+   349→              style: { background: `linear-gradient(270deg, #777, #333)` },
+   350→            }),
+   351→            (0, f.jsx)(`div`, {
+   352→              className: `absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20`,
+   353→              style: { boxShadow: `inset 0 1px 2px rgba(0,0,0,0.8)` },
+   354→            }),
+   355→            (0, f.jsxs)(`div`, {
+   356→              className: `relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden`,
+   357→              style: { border: `1px solid rgba(0,0,0,0.8)` },
+   358→              children: [
+   359→                (0, f.jsx)(r, {
+   360→                  src: e,
+   361→                  alt: t,
+   362→                  width: 280,
+   363→                  height: 580,
+   364→                  className: `w-full h-auto object-cover object-top`,
+   365→                  unoptimized: !0,
+   366→                }),
+   367→                (0, f.jsx)(`div`, {
+   368→                  className: `absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none`,
+   369→                }),
+   370→              ],
+   371→            }),
+   372→          ],
+   373→        }),
+   374→      }),
+   375→    }),
+   376→  C = ({
+   377→    imageSrc: e,
+   378→    alt: t,
+   379→    gradient: n,
+   380→    isHovered: a,
+   381→    imageFit: o = `cover`,
+   382→  }) =>
+   383→    (0, f.jsx)(i.div, {
+   384→      className: `relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full`,
+   385→      style: { background: n },
+   386→      initial: { opacity: 0, scale: 0.95 },
+   387→      animate: { opacity: 1, scale: 1 },
+   388→      transition: { duration: 0.5, delay: 0.1 },
+   389→      children: (0, f.jsx)(`div`, {
+   390→        className: `p-3 sm:p-4 lg:p-5 h-full flex items-center justify-center`,
+   391→        children: (0, f.jsx)(`div`, {
+   392→          className: `relative w-full h-full flex flex-col items-center justify-center`,
+   393→          children: (0, f.jsxs)(`div`, {
+   394→            className: `relative w-full aspect-[16/10] bg-[#1a1a1a] rounded-lg sm:rounded-xl shadow-2xl p-[1.5%] sm:p-[1.2%] ring-1 ring-white/10 group transform-gpu`,
+   395→            children: [
+   396→              (0, f.jsxs)(`div`, {
+   397→                className: `relative w-full h-full bg-black rounded-md sm:rounded-lg overflow-hidden ring-1 ring-white/5`,
+   398→                children: [
+   399→                  (0, f.jsxs)(`div`, {
+   400→                    className: `absolute top-0 left-1/2 -translate-x-1/2 w-[14%] sm:w-[12%] h-[6%] sm:h-[7%] bg-black rounded-b-md sm:rounded-b-lg z-20 flex items-end justify-center pb-1 border-b border-x border-white/10 shadow-sm`,
+   401→                    children: [
+   402→                      (0, f.jsx)(`div`, {
+   403→                        className: `w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#111] ring-1 ring-white/20 opacity-80 shadow-inner`,
+   404→                      }),
+   405→                      (0, f.jsx)(`div`, {
+   406→                        className: `absolute right-[25%] top-[50%] w-0.5 h-0.5 rounded-full bg-blue-900/40`,
+   407→                      }),
+   408→                    ],
+   409→                  }),
+   410→                  (0, f.jsxs)(`div`, {
+   411→                    className: `relative w-full h-full bg-white`,
+   412→                    children: [
+   413→                      (0, f.jsx)(r, {
+   414→                        src: e,
+   415→                        alt: t,
+   416→                        width: 1200,
+   417→                        height: 750,
+   418→                        className: `w-full h-full object-${o} object-top`,
+   419→                        unoptimized: !0,
+   420→                        priority: !0,
+   421→                      }),
+   422→                      (0, f.jsx)(`div`, {
+   423→                        className: `absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50`,
+   424→                      }),
+   425→                    ],
+   426→                  }),
+   427→                ],
+   428→              }),
+   429→              (0, f.jsx)(`div`, {
+   430→                className: `absolute bottom-[-2px] left-1/2 -translate-x-1/2 w-[20%] h-[3px] bg-[#333] rounded-b-lg opacity-80`,
+   431→              }),
+   432→            ],
+   433→          }),
+   434→        }),
+   435→      }),
+   436→    }),
+   437→  w = (0, d.forwardRef)(
+   438→    ({ project: e, style: t, details: n, isIPad: r }, i) => {
+   439→      let [o, s] = (0, d.useState)(!1),
+   440→        [c, l] = (0, d.useState)(!1),
+   441→        u = (0, d.useRef)(null),
+   442→        p = a(0),
+   443→        m = a(0);
+   444→      (0, d.useEffect)(() => {
+   445→        let e = () => {
+   446→          l(window.innerWidth < 1024);
+   447→        };
+   448→        return (
+   449→          e(),
+   450→          window.addEventListener(`resize`, e),
+   451→          () => window.removeEventListener(`resize`, e)
+   452→        );
+   453→      }, []);
+   454→      let h = (e) => {
+   455→          if (c || !u.current) return;
+   456→          let t = u.current.getBoundingClientRect(),
+   457→            n = Math.max(t.left + 48, Math.min(e.clientX, t.right - 48)),
+   458→            r = Math.max(t.top + 48, Math.min(e.clientY, t.bottom - 48));
+   459→          (p.set(n), m.set(r));
+   460→        },
+   461→        g = (e) => {
+   462→          if (c || !u.current) return;
+   463→          let t = u.current.getBoundingClientRect(),
+   464→            n = Math.max(t.left + 48, Math.min(e.clientX, t.right - 48)),
+   465→            r = Math.max(t.top + 48, Math.min(e.clientY, t.bottom - 48));
+   466→          (p.set(n), m.set(r), s(!0));
+   467→        },
+   468→        _ = () => {
+   469→          s(!1);
+   470→        },
+   471→        v = t.gradient;
+   472→      return (0, f.jsxs)(f.Fragment, {
+   473→        children: [
+   474→          !c && (0, f.jsx)(x, { x: p, y: m, isVisible: o }),
+   475→          (0, f.jsx)(`div`, {
+   476→            ref: i,
+   477→            className: `project-card w-full ${r ? `` : `lg:project-card-animate`}`,
+   478→            children: (0, f.jsxs)(`div`, {
+   479→              className: `flex flex-col w-full lg:max-w-[865px]`,
+   480→              style: { margin: 0, border: 0 },
+   481→              children: [
+   482→                (0, f.jsx)(`a`, {
+   483→                  href: e.url,
+   484→                  draggable: `false`,
+   485→                  className: `project-frame group relative block w-full lg:max-w-[865px] lg:h-auto lg:min-h-[350px]`,
+   486→                  style: { background: `transparent` },
+   487→                  children: (0, f.jsxs)(`div`, {
+   488→                    ref: u,
+   489→                    className: `relative w-full h-full`,
+   490→                    onMouseMove: h,
+   491→                    onMouseEnter: g,
+   492→                    onMouseLeave: _,
+   493→                    children: [
+   494→                      (0, f.jsxs)(`div`, {
+   495→                        className: `hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(200px,262px)_minmax(400px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full`,
+   496→                        children: [
+   497→                          (0, f.jsxs)(`div`, {
+   498→                            className: `flex flex-col gap-4 lg:gap-[30px]`,
+   499→                            children: [
+   500→                              (0, f.jsx)(S, {
+   501→                                imageSrc: e.mobile1,
+   502→                                alt: `${e.title} Mobile View 1`,
+   503→                                gradient: v,
+   504→                                delay: 0,
+   505→                              }),
+   506→                              (0, f.jsx)(S, {
+   507→                                imageSrc: e.mobile2,
+   508→                                alt: `${e.title} Mobile View 2`,
+   509→                                gradient: v,
+   510→                                delay: 0.15,
+   511→                              }),
+   512→                            ],
+   513→                          }),
+   514→                          (0, f.jsx)(`div`, {
+   515→                            className: `h-full`,
+   516→                            children: (0, f.jsx)(C, {
+   517→                              imageSrc: e.image,
+   518→                              alt: e.title,
+   519→                              gradient: v,
+   520→                              isHovered: o,
+   521→                              imageFit: e.imageFit,
+   522→                            }),
+   523→                          }),
+   524→                        ],
+   525→                      }),
+   526→                      (0, f.jsx)(`div`, {
+   527→                        className: `sm:hidden aspect-[16/10]`,
+   528→                        children: (0, f.jsx)(C, {
+   529→                          imageSrc: e.image,
+   530→                          alt: e.title,
+   531→                          gradient: v,
+   532→                          isHovered: o,
+   533→                          imageFit: e.imageFit,
+   534→                        }),
+   535→                      }),
+   536→                    ],
+   537→                  }),
+   538→                }),
+   539→                (0, f.jsx)(b, { details: n }),
+   540→              ],
+   541→            }),
+   542→          }),
+   543→        ],
+   544→      });
+   545→    },
+   546→  );
+   547→w.displayName = `ProjectCard`;
+   548→var T = ({ details: e, isActive: t, isIPad: n }) => {
+   549→    let r = h(e.color);
+   550→    return n || t
+   551→      ? (0, f.jsxs)(`div`, {
+   552→          className: `flex w-full h-auto lg:h-[400px] relative`,
+   553→          style: { paddingRight: `20px` },
+   554→          children: [
+   555→            (0, f.jsx)(`div`, {
+   556→              "aria-hidden": `true`,
+   557→              className: `my-4 mr-4 rounded-full flex-shrink-0 ${r.bg}`,
+   558→              style: { width: `24px`, height: `4px` },
+   559→            }),
+   560→            (0, f.jsxs)(`div`, {
+   561→              className: `flex flex-col items-start w-full`,
+   562→              children: [
+   563→                (0, f.jsx)(`h3`, {
+   564→                  className: `text-2xl lg:text-3xl font-bold text-neutral-900 dark:text-white font-outfit leading-tight`,
+   565→                  children: e.title,
+   566→                }),
+   567→                (0, f.jsx)(`p`, {
+   568→                  className: `my-3 text-sm lg:text-base font-light text-neutral-600 dark:text-gray-300 font-outfit leading-relaxed max-w-prose`,
+   569→                  children: e.description,
+   570→                }),
+   571→                (0, f.jsx)(`ul`, {
+   572→                  className: `mt-2 lg:mt-4 flex flex-col gap-y-2 text-sm lg:text-base text-neutral-600 dark:text-gray-200/85`,
+   573→                  children: e.features.map((e, t) =>
+   574→                    (0, f.jsxs)(
+   575→                      i.li,
+   576→                      {
+   577→                        className: `flex items-start text-sm font-outfit`,
+   578→                        initial: { opacity: 0, y: 20 },
+   579→                        animate: { opacity: 1, y: 0 },
+   580→                        transition: {
+   581→                          type: `spring`,
+   582→                          stiffness: 260,
+   583→                          damping: 15,
+   584→                          mass: 1,
+   585→                          delay: t * 0.1,
+   586→                        },
+   587→                        children: [
+   588→                          (0, f.jsx)(g, {
+   589→                            className: `mt-0.5 mr-2 size-4 lg:size-5 shrink-0 rounded-full lg:bg-white lg:dark:bg-black ${r.star}`,
+   590→                          }),
+   591→                          (0, f.jsx)(`span`, {
+   592→                            className: `leading-tight`,
+   593→                            children: e,
+   594→                          }),
+   595→                        ],
+   596→                      },
+   597→                      t,
+   598→                    ),
+   599→                  ),
+   600→                }),
+   601→                (0, f.jsx)(`div`, {
+   602→                  className: `mt-6 lg:mt-8 flex flex-wrap gap-2 lg:gap-3 text-xs lg:text-sm`,
+   603→                  children: e.tech.map((e, t) => {
+   604→                    let n = t >= 2;
+   605→                    return (0, f.jsxs)(
+   606→                      i.div,
+   607→                      {
+   608→                        initial: n ? { opacity: 0, scale: 0.5 } : !1,
+   609→                        animate: n ? { opacity: 1, scale: 1 } : !1,
+   610→                        transition: n
+   611→                          ? {
+   612→                              type: `spring`,
+   613→                              stiffness: 300,
+   614→                              damping: 20,
+   615→                              delay: 0.2 + (t - 2) * 0.1,
+   616→                            }
+   617→                          : void 0,
+   618→                        className: `flex items-center gap-2 rounded-lg bg-muted dark:bg-[#111111] px-2 py-1 font-geist-mono text-[#111111] dark:text-neutral-300 border border-black/10 dark:border-white/10 shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.8)] transition-colors duration-300 hover:bg-muted/80 dark:hover:bg-[#111111] hover:text-[#111111] dark:hover:text-white dark:shadow-[inset_0_0.7px_0_0_rgba(255,255,255,0.2)]`,
+   619→                        children: [
+   620→                          (0, f.jsx)(y, { src: e.icon }),
+   621→                          (0, f.jsx)(`span`, {
+   622→                            className: `text-sm`,
+   623→                            children: e.name,
+   624→                          }),
+   625→                        ],
+   626→                      },
+   627→                      t,
+   628→                    );
+   629→                  }),
+   630→                }),
+   631→              ],
+   632→            }),
+   633→          ],
+   634→        })
+   635→      : null;
+   636→  },
+   637→  E = ({ href: e = `https://github.com/ksparth12` }) =>
+   638→    (0, f.jsx)(`div`, {
+   639→      className: `w-full flex justify-center items-center py-6 pb-16 sm:py-8 sm:pb-20 lg:py-20 lg:pb-20`,
+   640→      children: (0, f.jsxs)(`a`, {
+   641→        className: `group flex w-fit items-center justify-center gap-2 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors duration-300 font-outfit`,
+   642→        href: e,
+   643→        target: `_blank`,
+   644→        rel: `noopener noreferrer`,
+   645→        children: [
+   646→          `See more projects`,
+   647→          (0, f.jsx)(`div`, {
+   648→            className: `size-6 overflow-hidden rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 transition-colors duration-500 group-hover:bg-black/10 dark:group-hover:bg-white/10`,
+   649→            children: (0, f.jsxs)(`div`, {
+   650→              className: `flex w-12 -translate-x-1/2 transition-transform duration-500 ease-in-out group-hover:translate-x-0`,
+   651→              children: [
+   652→                (0, f.jsx)(`span`, {
+   653→                  className: `flex size-6`,
+   654→                  children: (0, f.jsx)(_, {
+   655→                    className: `m-auto size-3.5 text-neutral-600 dark:text-neutral-300 group-hover:text-black dark:group-hover:text-white transition-colors`,
+   656→                  }),
+   657→                }),
+   658→                (0, f.jsx)(`span`, {
+   659→                  className: `flex size-6`,
+   660→                  children: (0, f.jsx)(_, {
+   661→                    className: `m-auto size-3.5 text-neutral-600 dark:text-neutral-300 group-hover:text-black dark:group-hover:text-white transition-colors`,
+   662→                  }),
+   663→                }),
+   664→              ],
+   665→            }),
+   666→          }),
+   667→        ],
+   668→      }),
+   669→    }),
+   670→  D = [
+   671→    {
+   672→      id: 1,
+   673→      title: `Rune`,
+   674→      image: `/images/projects/Project Images/runemain.png`,
+   675→      mobile1: `/images/projects/Project Images/Updated/Rune1.PNG`,
+   676→      mobile2: `/images/projects/Project Images/Updated/Rune2.PNG`,
+   677→      url: `https://rune.codes`,
+   678→    },
+   679→    {
+   680→      id: 4,
+   681→      title: `Wensity UI`,
+   682→      image: `/images/projects/Project Images/wensityui.webp`,
+   683→      mobile1: `/images/projects/Project Images/Mobile/Mobile_Wensity1.webp`,
+   684→      mobile2: `/images/projects/Project Images/Mobile/Mobile_Wensity2.webp`,
+   685→      imageFit: `contain`,
+   686→      url: `https://ui.wensity.com`,
+   687→    },
+   688→    {
+   689→      id: 3,
+   690→      title: `RuneHub`,
+   691→      image: `/images/projects/Project Images/runehub.png`,
+   692→      mobile1: `/images/projects/Project Images/Updated/RuneHub1.PNG`,
+   693→      mobile2: `/images/projects/Project Images/Updated/RuneHub2.PNG`,
+   694→      url: `https://rune.codes/hub`,
+   695→    },
+   696→    {
+   697→      id: 5,
+   698→      title: `RuneCareer`,
+   699→      image: `/images/projects/Project Images/runecareer.png`,
+   700→      mobile1: `/images/projects/Project Images/Updated/RuneCareer1.PNG`,
+   701→      mobile2: `/images/projects/Project Images/Updated/RuneCareer2.PNG`,
+   702→      url: `https://rune.codes/career`,
+   703→    },
+   704→    {
+   705→      id: 2,
+   706→      title: `RuneAI`,
+   707→      image: `/images/projects/Project Images/1runeai.png`,
+   708→      mobile1: `/images/projects/Project Images/Mobile/Mobile_RuneAI1.PNG`,
+   709→      mobile2: `/images/projects/Project Images/Mobile/Mobile_RuneAI2.PNG`,
+   710→      imageFit: `fill`,
+   711→      url: `https://ai.rune.codes`,
+   712→    },
+   713→    {
+   714→      id: 6,
+   715→      title: `Old Portfolio`,
+   716→      image: `/images/projects/1Portfolio.png`,
+   717→      mobile1: `/images/projects/Project Images/Mobile/Mobile_Porto1.PNG`,
+   718→      mobile2: `/images/projects/Project Images/Mobile/Mobile_Porto2.png`,
+   719→      url: `https://old.parthh.in`,
+   720→    },
+   721→  ],
+   722→  O = [
+   723→    {
+   724→      gradient: `linear-gradient(10deg, rgb(153, 27, 27) 49.9%, rgb(153, 27, 27) 81.7%, rgb(239, 68, 68) 99.88%, rgb(249, 215, 147) 113.5%)`,
+   725→      textColor: `text-red-300`,
+   726→      shadow: `shadow-[0_0_30px_#DC2626]`,
+   727→      headerText: `All-in-one productivity toolkit with 145+ powerful tools for learning, creating, and working smarter.`,
+   728→    },
+   729→    {
+   730→      gradient: `linear-gradient(10deg, rgb(88, 28, 135) 49.9%, rgb(88, 28, 135) 81.7%, rgb(168, 85, 247) 99.88%, rgb(233, 213, 255) 113.5%)`,
+   731→      textColor: `text-purple-200`,
+   732→      shadow: `shadow-[0_0_30px_#7E22CE]`,
+   733→      headerText: `Motion-rich, production-ready components, blocks & templates. Ship faster with Wensity CLI.`,
+   734→    },
+   735→    {
+   736→      gradient: `linear-gradient(10deg, rgb(41, 50, 203) 49.9%, rgb(41, 50, 203) 81.7%, rgb(121, 128, 255) 99.88%, rgb(249, 215, 147) 113.5%)`,
+   737→      textColor: `text-blue-300`,
+   738→      shadow: `shadow-[0_0_30px_#2932CB]`,
+   739→      headerText: `Comprehensive programming education platform with tutorials, articles, and tech trends.`,
+   740→    },
+   741→    {
+   742→      gradient: `linear-gradient(10deg, rgb(136, 19, 55) 49.9%, rgb(136, 19, 55) 81.7%, rgb(190, 24, 93) 99.88%, rgb(251, 207, 232) 113.5%)`,
+   743→      textColor: `text-rose-200`,
+   744→      shadow: `shadow-[0_0_30px_#9F1239]`,
+   745→      headerText: `Career suite with resume builder, ATS checker, LaTeX editor, and AI-powered templates.`,
+   746→    },
+   747→    {
+   748→      gradient: `linear-gradient(12deg, rgb(63, 63, 70) 49.9%, rgb(113, 113, 122) 81.7%, rgb(212, 212, 216) 99.88%, rgb(250, 250, 250) 113.5%)`,
+   749→      textColor: `text-zinc-200`,
+   750→      shadow: `shadow-[0_0_30px_#71717A]`,
+   751→      headerText: `Revolutionary AI-powered educational platform with personalized learning experiences.`,
+   752→    },
+   753→    {
+   754→      gradient: `linear-gradient(10deg, rgb(153, 27, 27) 49.9%, rgb(153, 27, 27) 81.7%, rgb(239, 68, 68) 99.88%, rgb(249, 215, 147) 113.5%)`,
+   755→      textColor: `text-red-300`,
+   756→      shadow: `shadow-[0_0_30px_#DC2626]`,
+   757→      headerText: `A stunning portfolio template showcasing creative design and modern web aesthetics.`,
+   758→    },
+   759→  ],
+   760→  k = [
+   761→    {
+   762→      title: `Rune`,
+   763→      description: `🚀 Rune is your all-in-one productivity toolkit featuring 145+ powerful tools for learning, creating, and working smarter. From text & writing tools, PDF management, image editing, video processing, to developer utilities, calculators, and AI-powered assistants—Rune empowers students, professionals, and creators with free 24/7 access to streamline their workflow.`,
+   764→      features: [
+   765→        `145+ free tools including text editors, PDF converters, and image processors`,
+   766→        `AI-powered tools for writing, summarizing, and content creation`,
+   767→        `Developer utilities with JSON formatter, regex tester, and code tools`,
+   768→      ],
+   769→      tech: [
+   770→        { name: `React`, icon: `/icons/React_dark.svg` },
+   771→        { name: `TypeScript`, icon: `/icons/typescript.svg` },
+   772→        { name: `Next.js`, icon: `/icons/nextjs_icon_dark.svg` },
+   773→        { name: `Tailwind CSS`, icon: `/icons/tailwindcss.svg` },
+   774→        { name: `RuneAI`, icon: `/icons/RuneLogo.svg` },
+   775→        { name: `Framer Motion`, icon: `/icons/framer_dark.svg` },
+   776→        { name: `Node.js`, icon: `/icons/nodejs.svg` },
+   777→        { name: `Vercel`, icon: `/icons/Vercel_dark.svg` },
+   778→      ],
+   779→      color: `red`,
+   780→    },
+   781→    {
+   782→      title: `Wensity UI`,
+   783→      description: `🚀 Wensity UI is a motion-rich component library delivering smooth, production-ready blocks, templates, and primitives. Powered by the Wensity CLI, you can scaffold entire pages in seconds — beautifully animated, fully responsive, and built on Next.js, React, Tailwind CSS, and Framer Motion.`,
+   784→      features: [
+   785→        `Motion-rich, production-ready components with smooth animations out of the box`,
+   786→        `Pre-built blocks and templates to ship entire pages in minutes`,
+   787→        `Wensity CLI for blazing-fast project scaffolding and component installation`,
+   788→      ],
+   789→      tech: [
+   790→        { name: `Next.js`, icon: `/icons/nextjs_icon_dark.svg` },
+   791→        { name: `React`, icon: `/icons/React_dark.svg` },
+   792→        { name: `TypeScript`, icon: `/icons/typescript.svg` },
+   793→        { name: `Tailwind CSS`, icon: `/icons/tailwindcss.svg` },
+   794→        { name: `Motion`, icon: `/icons/Motion_dark.svg` },
+   795→        { name: `Framer Motion`, icon: `/icons/framer_dark.svg` },
+   796→        { name: `GSAP`, icon: `/icons/gsap.svg` },
+   797→        { name: `Vercel`, icon: `/icons/Vercel_dark.svg` },
+   798→      ],
+   799→      color: `red`,
+   800→    },
+   801→    {
+   802→      title: `RuneHub`,
+   803→      description: `🚀 RuneHub is a comprehensive programming education platform featuring extensive tutorials and articles on different programming languages, frameworks, and technologies. It includes a dedicated tech trends section with the latest industry news and insights, now powered by its own powerful custom CMS.`,
+   804→      features: [
+   805→        `62+ topics to study across different programming languages and technologies`,
+   806→        `RuneAI powered key insights for accelerated learning`,
+   807→        `Developer focused UX with its own powerful custom CMS`,
+   808→      ],
+   809→      tech: [
+   810→        { name: `React`, icon: `/icons/React_dark.svg` },
+   811→        { name: `TypeScript`, icon: `/icons/typescript.svg` },
+   812→        { name: `Next.js`, icon: `/icons/nextjs_icon_dark.svg` },
+   813→        { name: `Tailwind CSS`, icon: `/icons/tailwindcss.svg` },
+   814→        { name: `RuneAI`, icon: `/icons/RuneLogo.svg` },
+   815→        { name: `Prism.js`, icon: `/icons/Prisma_dark.svg` },
+   816→        { name: `Algolia`, icon: `/icons/algolia.svg` },
+   817→        { name: `Vercel`, icon: `/icons/Vercel_dark.svg` },
+   818→        { name: `Node.js`, icon: `/icons/nodejs.svg` },
+   819→        { name: `ESLint`, icon: `/icons/ESLint_dark.svg` },
+   820→      ],
+   821→      color: `blue`,
+   822→    },
+   823→    {
+   824→      title: `RuneCareer`,
+   825→      description: `🚀 RuneCareer is a complete career suite with a resume builder, LaTeX editor, ATS checker, and AI-guided cover and resignation letters. Pro templates and Rune AI suggestions help you ship polished applications fast.`,
+   826→      features: [
+   827→        `Resume builder with pro templates and one-click formatting`,
+   828→        `LaTeX editor with live preview for academic CVs`,
+   829→        `ATS checker plus AI-assisted cover and resignation letters`,
+   830→      ],
+   831→      tech: [
+   832→        { name: `React`, icon: `/icons/React_dark.svg` },
+   833→        { name: `TypeScript`, icon: `/icons/typescript.svg` },
+   834→        { name: `Next.js`, icon: `/icons/nextjs_icon_dark.svg` },
+   835→        { name: `Tailwind CSS`, icon: `/icons/tailwindcss.svg` },
+   836→        { name: `RuneAI`, icon: `/icons/RuneLogo.svg` },
+   837→        { name: `Framer Motion`, icon: `/icons/framer_dark.svg` },
+   838→        { name: `Appwrite`, icon: `/icons/appwrite.svg` },
+   839→        { name: `Node.js`, icon: `/icons/nodejs.svg` },
+   840→        { name: `Vercel`, icon: `/icons/Vercel_dark.svg` },
+   841→      ],
+   842→      color: `red`,
+   843→    },
+   844→    {
+   845→      title: `RuneAI`,
+   846→      description: `🚀 Rune AI featuring a powerful RAG system, three specialized models (Fast, Thinking, Pro), and a massive 500K context limit. Includes advanced Web Search capable of deep research and intelligent Tool Calling automation.`,
+   847→      features: [
+   848→        `Powered by its own dedicated server for AI models hosted on Digital Ocean`,
+   849→        `Massive 500K context limit for deep document analysis`,
+   850→        `Advanced Web Search and intelligent automated Tool Calling`,
+   851→      ],
+   852→      tech: [
+   853→        { name: `RuneAI`, icon: `/icons/RuneLogo.svg` },
+   854→        { name: `LangGraph`, icon: `/icons/langgraph.svg` },
+   855→        { name: `Tavily`, icon: `/icons/tavily.svg` },
+   856→        { name: `Appwrite`, icon: `/icons/appwrite.svg` },
+   857→        { name: `Next.js`, icon: `/icons/nextjs_icon_dark.svg` },
+   858→        { name: `Vercel`, icon: `/icons/Vercel_dark.svg` },
+   859→        { name: `Tailwind CSS`, icon: `/icons/tailwindcss.svg` },
+   860→        { name: `Framer Motion`, icon: `/icons/framer_dark.svg` },
+   861→        { name: `Chart.js`, icon: `/icons/chartjs.svg` },
+   862→      ],
+   863→      color: `orange`,
+   864→    },
+   865→    {
+   866→      title: `Old Portfolio`,
+   867→      description: `🚀 A premium, high-performance portfolio crafted for the modern web. Featuring fluid GSAP animations, physics-based interactions, and a polished aesthetic, this template sets a new standard for creative developers. Built with a robust stack including Next.js, Prisma, and Zustand, it offers a seamless blend of design excellence and engineering precision.`,
+   868→      features: [
+   869→        `Premium, high-performance design with fluid GSAP animations`,
+   870→        `Physics-based interactions and advanced state management`,
+   871→        `Robust full-stack architecture with Prisma and Node.js`,
+   872→      ],
+   873→      tech: [
+   874→        { name: `React`, icon: `/icons/React_dark.svg` },
+   875→        { name: `TypeScript`, icon: `/icons/typescript.svg` },
+   876→        { name: `Next.js`, icon: `/icons/nextjs_icon_dark.svg` },
+   877→        { name: `Node.js`, icon: `/icons/nodejs.svg` },
+   878→        { name: `Tailwind CSS`, icon: `/icons/tailwindcss.svg` },
+   879→        { name: `GSAP`, icon: `/icons/gsap.svg` },
+   880→        { name: `Prisma`, icon: `/icons/Prisma_dark.svg` },
+   881→        { name: `Zustand`, icon: `/icons/zustand-original.svg` },
+   882→        { name: `Motion`, icon: `/icons/Motion_dark.svg` },
+   883→        { name: `Vercel`, icon: `/icons/Vercel_dark.svg` },
+   884→      ],
+   885→      color: `red`,
+   886→    },
+   887→  ],
+   888→  A = () => {
+   889→    let [e, t] = (0, d.useState)(!1),
+   890→      [n, r] = (0, d.useState)(!1),
+   891→      [i, a] = (0, d.useState)(!1);
+   892→    return (
+   893→      (0, d.useEffect)(() => {
+   894→        let e = () => {
+   895→          let e = window.innerWidth,
+   896→            n = e >= 820 && e <= 844,
+   897→            i = e >= 768 && e <= 1024,
+   898→            o = e < 768;
+   899→          (r(n), t(i), a(o));
+   900→        };
+   901→        return (
+   902→          e(),
+   903→          window.addEventListener(`resize`, e),
+   904→          () => {
+   905→            window.removeEventListener(`resize`, e);
+   906→          }
+   907→        );
+   908→      }, []),
+   909→      { isIPad: e, isIPad11: n, isMobile: i }
+   910→    );
+   911→  };
+   912→typeof window < `u` && l.registerPlugin(u);
+   913→var j = ({ projectCount: e, isIPad: t }) => {
+   914→    let [n, r] = (0, d.useState)(0),
+   915→      [i, a] = (0, d.useState)(0),
+   916→      o = (0, d.useRef)(Array(e).fill(null)),
+   917→      s = (0, d.useRef)(null),
+   918→      c = (0, d.useRef)(null),
+   919→      f = (0, d.useRef)([]),
+   920→      p = (0, d.useRef)(null),
+   921→      m = (0, d.useCallback)(() => {
+   922→        (f.current.forEach((e) => e.kill()),
+   923→          (f.current = []),
+   924→          (p.current &&= (p.current.kill(), null)));
+   925→      }, []);
+   926→    return (
+   927→      (0, d.useEffect)(() => {
+   928→        if (t || typeof window > `u` || !(window.innerWidth >= 1024)) return;
+   929→        let e = setTimeout(() => {
+   930→            let e = s.current,
+   931→              t = c.current,
+   932→              n = document.getElementById(`projects-section`);
+   933→            if (!e || !t || !n) return;
+   934→            m();
+   935→            let i = o.current[o.current.length - 1],
+   936→              d = e.offsetHeight || 400;
+   937→            ((p.current = u.create({
+   938→              trigger: t,
+   939→              start: `top top+=160`,
+   940→              end: () =>
+   941→                i
+   942→                  ? `+=${i.offsetTop + i.offsetHeight - d + 2}`
+   943→                  : `bottom bottom-=400`,
+   944→              pin: e,
+   945→              pinSpacing: !1,
+   946→              anticipatePin: 1,
+   947→              onUpdate: (e) => {
+   948→                a(e.progress);
+   949→              },
+   950→            })),
+   951→              o.current.forEach((e, t) => {
+   952→                if (!e) return;
+   953→                let n = u.create({
+   954→                  trigger: e,
+   955→                  start: `top center`,
+   956→                  end: `bottom center`,
+   957→                  onEnter: () => r(t),
+   958→                  onEnterBack: () => r(t),
+   959→                });
+   960→                (f.current.push(n),
+   961→                  l.fromTo(
+   962→                    e,
+   963→                    { opacity: 0, y: 50, scale: 0.95, rotation: 0.01 },
+   964→                    {
+   965→                      opacity: 1,
+   966→                      y: 0,
+   967→                      scale: 1,
+   968→                      rotation: 0.01,
+   969→                      ease: `power2.out`,
+   970→                      force3D: !0,
+   971→                      scrollTrigger: {
+   972→                        trigger: e,
+   973→                        start: `top bottom-=50`,
+   974→                        end: `top center+=100`,
+   975→                        scrub: 0.5,
+   976→                        toggleActions: `play none none reverse`,
+   977→                      },
+   978→                    },
+   979→                  ));
+   980→                let i = e.querySelector(`.project-frame`);
+   981→                i &&
+   982→                  l.to(i, {
+   983→                    y: -20,
+   984→                    ease: `none`,
+   985→                    rotation: 0.01,
+   986→                    force3D: !0,
+   987→                    scrollTrigger: {
+   988→                      trigger: e,
+   989→                      start: `top bottom`,
+   990→                      end: `bottom top`,
+   991→                      scrub: 0.5,
+   992→                    },
+   993→                  });
+   994→              }),
+   995→              u.refresh());
+   996→          }, 200),
+   997→          n = () => {
+   998→            window.innerWidth >= 1024 && u.refresh();
+   999→          };
+  1000→        return (
+  1001→          window.addEventListener(`resize`, n),
+  1002→          () => {
+  1003→            (clearTimeout(e), window.removeEventListener(`resize`, n), m());
+  1004→          }
+  1005→        );
+  1006→      }, [t, e, m]),
+  1007→      (0, d.useEffect)(() => {
+  1008→        (!t && typeof window < `u` && window.innerWidth >= 1024) ||
+  1009→          o.current.forEach((e) => {
+  1010→            e && ((e.style.opacity = `1`), (e.style.transform = `none`));
+  1011→          });
+  1012→      }, [t]),
+  1013→      {
+  1014→        projectRefs: o,
+  1015→        stickyBoxRef: s,
+  1016→        containerRef: c,
+  1017→        activeProjectIndex: n,
+  1018→        setProjectRef: (0, d.useCallback)(
+  1019→          (e, n) => {
+  1020→            ((o.current[n] = e),
+  1021→              e &&
+  1022→                (e.setAttribute(`data-index`, n.toString()),
+  1023→                (t || (typeof window < `u` && window.innerWidth < 1024)) &&
+  1024→                  ((e.style.opacity = `1`), (e.style.transform = `none`))));
+  1025→          },
+  1026→          [t],
+  1027→        ),
+  1028→        scrollProgress: i,
+  1029→      }
+  1030→    );
+  1031→  },
+  1032→  M = ({ showHeading: e = !0 }) => {
+  1033→    let { isIPad: t, isIPad11: n } = A(),
+  1034→      c = t || n,
+  1035→      {
+  1036→        projectRefs: l,
+  1037→        stickyBoxRef: u,
+  1038→        containerRef: m,
+  1039→        activeProjectIndex: h,
+  1040→        setProjectRef: g,
+  1041→        scrollProgress: _,
+  1042→      } = j({ projectCount: D.length, isIPad: c }),
+  1043→      v = a(_ * 100),
+  1044→      y = o(v, { damping: 30, stiffness: 100, mass: 0.5 }),
+  1045→      b = s(y, [0, 100], [0, 1]),
+  1046→      x = s(y, (e) => `${e}%`);
+  1047→    return (
+  1048→      d.useEffect(() => {
+  1049→        v.set(_ * 100);
+  1050→      }, [_, v]),
+  1051→      (0, f.jsxs)(`section`, {
+  1052→        id: `projects-section`,
+  1053→        className: `w-full min-h-screen flex flex-col justify-start items-center z-20 font-outfit px-4 sm:px-6 lg:px-4 py-12 sm:py-16 lg:pt-16 pb-24 sm:pb-32 lg:pb-[200px]`,
+  1054→        style: {
+  1055→          margin: 0,
+  1056→          border: 0,
+  1057→          position: `relative`,
+  1058→          overflow: `hidden`,
+  1059→        },
+  1060→        children: [
+  1061→          e && (0, f.jsx)(p, {}),
+  1062→          (0, f.jsxs)(`div`, {
+  1063→            className: `flex flex-col w-full lg:max-w-[1488.8px]`,
+  1064→            style: { margin: 0, border: 0, padding: 0, position: `relative` },
+  1065→            children: [
+  1066→              (0, f.jsxs)(`div`, {
+  1067→                className: `flex flex-col lg:flex-row w-full relative`,
+  1068→                style: {
+  1069→                  gap: `clamp(2rem, 5vw, 4rem)`,
+  1070→                  margin: 0,
+  1071→                  border: 0,
+  1072→                  padding: 0,
+  1073→                  position: `relative`,
+  1074→                },
+  1075→                children: [
+  1076→                  (0, f.jsx)(`div`, {
+  1077→                    ref: m,
+  1078→                    id: `left-box-container`,
+  1079→                    className: `hidden lg:block lg:w-[40%] xl:w-[35%] lg:min-w-[340px] relative`,
+  1080→                    children: (0, f.jsxs)(`div`, {
+  1081→                      ref: u,
+  1082→                      id: `sticky-box`,
+  1083→                      className: `z-50 w-full relative flex`,
+  1084→                      style: { height: `auto`, minHeight: `400px` },
+  1085→                      children: [
+  1086→                        (0, f.jsx)(`div`, {
+  1087→                          className: `absolute -right-6 top-0 h-full w-8 z-10`,
+  1088→                          children: (0, f.jsxs)(`div`, {
+  1089→                            className: `relative h-full w-full`,
+  1090→                            children: [
+  1091→                              (0, f.jsx)(`div`, {
+  1092→                                className: `absolute top-0 bottom-0 left-1/2 w-1.5 -translate-x-1/2 rounded-full bg-neutral-200 dark:bg-neutral-800 shadow-[inset_0_2px_1.5px_rgba(165,174,184,0.62)] dark:shadow-[inset_0_2px_1.5px_rgba(165,174,184,0.62)]`,
+  1093→                                children: (0, f.jsx)(i.div, {
+  1094→                                  className: `absolute inset-0 w-full origin-top rounded-full bg-gradient-to-t from-orange-600 from-[0%] via-yellow-500 via-[10%] to-transparent`,
+  1095→                                  style: { scaleY: b, opacity: +(_ > 0) },
+  1096→                                }),
+  1097→                              }),
+  1098→                              (0, f.jsx)(i.div, {
+  1099→                                className: `absolute -right-0.5 z-10 flex`,
+  1100→                                style: { top: x, height: `36px`, y: `-50%` },
+  1101→                                children: (0, f.jsx)(i.div, {
+  1102→                                  className: `relative h-9 w-9 overflow-hidden rounded-full border-2 border-white dark:border-neutral-900 bg-white dark:bg-neutral-900 shadow-md`,
+  1103→                                  whileHover: { scale: 1.15 },
+  1104→                                  transition: {
+  1105→                                    type: `spring`,
+  1106→                                    stiffness: 400,
+  1107→                                    damping: 17,
+  1108→                                  },
+  1109→                                  children: (0, f.jsx)(r, {
+  1110→                                    alt: `Profile`,
+  1111→                                    src: `/images/my-image/Main-Avatar.jpeg`,
+  1112→                                    fill: !0,
+  1113→                                    className: `object-cover`,
+  1114→                                    sizes: `36px`,
+  1115→                                    priority: !0,
+  1116→                                  }),
+  1117→                                }),
+  1118→                              }),
+  1119→                            ],
+  1120→                          }),
+  1121→                        }),
+  1122→                        (0, f.jsx)(`div`, {
+  1123→                          className: `flex-1 w-full`,
+  1124→                          children: k.map((e, t) =>
+  1125→                            (0, f.jsx)(
+  1126→                              T,
+  1127→                              { details: e, isActive: h === t, isIPad: c },
+  1128→                              t,
+  1129→                            ),
+  1130→                          ),
+  1131→                        }),
+  1132→                      ],
+  1133→                    }),
+  1134→                  }),
+  1135→                  (0, f.jsx)(`div`, {
+  1136→                    className: `right-container flex flex-col gap-8 sm:gap-10 lg:gap-y-24 w-full lg:flex-1 lg:min-w-0`,
+  1137→                    children: D.map((e, t) => {
+  1138→                      let n = O[t],
+  1139→                        r = k[t];
+  1140→                      return !n || !r
+  1141→                        ? null
+  1142→                        : (0, f.jsx)(
+  1143→                            w,
+  1144→                            {
+  1145→                              ref: (e) => g(e, t),
+  1146→                              project: e,
+  1147→                              style: n,
+  1148→                              details: r,
+  1149→                              isIPad: c,
+  1150→                            },
+  1151→                            e.id,
+  1152→                          );
+  1153→                    }),
+  1154→                  }),
+  1155→                ],
+  1156→              }),
+  1157→              (0, f.jsx)(E, {}),
+  1158→            ],
+  1159→          }),
+  1160→        ],
+  1161→      })
+  1162→    );
+  1163→  };
+  1164→export { M as t };
+  1165→
