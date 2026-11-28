@@ -3,10 +3,10 @@ import "./globals.css";
 import { profile } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
+  title: `${profile.name} — ${profile.titleRole}`,
   description: `${profile.bio}`,
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.name} — ${profile.titleRole}`,
     description: profile.bio,
     siteName: profile.name,
     type: "website",

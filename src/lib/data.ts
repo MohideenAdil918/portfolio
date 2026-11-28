@@ -10,6 +10,8 @@ export const profile = {
   firstName: "Arjun",
   role: "Full Stack Dev,",
   roleSuffix: "& DESIGNER",
+  // browser-tab / OpenGraph title form (no trailing comma, title case)
+  titleRole: "Full Stack Dev & Designer",
   // hero: small tracked line + big serif italic line
   taglineSmall: "I design and build products that",
   taglineSerif: "deliver real impact.",
