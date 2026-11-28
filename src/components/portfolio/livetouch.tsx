@@ -530,7 +530,7 @@ export function LiveTouch() {
   }, []);
 
   return (
-    <section className="relative w-full z-30 my-20 py-10">
+    <section className="relative w-full z-30 my-20 py-10" id="contact">
       {mounted && (
         <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
           <h2 className="relative z-2 text-4xl font-medium tracking-tight sm:text-5xl md:text-6xl text-balance text-center mb-4 md:mb-4 max-w-xl mx-auto">

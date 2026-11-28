@@ -153,58 +153,57 @@ export function Footer() {
         </div>
       </div>
 
-      {/* socials */}
-      <div className="flex items-center gap-5 justify-center md:justify-start">
-        <motion.a
-          href="https://linkedin.com/in/yourname"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-neutral-500 hover:text-[#0A66C2] transition-colors duration-300"
-          whileHover={{ y: -3, scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          aria-label="LinkedIn"
-        >
-          <Linkedin className="w-5 h-5" fill="currentColor" strokeWidth={0} />
-        </motion.a>
-        <motion.a
-          href="https://github.com/yourname"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
-          whileHover={{ y: -3, scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          aria-label="GitHub"
-        >
-          <Github className="w-5 h-5" fill="currentColor" strokeWidth={0} />
-        </motion.a>
-        <motion.a
-          href="https://x.com/yourname"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
-          whileHover={{ y: -3, scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          aria-label="X"
-        >
-          <XIcon />
-        </motion.a>
-        <motion.a
-          href="https://instagram.com/yourname"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-neutral-500 hover:text-[#E4405F] transition-colors duration-300"
-          whileHover={{ y: -3, scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          aria-label="Instagram"
-        >
-          <Instagram className="w-5 h-5" fill="currentColor" strokeWidth={0} />
-        </motion.a>
-      </div>
-      <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row justify-between gap-2 text-xs text-neutral-400">
-        <span>
+      {/* socials — same bottom row as the copyright, right-aligned like the original */}
+      <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-neutral-400">
+        <span className="uppercase tracking-wide">
           © {new Date().getFullYear()} {profile.name}. All rights reserved.
         </span>
-        <span className="font-geist-mono">Built with Next.js · Motion · Cobe</span>
+        <div className="flex items-center gap-5">
+          <motion.a
+            href="https://linkedin.com/in/yourname"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-500 hover:text-[#0A66C2] transition-colors duration-300"
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="LinkedIn"
+          >
+            <Linkedin className="w-5 h-5" fill="currentColor" strokeWidth={0} />
+          </motion.a>
+          <motion.a
+            href="https://github.com/yourname"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="GitHub"
+          >
+            <Github className="w-5 h-5" fill="currentColor" strokeWidth={0} />
+          </motion.a>
+          <motion.a
+            href="https://x.com/yourname"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="X"
+          >
+            <XIcon />
+          </motion.a>
+          <motion.a
+            href="https://instagram.com/yourname"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-500 hover:text-[#E4405F] transition-colors duration-300"
+            whileHover={{ y: -3, scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="Instagram"
+          >
+            <Instagram className="w-5 h-5" fill="currentColor" strokeWidth={0} />
+          </motion.a>
+        </div>
       </div>
     </footer>
   );

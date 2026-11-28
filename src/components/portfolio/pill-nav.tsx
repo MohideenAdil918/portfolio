@@ -101,16 +101,18 @@ export function PillNav() {
     };
   }, []);
 
-  /* scroll-spy for the active pill */
+  /* scroll-spy for the active pill — ids MUST be in DOM order
+     (top → work → skills → about → voices → contact) so the highlight
+     walks monotonically: Home → Work → Skills → About → footer */
   useEffect(() => {
-    const ids = ["top", "about", "work", "skills", "voices", "contact"];
+    const ids = ["top", "work", "skills", "about", "voices", "contact"];
     const map: Record<string, number> = {
       top: 0,
-      about: 1,
       work: 2,
       skills: 3,
-      voices: 4,
-      contact: 4,
+      about: 1,
+      voices: 1,
+      contact: 1,
     };
     const onScroll = () => {
       let current = 0;

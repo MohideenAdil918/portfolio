@@ -1,8 +1,9 @@
-import { useId } from "react";
-
 /* NavLinksIcon — exact SVG from parthh.in root layout chunk */
 export function NavLinksIcon({ className }: { className?: string }) {
-  const uid = useId();
+  /* deterministic id — each icon type renders once per page, so a fixed uid
+     keeps SSR markup and hydration markup identical (useId drifted across the
+     server/client tree and caused a hydration mismatch warning) */
+  const uid = "links";
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g fill="none">
@@ -35,7 +36,7 @@ export function NavLinksIcon({ className }: { className?: string }) {
 
 /* NavUsesIcon — exact SVG from parthh.in root layout chunk */
 export function NavUsesIcon({ className }: { className?: string }) {
-  const uid = useId();
+  const uid = "uses";
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g fill="none">
@@ -68,7 +69,7 @@ export function NavUsesIcon({ className }: { className?: string }) {
 
 /* NavGuestbookIcon — exact SVG from parthh.in root layout chunk */
 export function NavGuestbookIcon({ className }: { className?: string }) {
-  const uid = useId();
+  const uid = "guestbook";
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g fill="none">
@@ -96,7 +97,7 @@ export function NavGuestbookIcon({ className }: { className?: string }) {
 
 /* NavLabsIcon — exact SVG from parthh.in root layout chunk */
 export function NavLabsIcon({ className }: { className?: string }) {
-  const uid = useId();
+  const uid = "labs";
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" className="nc-icon-wrapper">
