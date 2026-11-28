@@ -101,15 +101,15 @@ export function PillNav() {
     };
   }, []);
 
-  /* scroll-spy for the active pill — ids MUST be in DOM order
-     (top → work → skills → about → voices → contact) so the highlight
-     walks monotonically: Home → Work → Skills → About → footer */
+  /* scroll-spy for the active pill — parthh.in behaviour: Home → Work
+     (projects) stays lit through skills/ribbon, About takes over from the
+     about section down (voices / blogs / footer). Skills & blogs sections
+     are intentionally NOT in the list so the last pill stays lit. */
   useEffect(() => {
-    const ids = ["top", "work", "skills", "about", "voices", "contact"];
+    const ids = ["top", "work", "about", "voices", "contact"];
     const map: Record<string, number> = {
       top: 0,
       work: 2,
-      skills: 3,
       about: 1,
       voices: 1,
       contact: 1,

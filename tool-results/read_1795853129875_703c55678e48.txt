@@ -1,0 +1,768 @@
+     1→"use client";
+     2→
+     3→import { useEffect, useRef, useState } from "react";
+     4→import {
+     5→  motion,
+     6→  AnimatePresence,
+     7→  useScroll,
+     8→  useTransform,
+     9→  useSpring,
+    10→} from "framer-motion";
+    11→import dynamic from "next/dynamic";
+    12→import Image from "next/image";
+    13→import confetti from "canvas-confetti";
+    14→import { Github, Linkedin, ArrowRight, Twitter, MousePointer2 } from "lucide-react";
+    15→import { philosophyItems, globeLocations, profile } from "@/lib/data";
+    16→import { CobeGlobe } from "./globe";
+    17→import { PhoneMock } from "./phone-mock";
+    18→import { screenAccent } from "./screen-mock";
+    19→import { GlassPin } from "./glass-icons";
+    20→import { FlagIndia, FlagUSA, FlagUK } from "./flags";
+    21→
+    22→const ResendCube = dynamic(
+    23→  () => import("./resend-cube").then((m) => m.ResendCube),
+    24→  { ssr: false },
+    25→);
+    26→
+    27→/* ------------------------------------------------------------------ */
+    28→/*  Bento — 6 absolutely-positioned cells on desktop (identity cube,   */
+    29→/*  philosophy pills, contact + confetti, live clock, cobe globe,      */
+    30→/*  founder phones with parallax), stacked cards on mobile.            */
+    31→/* ------------------------------------------------------------------ */
+    32→
+    33→const cellBorder =
+    34→  "absolute inset-0 border border-black/10 dark:border-white/10 rounded-[24px] bg-white/5 dark:bg-transparent pointer-events-none transition-colors duration-500 group-hover:border-black/20 dark:group-hover:border-white/20 shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]";
+    35→
+    36→/* --------------------------- identity cell -------------------------------- */
+    37→
+    38→function IdentityCell() {
+    39→  const [time, setTime] = useState("");
+    40→  const [isDesktop, setIsDesktop] = useState(false);
+    41→
+    42→  useEffect(() => {
+    43→    const tick = () =>
+    44→      setTime(
+    45→        new Date().toLocaleTimeString("en-US", { hour12: true, hour: "2-digit", minute: "2-digit" }),
+    46→      );
+    47→    tick();
+    48→    const id = setInterval(tick, 1000);
+    49→    return () => clearInterval(id);
+    50→  }, []);
+    51→
+    52→  useEffect(() => {
+    53→    const mq = window.matchMedia("(min-width: 1024px)");
+    54→    const apply = (matches: boolean) => {
+    55→      setIsDesktop(matches);
+    56→    };
+    57→    apply(mq.matches);
+    58→    const onChange = (e: MediaQueryListEvent) => apply(e.matches);
+    59→    mq.addEventListener("change", onChange);
+    60→    return () => mq.removeEventListener("change", onChange);
+    61→  }, []);
+    62→
+    63→  const socialHover: { color: string; rotate: number[]; y?: number[] }[] = [
+    64→    { color: "#0A66C2", rotate: [0, -5, 5, 0] },
+    65→    { color: "rgb(34 197 94)", rotate: [0, -10, 10, 0] },
+    66→    { color: "#1DA1F2", rotate: [0, 5, -5, 0], y: [-2, 0] },
+    67→  ];
+    68→
+    69→  return (
+    70→    <div className="group relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] flex flex-col p-6 sm:p-8 overflow-hidden">
+    71→      {/* mobile backdrop (original uses the cube photo) */}
+    72→      {!isDesktop && (
+    73→        <div className="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none" aria-hidden="true">
+    74→          <Image
+    75→            src="/images/mobile_cube.jpeg"
+    76→            alt=""
+    77→            fill
+    78→            sizes="(max-width: 1023px) 100vw, 0px"
+    79→            className="object-cover object-center saturate-125"
+    80→          />
+    81→          <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/15 to-black/35" />
+    82→        </div>
+    83→      )}
+    84→      <div className={cellBorder} />
+    85→
+    86→      <div className="relative z-10 flex flex-col gap-1 mb-3">
+    87→        <h1 className="font-outfit text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight leading-none">
+    88→          Arjun{" "}
+    89→          <span className="text-neutral-400 dark:text-white/40 font-nyght italic font-normal">
+    90→            Mehta
+    91→          </span>
+    92→        </h1>
+    93→        <div className="flex items-center gap-2 mt-2 text-neutral-500 dark:text-white/40">
+    94→          <GlassPin size={12} uniqueId="identity-location-" />
+    95→          <span className="font-outfit text-xs uppercase tracking-wider font-medium">
+    96→            {profile.locationShort} • {time}
+    97→          </span>
+    98→        </div>
+    99→      </div>
+   100→
+   101→      {/* 3D metallic cube (desktop only, like the original lazy load) */}
+   102→      {isDesktop && (
+   103→        <div className="relative z-10 flex-1 flex items-center justify-center py-2 min-h-[260px]">
+   104→          <ResendCube />
+   105→        </div>
+   106→      )}
+   107→
+   108→      {/* socials */}
+   109→      <div className="relative z-10 flex justify-center gap-3 pt-3 mt-auto border-t border-black/5 dark:border-white/5">
+   110→        {[
+   111→          { Icon: Linkedin, href: "https://linkedin.com/in/yourname" },
+   112→          { Icon: Github, href: "https://github.com/yourname" },
+   113→          { Icon: Twitter, href: "https://x.com/yourname" },
+   114→        ].map(({ Icon, href }, i) => (
+   115→          <motion.a
+   116→            key={href}
+   117→            href={href}
+   118→            rel="noopener noreferrer"
+   119→            target="_blank"
+   120→            className="text-black dark:text-neutral-300 transition-colors"
+   121→            whileHover={{
+   122→              scale: 1.2,
+   123→              color: socialHover[i].color,
+   124→              rotate: socialHover[i].rotate,
+   125→              ...(socialHover[i].y ? { y: socialHover[i].y } : {}),
+   126→              transition: { duration: 0.3 },
+   127→            }}
+   128→            whileTap={{ scale: 0.9 }}
+   129→            aria-label={["LinkedIn", "GitHub", "X"][i]}
+   130→          >
+   131→            <Icon size={20} strokeWidth={1.5} />
+   132→          </motion.a>
+   133→        ))}
+   134→      </div>
+   135→    </div>
+   136→  );
+   137→}
+   138→
+   139→/* -------------------------- philosophy cell ------------------------------- */
+   140→
+   141→function PhilosophyCell() {
+   142→  const [hover, setHover] = useState(false);
+   143→  const [index, setIndex] = useState(0);
+   144→  const item = philosophyItems[index] ?? philosophyItems[0];
+   145→
+   146→  const palette = [
+   147→    { hoverBg: "bg-purple-600", activeText: "text-purple-600 dark:text-purple-400" },
+   148→    { hoverBg: "bg-blue-600", activeText: "text-blue-600 dark:text-blue-400" },
+   149→    { hoverBg: "bg-green-600", activeText: "text-green-600 dark:text-green-400" },
+   150→    { hoverBg: "bg-orange-600", activeText: "text-orange-600 dark:text-orange-400" },
+   151→  ];
+   152→
+   153→  return (
+   154→    <div
+   155→      onMouseEnter={() => setHover(true)}
+   156→      onMouseLeave={() => setHover(false)}
+   157→      className="relative w-full h-auto min-h-[340px] lg:absolute lg:left-[26.83%] lg:top-[3.56%] lg:w-[46.33%] lg:h-[44%] isolate rounded-[24px] overflow-hidden group flex flex-col justify-between"
+   158→    >
+   159→      <div className={cellBorder} />
+   160→      <div className="hidden lg:block absolute left-[20.68%] top-[64.39%] w-[58.63%] h-[82.32%] rounded-full bg-neutral-50 dark:bg-black border border-black/10 dark:border-white/10" />
+   161→
+   162→      <div className="relative z-20 w-full h-full p-6 lg:px-8 lg:pt-8 flex flex-col lg:flex-row">
+   163→        <div className="flex-1 flex flex-col justify-start pt-2">
+   164→          <div className="flex items-center gap-2 mb-4">
+   165→            <div className="flex items-center justify-center size-8 rounded-full border border-black/10 dark:border-white/10 bg-white/50 dark:bg-transparent">
+   166→              <MousePointer2 size={12} className="text-neutral-600 dark:text-white/70" />
+   167→            </div>
+   168→            <div className="flex flex-col">
+   169→              <span className="hidden lg:block text-[10px] tracking-[0.2em] uppercase text-neutral-500 dark:text-white/50 font-outfit">
+   170→                Detail-driven UI
+   171→              </span>
+   172→              <span className="lg:hidden text-[10px] tracking-[0.2em] uppercase text-neutral-500 dark:text-white/50 font-outfit">
+   173→                UI Philosophy
+   174→              </span>
+   175→            </div>
+   176→          </div>
+   177→          <motion.h2
+   178→            initial={false}
+   179→            animate={{ letterSpacing: hover ? "-0.02em" : "-0.01em" }}
+   180→            transition={{ duration: 0.25, ease: "easeOut" }}
+   181→            className="text-neutral-900 dark:text-white font-outfit text-2xl lg:text-3xl xl:text-4xl font-bold leading-[1.1] tracking-tight mb-3"
+   182→          >
+   183→            Interfaces
+   184→            <br />
+   185→            <span className="font-nyght italic font-light text-neutral-500 dark:text-white/40">
+   186→              you can feel.
+   187→            </span>
+   188→          </motion.h2>
+   189→          <AnimatePresence mode="wait">
+   190→            <motion.p
+   191→              key={hover ? "hover" : "idle"}
+   192→              initial={{ opacity: 0, y: 4 }}
+   193→              animate={{ opacity: 1, y: 0 }}
+   194→              exit={{ opacity: 0, y: -4 }}
+   195→              transition={{ duration: 0.18, ease: "easeOut" }}
+   196→              className="text-sm lg:text-xs text-neutral-500 dark:text-white/55 max-w-[32ch] lg:max-w-[28ch] leading-relaxed mb-6 lg:mb-0"
+   197→            >
+   198→              {hover
+   199→                ? "I strive to create digital experiences that feel organic and human, where every pixel has a purpose."
+   200→                : "I sweat spacing, timing, and feedback — the tiny stuff."}
+   201→            </motion.p>
+   202→          </AnimatePresence>
+   203→        </div>
+   204→
+   205→        <div className="flex-none lg:flex-1 flex flex-col items-start lg:items-end pt-2 pr-0 lg:pr-4">
+   206→          <motion.div
+   207→            initial={false}
+   208→            animate={{ opacity: hover ? 1 : 0.6 }}
+   209→            className="hidden sm:flex flex-col items-end gap-2 mb-6 self-end"
+   210→          >
+   211→            <div className="flex items-center gap-2 text-neutral-500 dark:text-white/45">
+   212→              <span className="text-[10px] uppercase tracking-[0.2em] font-outfit">Philosophy</span>
+   213→              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-neutral-500 dark:text-white/35">
+   214→                <path d="M12 0L14.595 9.405L24 12L14.595 14.595L12 24L9.405 14.595L0 12L9.405 9.405L12 0Z" />
+   215→              </svg>
+   216→            </div>
+   217→          </motion.div>
+   218→
+   219→          <div className="flex flex-col items-start lg:items-end gap-2 mb-4 w-full lg:w-auto">
+   220→            <div className="relative flex flex-wrap lg:flex-nowrap justify-start lg:justify-end gap-2 lg:gap-1.5 w-full">
+   221→              {philosophyItems.map((p, i) => {
+   222→                const active = i === index;
+   223→                const s = palette[i % palette.length];
+   224→                return (
+   225→                  <motion.button
+   226→                    key={p.label}
+   227→                    type="button"
+   228→                    onClick={() => setIndex(i)}
+   229→                    whileHover={{ y: -2 }}
+   230→                    whileTap={{ y: 0, scale: 0.98 }}
+   231→                    className={`group/btn relative rounded-full border px-3 lg:px-2.5 py-1.5 lg:py-1 text-xs lg:text-[10px] font-outfit tracking-wide overflow-hidden transition-all duration-300 whitespace-nowrap ${
+   232→                      active
+   233→                        ? `border-neutral-200 dark:border-white/25 ${s.activeText}`
+   234→                        : "border-black/10 dark:border-white/10 text-neutral-500 dark:text-white/60"
+   235→                    }`}
+   236→                  >
+   237→                    <div
+   238→                      className={`absolute inset-0 ${s.hoverBg} translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)]`}
+   239→                    />
+   240→                    <span className="relative z-10 group-hover/btn:text-white transition-colors duration-300">
+   241→                      {p.label}
+   242→                    </span>
+   243→                    {active && (
+   244→                      <motion.span
+   245→                        layoutId="mission-active-pill"
+   246→                        className="absolute inset-0 rounded-full bg-white/5"
+   247→                        transition={{ type: "spring", stiffness: 500, damping: 40 }}
+   248→                      />
+   249→                    )}
+   250→                  </motion.button>
+   251→                );
+   252→              })}
+   253→            </div>
+   254→          </div>
+   255→
+   256→          <AnimatePresence mode="wait">
+   257→            <motion.div
+   258→              key={item.title}
+   259→              initial={{ opacity: 0, x: 10 }}
+   260→              animate={{ opacity: 1, x: 0 }}
+   261→              exit={{ opacity: 0, x: -10 }}
+   262→              transition={{ duration: 0.2 }}
+   263→              className="text-left lg:text-right w-full lg:max-w-[200px]"
+   264→            >
+   265→              <div className="text-neutral-900 dark:text-white font-outfit text-sm font-semibold tracking-tight mb-1">
+   266→                {item.title}
+   267→              </div>
+   268→              <div className="text-xs lg:text-[11px] text-neutral-500 dark:text-white/50 leading-relaxed">
+   269→                {item.description}
+   270→              </div>
+   271→            </motion.div>
+   272→          </AnimatePresence>
+   273→        </div>
+   274→      </div>
+   275→    </div>
+   276→  );
+   277→}
+   278→
+   279→/* --------------------------- contact cell --------------------------------- */
+   280→
+   281→function ContactCell() {
+   282→  const [hover, setHover] = useState(false); // orbit hover
+   283→  const [copied, setCopied] = useState(false);
+   284→  const [emailHover, setEmailHover] = useState(false);
+   285→  const email = profile.email;
+   286→
+   287→  const copy = (e: React.MouseEvent) => {
+   288→    navigator.clipboard.writeText(email);
+   289→    setCopied(true);
+   290→    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+   291→    confetti({
+   292→      particleCount: 30,
+   293→      spread: 50,
+   294→      origin: {
+   295→        x: (rect.left + rect.width / 2) / window.innerWidth,
+   296→        y: (rect.top + rect.height / 2) / window.innerHeight,
+   297→      },
+   298→      colors: ["#ffffff", "#16a34a"],
+   299→      shapes: ["square"],
+   300→      scalar: 0.5,
+   301→    });
+   302→    setTimeout(() => setCopied(false), 2500);
+   303→  };
+   304→
+   305→  return (
+   306→    <div
+   307→      onMouseEnter={() => setHover(true)}
+   308→      onMouseLeave={() => setHover(false)}
+   309→      className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[75.50%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] border border-black/10 dark:border-white/20 rounded-[24px] bg-white/5 dark:bg-transparent backdrop-blur-3xl flex flex-col justify-between p-6 sm:p-8 overflow-hidden transition-all duration-500 hover:border-black/20 dark:hover:border-white/50 group shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]"
+   310→    >
+   311→      {/* orbit icon + availability badge */}
+   312→      <div className="relative z-10 flex justify-between items-start">
+   313→        <div className="w-12 h-12">
+   314→          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+   315→            <circle cx="20" cy="20" r="19" className="stroke-neutral-300 dark:stroke-white" strokeOpacity="0.1" strokeWidth="1" />
+   316→            <motion.path
+   317→              d="M10 20C10 14.4772 14.4772 10 20 10C25.5228 10 30 14.4772 30 20"
+   318→              className="stroke-neutral-900 dark:stroke-white"
+   319→              strokeWidth="1.5"
+   320→              strokeLinecap="round"
+   321→              initial={{ pathLength: 0.3, opacity: 0.4 }}
+   322→              animate={{ pathLength: hover ? 1 : 0.3, opacity: hover ? 1 : 0.4 }}
+   323→            />
+   324→            <motion.path
+   325→              d="M30 20C30 25.5228 25.5228 30 20 30C14.4772 30 10 25.5228 10 20"
+   326→              className="stroke-neutral-900 dark:stroke-white"
+   327→              strokeWidth="1.5"
+   328→              strokeLinecap="round"
+   329→              initial={{ pathLength: 0.3, opacity: 0.1 }}
+   330→              animate={{ pathLength: hover ? 1 : 0.3, opacity: hover ? 0.3 : 0.1 }}
+   331→            />
+   332→            <circle cx="20" cy="20" r="3" className="fill-neutral-900 dark:fill-white" />
+   333→          </svg>
+   334→        </div>
+   335→        <a
+   336→          href={`mailto:${email}`}
+   337→          className="group/badge flex w-fit items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900/50 px-3 py-1.5 font-semibold text-neutral-600 dark:text-neutral-300 text-xs transition-all hover:bg-neutral-200 dark:hover:bg-neutral-900 font-outfit"
+   338→        >
+   339→          <span className="relative flex size-2">
+   340→            <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-75" />
+   341→            <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+   342→          </span>
+   343→          {profile.availability}
+   344→        </a>
+   345→      </div>
+   346→
+   347→      {/* headline + email */}
+   348→      <div className="relative z-10 -mt-4 flex flex-col gap-4">
+   349→        <h3 className="text-2xl font-black text-neutral-900 dark:text-white uppercase tracking-tighter leading-[1.1]">
+   350→          Let&apos;s build something
+   351→          <br />
+   352→          <span className="font-nyght italic font-light text-neutral-400 dark:text-white/40 lowercase tracking-normal leading-none">
+   353→            that actually works.
+   354→          </span>
+   355→        </h3>
+   356→
+   357→        <div
+   358→          onClick={copy}
+   359→          onMouseEnter={() => setEmailHover(true)}
+   360→          onMouseLeave={() => setEmailHover(false)}
+   361→          className="cursor-pointer group/email inline-block w-full border-t border-black/10 dark:border-white/10 pt-6"
+   362→        >
+   363→          <div className="flex items-center gap-3">
+   364→            <div className="flex-shrink-0">
+   365→              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="overflow-visible">
+   366→                <motion.path
+   367→                  d="M16 8 L23 12 L23 20 L16 24 L9 20 L9 12 Z"
+   368→                  className="stroke-neutral-900 dark:stroke-white"
+   369→                  strokeWidth={emailHover ? 2 : 1.5}
+   370→                  fill="none"
+   371→                  strokeLinecap="round"
+   372→                  strokeLinejoin="round"
+   373→                  initial={{ rotate: 0, opacity: 0.4 }}
+   374→                  animate={{
+   375→                    rotate: emailHover ? 360 : 0,
+   376→                    opacity: emailHover ? 1 : 0.4,
+   377→                  }}
+   378→                  transition={{
+   379→                    rotate: { duration: 3, repeat: emailHover ? Infinity : 0, ease: "linear" },
+   380→                    opacity: { duration: 0.3 },
+   381→                    strokeWidth: { duration: 0.3 },
+   382→                  }}
+   383→                  style={{ transformOrigin: "16px 16px" }}
+   384→                />
+   385→                <motion.circle
+   386→                  cx="16"
+   387→                  cy="16"
+   388→                  r="3"
+   389→                  className="fill-neutral-400 dark:fill-white/60"
+   390→                  initial={{ fill: "rgba(255,255,255,0.6)", scale: 1 }}
+   391→                  animate={{
+   392→                    fill: emailHover
+   393→                      ? ["rgba(59,130,246,1)", "rgba(139,92,246,1)", "rgba(236,72,153,1)", "rgba(59,130,246,1)"]
+   394→                      : "rgba(255,255,255,0.6)",
+   395→                    scale: emailHover ? [1, 1.3, 1] : 1,
+   396→                  }}
+   397→                  transition={{
+   398→                    fill: { duration: 2, repeat: emailHover ? Infinity : 0, ease: "linear" },
+   399→                    scale: { duration: 0.8, repeat: emailHover ? Infinity : 0 },
+   400→                  }}
+   401→                  style={{ transformOrigin: "16px 16px" }}
+   402→                />
+   403→              </svg>
+   404→            </div>
+   405→            <div className="relative py-2 flex-1">
+   406→              <p
+   407→                className={`tracking-tight flex overflow-hidden font-cabinet font-bold ${
+   408→                  email.length > 16 ? "text-[19px] sm:text-[22px]" : "text-[25px]"
+   409→                } text-neutral-900 dark:text-white`}
+   410→              >
+   411→                {email.split("").map((ch, i) => (
+   412→                  <motion.span
+   413→                    key={i}
+   414→                    animate={{ y: emailHover ? [-2, 2, -2] : 0, scale: emailHover ? [1, 1.05, 1] : 1 }}
+   415→                    transition={{ delay: i * 0.03, duration: 0.5, ease: "easeInOut" }}
+   416→                    className="inline-block"
+   417→                  >
+   418→                    {ch}
+   419→                  </motion.span>
+   420→                ))}
+   421→              </p>
+   422→              <motion.div
+   423→                initial={{ scaleX: 0 }}
+   424→                animate={{ scaleX: emailHover ? 1 : 0 }}
+   425→                transition={{ duration: 0.4, ease: "easeOut" }}
+   426→                className="absolute bottom-0 left-0 w-[75%] h-[3px] rounded-full origin-left bg-gradient-animated"
+   427→              />
+   428→              <motion.div
+   429→                initial={{ opacity: 0 }}
+   430→                animate={{ opacity: emailHover ? 0.3 : 0 }}
+   431→                transition={{ duration: 0.3 }}
+   432→                className="absolute -inset-2 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 blur-xl pointer-events-none"
+   433→              />
+   434→            </div>
+   435→          </div>
+   436→          <div className="flex items-center gap-2 mt-3 ml-[44px]">
+   437→            <AnimatePresence mode="wait">
+   438→              <motion.p
+   439→                key={copied ? "copied" : "default"}
+   440→                initial={{ opacity: 0, y: 5 }}
+   441→                animate={{ opacity: 1, y: 0 }}
+   442→                exit={{ opacity: 0, y: -5 }}
+   443→                transition={{ duration: 0.2 }}
+   444→                className={`text-[9px] uppercase tracking-[0.5em] font-medium min-h-[1em] ${
+   445→                  copied ? "text-green-600" : "text-neutral-400 dark:text-white/30"
+   446→                }`}
+   447→              >
+   448→                {copied ? "✓ Copied to clipboard" : "Tap to copy email"}
+   449→              </motion.p>
+   450→            </AnimatePresence>
+   451→          </div>
+   452→        </div>
+   453→      </div>
+   454→
+   455→      {/* connect button with 3D press */}
+   456→      <div className="relative z-10 flex justify-center lg:block">
+   457→        <button
+   458→          onClick={() => window.open(`mailto:${email}`)}
+   459→          className="group/btn relative w-fit px-6 lg:px-0 lg:w-full h-10 lg:h-12 rounded-[10px] bg-neutral-900 dark:bg-white shadow-[0_4px_0_0_rgba(0,0,0,0.25)] dark:shadow-[0_4px_0_0_#6b6b6b] hover:shadow-[0_2px_0_0_rgba(0,0,0,0.25)] dark:hover:shadow-[0_2px_0_0_#6b6b6b] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px] transition-all duration-100 ease-out flex items-center justify-center gap-2 cursor-pointer select-none"
+   460→        >
+   461→          <span className="text-[9px] lg:text-[11px] font-black uppercase tracking-[0.15em] text-white dark:text-neutral-900">
+   462→            Connect Now
+   463→          </span>
+   464→          <ArrowRight size={12} className="text-white dark:text-neutral-900 lg:w-3.5 lg:h-3.5" />
+   465→        </button>
+   466→      </div>
+   467→    </div>
+   468→  );
+   469→}
+   470→
+   471→/* ---------------------------- clock cell ---------------------------------- */
+   472→
+   473→function ClockCell() {
+   474→  const hourRef = useRef<HTMLDivElement>(null);
+   475→  const minuteRef = useRef<HTMLDivElement>(null);
+   476→  const secondRef = useRef<HTMLDivElement>(null);
+   477→  const raf = useRef<number>(0);
+   478→
+   479→  useEffect(() => {
+   480→    const tick = () => {
+   481→      const d = new Date();
+   482→      const ms = d.getMilliseconds();
+   483→      const s = d.getSeconds() + ms / 1000;
+   484→      const m = d.getMinutes() + s / 60;
+   485→      const h = d.getHours() + m / 60;
+   486→      if (hourRef.current) hourRef.current.style.transform = `rotate(${(h % 12) * 30}deg)`;
+   487→      if (minuteRef.current) minuteRef.current.style.transform = `rotate(${m * 6}deg)`;
+   488→      if (secondRef.current) secondRef.current.style.transform = `rotate(${s * 6}deg)`;
+   489→      raf.current = requestAnimationFrame(tick);
+   490→    };
+   491→    raf.current = requestAnimationFrame(tick);
+   492→    return () => cancelAnimationFrame(raf.current);
+   493→  }, []);
+   494→
+   495→  const handImage = (
+   496→    src: string,
+   497→    alt: string,
+   498→    sizes = "(max-width: 768px) 100vw, 33vw",
+   499→    priority = false,
+   500→  ) => (
+   501→    <Image
+   502→      src={src}
+   503→      alt={alt}
+   504→      fill
+   505→      unoptimized
+   506→      className="object-contain"
+   507→      sizes={sizes}
+   508→      priority={priority}
+   509→    />
+   510→  );
+   511→
+   512→  return (
+   513→    <div className="relative w-[clamp(180px,45vw,200px)] h-[clamp(180px,45vw,200px)] -my-[95px] mx-auto lg:m-0 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-[22.5%] lg:h-[30%] rounded-full border border-black/10 dark:border-white/20 flex items-center justify-center z-[70] transition-transform duration-300 hover:scale-[1.02] bg-neutral-50 dark:bg-black">
+   514→      <div className="relative w-full h-full">
+   515→        {/* dial + hands — the same four photorealistic layers as the original */}
+   516→        {handImage("/images/clock/clockDial.png", "Clock dial", "(max-width: 768px) 100vw, 33vw", true)}
+   517→        <div ref={hourRef} className="absolute inset-0" style={{ willChange: "transform" }}>
+   518→          {handImage("/images/clock/hourHand.png", "Hour hand")}
+   519→        </div>
+   520→        <div ref={minuteRef} className="absolute inset-0" style={{ willChange: "transform" }}>
+   521→          {handImage("/images/clock/minuteHand.png", "Minute hand")}
+   522→        </div>
+   523→        <div ref={secondRef} className="absolute inset-0" style={{ willChange: "transform" }}>
+   524→          {handImage("/images/clock/secondHand.png", "Second hand")}
+   525→        </div>
+   526→      </div>
+   527→    </div>
+   528→  );
+   529→}
+   530→
+   531→/* ----------------------------- globe cell --------------------------------- */
+   532→
+   533→function GlobeCell() {
+   534→  const [activeLocation, setActiveLocation] = useState("india");
+   535→  const [mounted, setMounted] = useState(false);
+   536→
+   537→  useEffect(() => {
+   538→    const raf = requestAnimationFrame(() => setMounted(true));
+   539→    return () => cancelAnimationFrame(raf);
+   540→  }, []);
+   541→
+   542→  const current = globeLocations.find((l) => l.key === activeLocation) ?? globeLocations[0];
+   543→
+   544→  const flagFor = (key: string) => {
+   545→    const cls = "relative z-10 w-6 h-[18px] rounded-[4px] object-cover shrink-0";
+   546→    if (key === "india") return <FlagIndia className={cls} />;
+   547→    if (key === "usa") return <FlagUSA className={cls} />;
+   548→    return <FlagUK className={cls} />;
+   549→  };
+   550→
+   551→  return (
+   552→    <div className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[50.67%] lg:w-[46.17%] lg:h-[45.78%] isolate rounded-[24px] overflow-hidden bg-neutral-100 dark:bg-black">
+   553→      <div className="absolute inset-0 border border-black/10 dark:border-white/20 rounded-[24px] z-30 pointer-events-none shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]" />
+   554→      <div className="hidden lg:block absolute right-[-31.95%] top-[-41.26%] w-[58.84%] h-[79.13%] rounded-full bg-neutral-50 dark:bg-black border border-black/10 dark:border-white/20 z-40" />
+   555→
+   556→      <div className="absolute -left-[20%] -bottom-[25%] w-[80%] aspect-square z-10">
+   557→        {mounted && <CobeGlobe activeLocation={activeLocation} />}
+   558→        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgb(245,245,245)_70%)] dark:bg-[radial-gradient(circle_at_center,transparent_40%,black_70%)] z-20 pointer-events-none" />
+   559→      </div>
+   560→
+   561→      <div className="absolute top-6 left-6 z-50">
+   562→        <span className="hidden lg:block text-xs text-neutral-500 dark:text-white/40 tracking-widest uppercase mb-2 font-medium">
+   563→          Available Globally
+   564→        </span>
+   565→        <h3 className="lg:hidden text-neutral-900 dark:text-white text-xl font-semibold leading-tight">
+   566→          Global
+   567→          <br />
+   568→          Sync
+   569→        </h3>
+   570→        <h3 className="hidden lg:block text-neutral-900 dark:text-white text-xl font-semibold leading-tight max-w-[60%] lg:max-w-none">
+   571→          Adaptable across
+   572→          <br />
+   573→          time zones
+   574→        </h3>
+   575→      </div>
+   576→
+   577→      <div className="absolute right-6 top-[56%] -translate-y-1/2 z-50 flex flex-col gap-2.5">
+   578→        {globeLocations.map((loc) => {
+   579→          const active = activeLocation === loc.key;
+   580→          return (
+   581→            <button
+   582→              key={loc.key}
+   583→              onClick={() => setActiveLocation(loc.key)}
+   584→              className={`group/btn relative isolate text-sm rounded-full flex items-center gap-1.5 px-4 py-2.5 overflow-hidden border ring-1 transition-all duration-300 ${
+   585→                active
+   586→                  ? "scale-[1.03] bg-white text-black border-white/90 ring-black/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(0,0,0,0.12),0_10px_22px_rgba(0,0,0,0.18)]"
+   587→                  : "bg-[#111111] text-white/65 border-white/[0.11] ring-black/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.11),inset_0_-1px_0_rgba(0,0,0,0.78),inset_0_0_0_1px_rgba(255,255,255,0.025),0_10px_26px_rgba(0,0,0,0.32)] hover:bg-[#151515] hover:text-white hover:border-white/[0.18]"
+   588→              }`}
+   589→            >
+   590→              <span className="pointer-events-none absolute inset-0 z-[1] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.045),transparent_54%)] opacity-100" />
+   591→              <span className="relative z-10 transition-colors duration-300">{loc.label}</span>
+   592→              {flagFor(loc.key)}
+   593→            </button>
+   594→          );
+   595→        })}
+   596→      </div>
+   597→
+   598→      <div className="absolute bottom-6 right-6 z-50 flex flex-col gap-1 items-end">
+   599→        <div className="flex items-center gap-2 text-white/40">
+   600→          <GlassPin size={20} uniqueId="systems-location-" />
+   601→          <span className="text-sm uppercase tracking-wider">Remote</span>
+   602→        </div>
+   603→        <span className="text-white text-base font-medium">{current.label}</span>
+   604→      </div>
+   605→
+   606→      <div className="absolute -left-1/4 -bottom-1/4 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_70%)] pointer-events-none z-0 lg:blur-3xl" />
+   607→    </div>
+   608→  );
+   609→}
+   610→
+   611→/* ---------------------------- founder cell -------------------------------- */
+   612→
+   613→function FounderCell() {
+   614→  const ref = useRef<HTMLDivElement>(null);
+   615→  const isMobileRef = useRef(false);
+   616→  const [isMobile, setIsMobile] = useState(false);
+   617→
+   618→  useEffect(() => {
+   619→    const check = () => {
+   620→      isMobileRef.current = window.innerWidth < 1024;
+   621→      setIsMobile(isMobileRef.current);
+   622→    };
+   623→    const raf = requestAnimationFrame(check);
+   624→    window.addEventListener("resize", check);
+   625→    return () => {
+   626→      window.removeEventListener("resize", check);
+   627→      cancelAnimationFrame(raf);
+   628→    };
+   629→  }, []);
+   630→
+   631→  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+   632→  const spring = { stiffness: 100, damping: 30, restDelta: 0.001 };
+   633→  const rawOuter = useTransform(scrollYProgress, [0, 1], isMobile ? [0, 0] : [100, -100]);
+   634→  const rawRotateL = useTransform(scrollYProgress, [0, 1], isMobile ? [0, 0] : [-15, -5]);
+   635→  const rawRotateR = useTransform(scrollYProgress, [0, 1], isMobile ? [0, 0] : [15, 5]);
+   636→  const rawCenter = useTransform(scrollYProgress, [0, 1], isMobile ? [0, 0] : [50, -150]);
+   637→  const yOuter = useSpring(rawOuter, spring);
+   638→  const rotateL = useSpring(rawRotateL, spring);
+   639→  const rotateR = useSpring(rawRotateR, spring);
+   640→  const yCenter = useSpring(rawCenter, spring);
+   641→
+   642→  void isMobile;
+   643→
+   644→  return (
+   645→    <div
+   646→      ref={ref}
+   647→      className="relative w-full min-h-[340px] h-auto lg:absolute lg:right-[2.67%] lg:top-[50.67%] lg:w-[46.17%] lg:h-[45.78%] isolate rounded-[24px] overflow-hidden group cursor-pointer"
+   648→    >
+   649→      <div className="absolute inset-0 border border-black/10 dark:border-white/10 rounded-[24px] bg-neutral-100 dark:bg-black pointer-events-none shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]" />
+   650→      <div className="hidden lg:block absolute left-[-31.95%] top-[-41.26%] w-[58.84%] h-[79.13%] rounded-full bg-neutral-50 dark:bg-black border border-black/10 dark:border-white/20 z-[60]" />
+   651→
+   652→      <div className="relative z-20 w-full h-full">
+   653→        <div className="absolute top-6 right-6 text-right z-50">
+   654→          <motion.h3
+   655→            initial={{ opacity: 0, x: 20 }}
+   656→            whileInView={{ opacity: 1, x: 0 }}
+   657→            className="text-neutral-900 dark:text-white text-3xl font-bold tracking-tighter relative"
+   658→          >
+   659→            Founder of{" "}
+   660→            <span className="relative inline-block">
+   661→              <span
+   662→                className="font-nyght italic"
+   663→                style={{
+   664→                  background: "linear-gradient(288deg, #ff8000, #f0c 53.2394%, #04f)",
+   665→                  WebkitBackgroundClip: "text",
+   666→                  backgroundClip: "text",
+   667→                  WebkitTextFillColor: "transparent",
+   668→                  backgroundSize: "200% 200%",
+   669→                  animation: "gradient-x 6s infinite",
+   670→                }}
+   671→              >
+   672→                Fluxmart
+   673→              </span>
+   674→              <motion.span
+   675→                initial={{ width: 0, opacity: 0 }}
+   676→                whileInView={{ width: "100%", opacity: 1 }}
+   677→                transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
+   678→                className="absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-neutral-300 via-neutral-200 to-transparent dark:from-white/60 dark:via-white/30 dark:to-transparent"
+   679→              />
+   680→            </span>
+   681→          </motion.h3>
+   682→          <motion.p
+   683→            className="text-neutral-500 dark:text-white/40 text-sm mt-2 font-nyght tracking-wide italic"
+   684→            initial={{ opacity: 0, x: 20 }}
+   685→            whileInView={{ opacity: 1, x: 0 }}
+   686→            transition={{ delay: 0.4 }}
+   687→          >
+   688→            <motion.span animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>
+   689→              &lt;
+   690→            </motion.span>{" "}
+   691→            Crafting Digital Experiences{" "}
+   692→            <motion.span animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>
+   693→              /&gt;
+   694→            </motion.span>
+   695→          </motion.p>
+   696→        </div>
+   697→
+   698→        {/* desktop parallax phones */}
+   699→        <div className="hidden lg:flex absolute right-0 bottom-[-10%] w-full h-full items-end justify-center pointer-events-none px-6">
+   700→          <motion.div
+   701→            style={{ y: yOuter, rotate: rotateL }}
+   702→            className="w-[26%] aspect-[9/19] -mr-12 mb-8 z-10 origin-bottom-right pointer-events-auto"
+   703→          >
+   704→            <PhoneMock screen="store" accent={screenAccent.fluxmart} className="h-full w-full" hover={false} />
+   705→          </motion.div>
+   706→          <motion.div style={{ y: yCenter }} className="w-[30%] aspect-[9/19] -mb-4 z-20 shadow-2xl pointer-events-auto">
+   707→            <PhoneMock screen="chat" accent={screenAccent.insightboard} className="h-full w-full" hover={false} />
+   708→          </motion.div>
+   709→          <motion.div
+   710→            style={{ y: yOuter, rotate: rotateR }}
+   711→            className="w-[26%] aspect-[9/19] -ml-12 mb-8 z-10 origin-bottom-left pointer-events-auto"
+   712→          >
+   713→            <PhoneMock screen="dashboard" accent={screenAccent.nimbus} className="h-full w-full" hover={false} />
+   714→          </motion.div>
+   715→        </div>
+   716→
+   717→        {/* mobile static fan */}
+   718→        <div className="flex lg:hidden absolute left-1/2 -translate-x-1/2 top-[38%] items-center justify-center pointer-events-none z-30">
+   719→          <div className="w-[80px] h-[160px] -mr-3 z-10 pointer-events-auto flex-shrink-0" style={{ transform: "rotate(-8deg) translateY(8px)" }}>
+   720→            <PhoneMock screen="store" accent={screenAccent.fluxmart} className="h-full w-full" compact hover={false} />
+   721→          </div>
+   722→          <div className="w-[88px] h-[176px] z-20 shadow-2xl pointer-events-auto flex-shrink-0">
+   723→            <PhoneMock screen="chat" accent={screenAccent.insightboard} className="h-full w-full" compact hover={false} />
+   724→          </div>
+   725→          <div className="w-[80px] h-[160px] -ml-3 z-10 pointer-events-auto flex-shrink-0" style={{ transform: "rotate(8deg) translateY(8px)" }}>
+   726→            <PhoneMock screen="dashboard" accent={screenAccent.nimbus} className="h-full w-full" compact hover={false} />
+   727→          </div>
+   728→        </div>
+   729→      </div>
+   730→    </div>
+   731→  );
+   732→}
+   733→
+   734→/* ------------------------------ container --------------------------------- */
+   735→
+   736→export function Bento() {
+   737→  const [mounted, setMounted] = useState(false);
+   738→  useEffect(() => {
+   739→    const raf = requestAnimationFrame(() => setMounted(true));
+   740→    return () => cancelAnimationFrame(raf);
+   741→  }, []);
+   742→
+   743→  return (
+   744→    <div className="relative w-full min-h-screen bg-transparent flex flex-col lg:justify-center lg:items-center overflow-visible lg:overflow-hidden">
+   745→      <div className="relative w-full h-auto lg:aspect-[4/3]">
+   746→        <div className="relative lg:absolute inset-0 bg-transparent flex flex-col gap-6 p-4 pb-20 lg:p-0 lg:pb-0 lg:block">
+   747→          {mounted && (
+   748→            <>
+   749→              <IdentityCell />
+   750→              <PhilosophyCell />
+   751→              <div className="hidden lg:block">
+   752→                <ClockCell />
+   753→              </div>
+   754→              <GlobeCell />
+   755→              <div className="order-last lg:order-none">
+   756→                <ContactCell />
+   757→              </div>
+   758→              <div className="order-last lg:order-none">
+   759→                <FounderCell />
+   760→              </div>
+   761→            </>
+   762→          )}
+   763→        </div>
+   764→      </div>
+   765→    </div>
+   766→  );
+   767→}
+   768→

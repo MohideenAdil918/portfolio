@@ -11,7 +11,7 @@ import {
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import confetti from "canvas-confetti";
-import { Github, Linkedin, ArrowRight, Twitter, MousePointer2 } from "lucide-react";
+import { Github, Linkedin, ArrowUpRight, Twitter, MousePointer2 } from "lucide-react";
 import { philosophyItems, globeLocations, profile } from "@/lib/data";
 import { CobeGlobe } from "./globe";
 import { PhoneMock } from "./phone-mock";
@@ -461,7 +461,7 @@ function ContactCell() {
           <span className="text-[9px] lg:text-[11px] font-black uppercase tracking-[0.15em] text-white dark:text-neutral-900">
             Connect Now
           </span>
-          <ArrowRight size={12} className="text-white dark:text-neutral-900 lg:w-3.5 lg:h-3.5" />
+          <ArrowUpRight size={12} className="text-white dark:text-neutral-900 lg:w-3.5 lg:h-3.5" />
         </button>
       </div>
     </div>

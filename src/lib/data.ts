@@ -30,7 +30,7 @@ export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
-  { label: "Skills", href: "#skills" },
+  { label: "Blogs", href: "#contact" },
 ];
 
 export const navMore = [
@@ -389,9 +389,9 @@ export const philosophyItems = [
 ];
 
 export const globeLocations = [
+  { key: "uk", label: "UK", lat: 55.3781, lng: -3.436 },
   { key: "india", label: "India", lat: 20.5937, lng: 78.9629 },
   { key: "usa", label: "USA", lat: 37.0902, lng: -95.7129 },
-  { key: "uk", label: "UK", lat: 55.3781, lng: -3.436 },
 ];
 
 /* ---------------------------- livetouch ----------------------------------- */
