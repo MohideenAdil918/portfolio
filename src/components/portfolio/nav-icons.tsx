@@ -134,12 +134,18 @@ export function NavLabsIcon({ className }: { className?: string }) {
 }
 
 /* NavThemeIcon — exact 18x18 theme glyph from parthh.in nav (lines + moon) */
-export function NavThemeIcon({ className }: { className?: string }) {
+export function NavThemeIcon({
+  className,
+  size = 14,
+}: {
+  className?: string;
+  size?: number;
+}) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="14"
-      height="14"
+      width={size}
+      height={size}
       viewBox="0 0 18 18"
       className={className}
     >

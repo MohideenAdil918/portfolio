@@ -45,6 +45,7 @@ export const socials = [
   { label: "GitHub", href: "https://github.com/arjunmehta", hover: "#22c55e" },
   { label: "LinkedIn", href: "https://linkedin.com/in/arjunmehta", hover: "#0A66C2" },
   { label: "X", href: "https://x.com/arjunmehta", hover: "#1DA1F2" },
+  { label: "Instagram", href: "https://instagram.com/arjun.mehta", hover: "#E4405F" },
 ];
 
 /* ------------------------- showcase (VENTURE) ----------------------------- */

@@ -187,6 +187,11 @@ body {
   cursor: var(--app-cursor);
 }
 
+/* single-page anchor targets must clear the fixed pill nav */
+html {
+  scroll-padding-top: 90px;
+}
+
 a,
 button,
 input,
@@ -203,7 +208,7 @@ html.theme-transition {
 }
 
 .font-outfit {
-  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .font-clash {
   font-family: var(--font-clash), sans-serif;
@@ -224,8 +229,16 @@ html.theme-transition {
 }
 
 ::selection {
-  background: rgba(205, 28, 24, 0.85);
+  background: rgba(23, 23, 23, 0.9);
   color: #fff;
+}
+.dark ::selection {
+  color: #000;
+  background: rgba(255, 255, 255, 0.9);
+}
+.dark ::-moz-selection {
+  color: #000;
+  background: rgba(255, 255, 255, 0.9);
 }
 
 /* ============ view-transition machinery (1:1 root.css) ============ */
@@ -403,7 +416,7 @@ html.page-transition .liquid-glass-bend {
     background-position: 0%;
   }
   50% {
-    background-position: 100%;
+    background-position: 95.5661%;
   }
   to {
     background-position: 0%;
@@ -470,7 +483,6 @@ html.page-transition .liquid-glass-bend {
 
 .work-text {
   text-align: center;
-  letter-spacing: 0.02em;
   text-wrap: balance;
   text-shadow: 0 4px 8px rgba(255, 255, 255, 0.05), 0 8px 30px rgba(255, 255, 255, 0.25);
   -webkit-text-fill-color: transparent;
@@ -667,9 +679,10 @@ html.page-transition .liquid-glass-bend {
 
 .portfolio-guardrails {
   z-index: 35;
+  pointer-events: none;
+  contain: strict;
   position: fixed;
   inset: 0;
-  pointer-events: none;
 }
 .portfolio-guardrails::before,
 .portfolio-guardrails::after {
@@ -689,8 +702,10 @@ html.page-transition .liquid-glass-bend {
     transparent 62.5%,
     transparent 100%
   );
-  background-size: 16px 16px;
-  opacity: 0.55;
+  opacity: 0.58;
+  background-size: 5px 5px;
+  -webkit-mask-image: linear-gradient(transparent, #000 10rem);
+  mask-image: linear-gradient(transparent, #000 10rem);
 }
 .portfolio-guardrails::before {
   left: var(--guardrail-offset);
@@ -718,12 +733,18 @@ html.page-transition .liquid-glass-bend {
   scrollbar-width: thin;
 }
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 8px;
+  background: rgba(90, 90, 90, 0.45);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(70, 70, 70, 0.65);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
 }
 ::-webkit-scrollbar-track {
   background: transparent;

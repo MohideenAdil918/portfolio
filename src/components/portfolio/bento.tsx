@@ -12,7 +12,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import confetti from "canvas-confetti";
 import { Github, Linkedin, ArrowUpRight, Twitter, MousePointer2 } from "lucide-react";
-import { philosophyItems, globeLocations, profile } from "@/lib/data";
+import { philosophyItems, globeLocations, profile, socials } from "@/lib/data";
 import { CobeGlobe } from "./globe";
 import { PhoneMock } from "./phone-mock";
 import { screenAccent } from "./screen-mock";
@@ -107,11 +107,13 @@ function IdentityCell() {
 
       {/* socials */}
       <div className="relative z-10 flex justify-center gap-3 pt-3 mt-auto border-t border-black/5 dark:border-white/5">
-        {[
-          { Icon: Linkedin, href: "https://linkedin.com/in/yourname" },
-          { Icon: Github, href: "https://github.com/yourname" },
-          { Icon: Twitter, href: "https://x.com/yourname" },
-        ].map(({ Icon, href }, i) => (
+        {socials
+          .filter((s) => s.label !== "Instagram")
+          .map((s) => ({
+            Icon: s.label === "LinkedIn" ? Linkedin : s.label === "GitHub" ? Github : Twitter,
+            href: s.href,
+          }))
+          .map(({ Icon, href }, i) => (
           <motion.a
             key={href}
             href={href}

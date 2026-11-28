@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { profile } from "@/lib/data";
+import { profile, socials } from "@/lib/data";
 
 /* ------------------------------------------------------------------ */
 /*  Hero — 1:1 with parthh.in: giant name slides up (expo.out, 2s),    */
@@ -54,7 +54,7 @@ function StackIcon({ size = 20 }: { size?: number }) {
 function XFollowPill() {
   return (
     <a
-      href="https://github.com/yourname"
+      href={socials.find((s) => s.label === "GitHub")?.href ?? "https://github.com"}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Visit GitHub profile"

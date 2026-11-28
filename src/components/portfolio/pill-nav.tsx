@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import {
   Briefcase,
   ChevronDown,
@@ -37,15 +38,6 @@ import {
 /*  the original GSAP timelines.                                       */
 /* ------------------------------------------------------------------ */
 
-interface ItemRect {
-  size: number; // circle diameter
-  below: number; // px hidden below the pill
-  origin: string; // transform-origin
-  h: number; // pill height
-}
-
-const EASE_EXPO = "cubic-bezier(0.19, 1, 0.22, 1)";
-
 /* exact dark-disc surface shared by the pill bar and the ⌘ button */
 const DISC =
   "bg-[#111111] border border-white/[0.11] ring-1 ring-black/50 " +
@@ -60,44 +52,85 @@ const NAV_ICONS = [House, User, Briefcase, FileText];
 const MORE_ICONS = [NavLinksIcon, NavUsesIcon, NavGuestbookIcon];
 
 export function PillNav() {
+  /* mirrors the original's refs: n = circles, r = paused timelines,
+     i = live tweenTo scrub tweens */
   const circleRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const timelines = useRef<(gsap.core.Timeline | null)[]>([]);
+  const scrubs = useRef<(gsap.core.Tween | null)[]>([]);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const [rects, setRects] = useState<ItemRect[]>([]);
   const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleTheme = useThemeTransition();
 
-  const count = nav.length + 1; // pills + "More"
-
-  /* circle geometry — same math as the original GSAP measure pass:
-     radius = (w²/4 + h²) / 2h, size = ⌈2r⌉+2, below = ⌈r−√(r²−w²/4)⌉+1 */
+  /* measure + build one PAUSED gsap timeline per pill — verbatim port of
+     the original: radius = (w²/4 + h²) / 2h, size = ⌈2r⌉+2,
+     below = ⌈r−√(r²−w²/4)⌉+1, origin at the circle's top point.
+     Timeline segments: circle scale→1.2, label y→-(h+8), hover-label
+     y:h+100→0 + opacity 1, all duration:2 power3.out at position 0.
+     Hover just scrubs this timeline: tweenTo(end, .6s expo.out) in,
+     tweenTo(0, .5s expo.out) out — mid-hover leave reverses smoothly. */
   useLayoutEffect(() => {
     const measure = () => {
-      const next: ItemRect[] = [];
       itemRefs.current.forEach((li, i) => {
-        const a = li?.querySelector(".nav-pill") as HTMLElement | null;
-        if (!li || !a) return;
-        const { width: w, height: h } = a.getBoundingClientRect();
+        const pill = li?.querySelector(".nav-pill") as HTMLElement | null;
+        const circle = circleRefs.current[i];
+        if (!li || !pill || !circle) return;
+        const { width: w, height: h } = pill.getBoundingClientRect();
         if (w === 0 || h === 0) return;
         const radius = (w * w) / 4 / (2 * h) + h / 2;
         const size = Math.ceil(2 * radius) + 2;
         const below =
           Math.ceil(radius - Math.sqrt(Math.max(0, radius * radius - (w * w) / 4))) + 1;
-        next[i] = { size, below, origin: `50% ${size - below}px`, h };
+        const origin = size - below;
+
+        circle.style.width = `${size}px`;
+        circle.style.height = `${size}px`;
+        circle.style.bottom = `-${below}px`;
+        gsap.set(circle, {
+          xPercent: -50,
+          scale: 0,
+          transformOrigin: `50% ${origin}px`,
+        });
+        const label = pill.querySelector(".pill-label");
+        const labelHover = pill.querySelector(".pill-label-hover");
+        if (label) gsap.set(label, { y: 0 });
+        if (labelHover) gsap.set(labelHover, { y: h + 12, opacity: 0 });
+        timelines.current[i]?.kill();
+        const tl = gsap.timeline({ paused: true });
+        tl.to(
+          circle,
+          { scale: 1.2, xPercent: -50, duration: 2, ease: "power3.out", overwrite: "auto" },
+          0,
+        );
+        if (label)
+          tl.to(
+            label,
+            { y: -(h + 8), duration: 2, ease: "power3.out", overwrite: "auto" },
+            0,
+          );
+        if (labelHover) {
+          gsap.set(labelHover, { y: Math.ceil(h + 100), opacity: 0 });
+          tl.to(
+            labelHover,
+            { y: 0, opacity: 1, duration: 2, ease: "power3.out", overwrite: "auto" },
+            0,
+          );
+        }
+        timelines.current[i] = tl;
       });
-      setRects(next);
     };
     measure();
     const t = setTimeout(() => {
       measure();
       requestAnimationFrame(measure);
-    }, 120);
+    }, 100);
     window.addEventListener("resize", measure);
     document.fonts?.ready.then(measure).catch(() => {});
     return () => {
       window.removeEventListener("resize", measure);
       clearTimeout(t);
+      timelines.current.forEach((tl) => tl?.kill());
+      scrubs.current.forEach((tw) => tw?.kill());
     };
   }, []);
 
@@ -131,26 +164,40 @@ export function PillNav() {
 
   const items = [...nav, { label: "More ", href: "#more" }];
 
-  const hoverIn = (i: number) => setHovered(i);
-  const hoverOut = (i: number) => setHovered((h) => (h === i ? null : h));
+  /* hover in/out — verbatim: scrub the paused timeline with expo.out
+     (.6s in, .5s out) from wherever it currently is */
+  const hoverIn = (i: number) => {
+    const tl = timelines.current[i];
+    if (!tl) return;
+    scrubs.current[i]?.kill();
+    scrubs.current[i] = tl.tweenTo(tl.duration(), {
+      duration: 0.6,
+      ease: "expo.out",
+      overwrite: "auto",
+    });
+  };
+  const hoverOut = (i: number) => {
+    const tl = timelines.current[i];
+    if (!tl) return;
+    scrubs.current[i]?.kill();
+    scrubs.current[i] = tl.tweenTo(0, {
+      duration: 0.5,
+      ease: "expo.out",
+      overwrite: "auto",
+    });
+  };
 
   /* ---------------- shared pill internals ---------------- */
 
-  const Circle = ({ i }: { i: number }) =>
-    rects[i] ? (
-      <span
-        className="hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white"
-        style={{
-          width: rects[i].size,
-          height: rects[i].size,
-          bottom: -rects[i].below,
-          transformOrigin: rects[i].origin,
-          transform: `translateX(-50%) scale(${hovered === i ? 1.2 : 0})`,
-          transition: `transform ${hovered === i ? 0.6 : 0.5}s ${EASE_EXPO}`,
-          willChange: "transform",
-        }}
-      />
-    ) : null;
+  const Circle = ({ i }: { i: number }) => (
+    <span
+      ref={(el) => {
+        circleRefs.current[i] = el;
+      }}
+      className="hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-white"
+      style={{ willChange: "transform" }}
+    />
+  );
 
   const ActiveGlow = ({ i }: { i: number }) =>
     active === i ? (
@@ -164,24 +211,15 @@ export function PillNav() {
     ) : null;
 
   const LabelStack = ({ i, label, chevron }: { i: number; label: string; chevron?: boolean }) => (
-    <span className="label-stack relative inline-block leading-[1] z-[2] overflow-visible">
+    <span className="label-stack relative inline-block leading-[1] z-[2]">
       <span
         className="pill-label relative z-[2] inline-flex items-center gap-1 leading-[1] font-outfit text-sm font-light transition-[text-shadow,color] duration-500"
-        style={{
-          transform: `translateY(${hovered === i ? -(rects[i]?.h ?? 34) - 8 : 0}px)`,
-          transition: `transform ${hovered === i ? 0.6 : 0.5}s ${EASE_EXPO}, text-shadow 0.5s, color 0.5s`,
-        }}
       >
         {label}
         {chevron && <ChevronDown className="w-3 h-3 opacity-70" />}
       </span>
       <span
         className="pill-label-hover absolute left-0 top-0 z-[3] inline-flex items-center gap-1 font-outfit text-sm font-light text-black whitespace-nowrap"
-        style={{
-          transform: `translateY(${hovered === i ? 0 : Math.ceil((rects[i]?.h ?? 34) + 100)}px)`,
-          opacity: hovered === i ? 1 : 0,
-          transition: `transform ${hovered === i ? 0.6 : 0.5}s ${EASE_EXPO}, opacity ${hovered === i ? 0.6 : 0.5}s ${EASE_EXPO}`,
-        }}
       >
         {label}
         {chevron && <ChevronDown className="w-3 h-3" />}
@@ -440,7 +478,7 @@ export function PillNav() {
                   aria-label="Toggle theme"
                   className="relative z-30 flex items-center justify-center w-8 h-8 rounded-full bg-neutral-200/50 dark:bg-white/10 hover:bg-neutral-300/50 dark:hover:bg-white/20 transition-all duration-300"
                 >
-                  <NavThemeIcon className="text-neutral-600 dark:text-white" />
+                  <NavThemeIcon size={16} className="text-neutral-600 dark:text-white" />
                 </button>
               </div>
 
@@ -452,7 +490,7 @@ export function PillNav() {
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.4, ease: [0.5, 1.5, 0.5, 1] }}
-                    className="flex flex-col gap-0.5 px-3 pb-4 max-h-[65vh] overflow-y-auto overscroll-contain scrollbar-thin"
+                    className="flex flex-col gap-0.5 px-3 pb-4 max-h-[65vh] overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-neutral-300 dark:scrollbar-thumb-white/20 scrollbar-track-transparent"
                     style={{ touchAction: "pan-y", scrollBehavior: "smooth" }}
                   >
                     {nav.map((item, i) => {

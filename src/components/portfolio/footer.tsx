@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Instagram } from "lucide-react";
-import { footerColumns, footerIntro, profile } from "@/lib/data";
+import { footerColumns, footerIntro, profile, socials } from "@/lib/data";
 import { GooeyBlob } from "./gooey-blob";
 
 /* ------------------------------------------------------------------ */
@@ -160,7 +160,7 @@ export function Footer() {
         </span>
         <div className="flex items-center gap-5">
           <motion.a
-            href="https://linkedin.com/in/yourname"
+            href={socials.find((s) => s.label === "LinkedIn")?.href}
             target="_blank"
             rel="noopener noreferrer"
             className="text-neutral-500 hover:text-[#0A66C2] transition-colors duration-300"
@@ -171,7 +171,7 @@ export function Footer() {
             <Linkedin className="w-5 h-5" fill="currentColor" strokeWidth={0} />
           </motion.a>
           <motion.a
-            href="https://github.com/yourname"
+            href={socials.find((s) => s.label === "GitHub")?.href}
             target="_blank"
             rel="noopener noreferrer"
             className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
@@ -182,7 +182,7 @@ export function Footer() {
             <Github className="w-5 h-5" fill="currentColor" strokeWidth={0} />
           </motion.a>
           <motion.a
-            href="https://x.com/yourname"
+            href={socials.find((s) => s.label === "X")?.href}
             target="_blank"
             rel="noopener noreferrer"
             className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
@@ -193,7 +193,7 @@ export function Footer() {
             <XIcon />
           </motion.a>
           <motion.a
-            href="https://instagram.com/yourname"
+            href={socials.find((s) => s.label === "Instagram")?.href}
             target="_blank"
             rel="noopener noreferrer"
             className="text-neutral-500 hover:text-[#E4405F] transition-colors duration-300"

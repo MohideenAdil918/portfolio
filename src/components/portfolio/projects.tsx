@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { showcase, profile, type ShowcaseProject } from "@/lib/data";
+import { showcase, type ShowcaseProject } from "@/lib/data";
 import { PhoneMock } from "./phone-mock";
 import { ScreenMock, screenAccent } from "./screen-mock";
 
