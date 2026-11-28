@@ -37,10 +37,10 @@ export function useThemeTransition() {
     root.style.setProperty("--theme-transition-x", `${x}px`);
     root.style.setProperty("--theme-transition-y", `${y}px`);
     root.style.setProperty("--theme-transition-radius", `${radius}px`);
-    root.classList.add("theme-transition-css");
+    root.classList.add("theme-transition", "theme-transition-css");
 
     const t = document.startViewTransition(apply);
-    t.finished.finally(() => root.classList.remove("theme-transition-css"));
+    t.finished.finally(() => root.classList.remove("theme-transition", "theme-transition-css"));
   }, []);
 }
 
