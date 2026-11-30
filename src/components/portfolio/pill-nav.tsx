@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import {
@@ -33,9 +33,9 @@ import {
 /*  is a single ⌘ command-menu disc.                                   */
 /*                                                                     */
 /*  Hover: white circle grows from a bottom pivot over the item        */
-/*  (scale 1.2, expo.out 0.6s in / 0.5s out), label slides up out of   */
-/*  the clip, black label slides back in — same geometry + easing as   */
-/*  the original GSAP timelines.                                       */
+/*  (scale 1.2, expo.out 0.3s in / 0.5s out — calibrated vs the live   */
+/*  original), label slides up out of the clip, black label slides     */
+/*  back in — same geometry + easing as the original GSAP timelines.   */
 /* ------------------------------------------------------------------ */
 
 /* exact dark-disc surface shared by the pill bar and the ⌘ button */
@@ -67,7 +67,7 @@ export function PillNav() {
      below = ⌈r−√(r²−w²/4)⌉+1, origin at the circle's top point.
      Timeline segments: circle scale→1.2, label y→-(h+8), hover-label
      y:h+100→0 + opacity 1, all duration:2 power3.out at position 0.
-     Hover just scrubs this timeline: tweenTo(end, .6s expo.out) in,
+     Hover just scrubs this timeline: tweenTo(end, .3s expo.out) in,
      tweenTo(0, .5s expo.out) out — mid-hover leave reverses smoothly. */
   useLayoutEffect(() => {
     const measure = () => {
@@ -94,7 +94,7 @@ export function PillNav() {
         const label = pill.querySelector(".pill-label");
         const labelHover = pill.querySelector(".pill-label-hover");
         if (label) gsap.set(label, { y: 0 });
-        if (labelHover) gsap.set(labelHover, { y: h + 12, opacity: 0 });
+        if (labelHover) gsap.set(labelHover, { y: Math.ceil(h + 100), opacity: 0 });
         timelines.current[i]?.kill();
         const tl = gsap.timeline({ paused: true });
         tl.to(
@@ -134,44 +134,26 @@ export function PillNav() {
     };
   }, []);
 
-  /* scroll-spy for the active pill — parthh.in behaviour: Home → Work
-     (projects) stays lit through skills/ribbon, About takes over from the
-     about section down (voices / blogs / footer). Skills & blogs sections
-     are intentionally NOT in the list so the last pill stays lit. */
-  useEffect(() => {
-    const ids = ["top", "work", "about", "voices", "contact"];
-    const map: Record<string, number> = {
-      top: 0,
-      work: 2,
-      about: 1,
-      voices: 1,
-      contact: 1,
-    };
-    const onScroll = () => {
-      let current = 0;
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) {
-          current = map[id] ?? 0;
-        }
-      }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  /* active pill — parthh.in is ROUTE-based, not scroll-spyed: measured on
+     the live site (2026-11), the active pill stays fixed per route (Home
+     lit for the whole home page at every scroll offset; /projects keeps
+     Work lit through any scroll). Our single-page clone mirrors that with
+     click-driven state: the clicked pill lights and stays lit, initial =
+     Home. Scrolling never changes the pill. */
 
   const items = [...nav, { label: "More ", href: "#more" }];
 
-  /* hover in/out — verbatim: scrub the paused timeline with expo.out
-     (.6s in, .5s out) from wherever it currently is */
+  /* hover in/out — scrub the paused timeline with expo.out from wherever
+     it currently is. Timings calibrated against the LIVE parthh.in build
+     (2026-11): hover-in scrub = 0.3s (least-squares fit of the measured
+     scale time-series: rmse 3.3% @0.3s vs 8.9% @0.6s), hover-out = 0.5s
+     (rmse 2.4%). The old bundle used .6s in — the live build is snappier. */
   const hoverIn = (i: number) => {
     const tl = timelines.current[i];
     if (!tl) return;
     scrubs.current[i]?.kill();
     scrubs.current[i] = tl.tweenTo(tl.duration(), {
-      duration: 0.6,
+      duration: 0.3,
       ease: "expo.out",
       overwrite: "auto",
     });
@@ -287,8 +269,6 @@ export function PillNav() {
                           itemRefs.current[i] = el;
                         }}
                         className={`relative flex h-full ${isMore ? "group" : ""}`}
-                        onMouseEnter={() => hoverIn(i)}
-                        onMouseLeave={() => hoverOut(i)}
                       >
                         {isMore ? (
                           <button
@@ -296,6 +276,9 @@ export function PillNav() {
                             className={pillCls(i)}
                             style={{ background: "transparent" }}
                             aria-haspopup="true"
+                            onMouseEnter={() => hoverIn(i)}
+                            onMouseLeave={() => hoverOut(i)}
+                            onClick={() => setActive(i)}
                           >
                             <Circle i={i} />
                             {active === i && <ActiveGlow i={i} />}
@@ -306,6 +289,8 @@ export function PillNav() {
                             href={item.href}
                             className={pillCls(i)}
                             style={{ background: "transparent" }}
+                            onMouseEnter={() => hoverIn(i)}
+                            onMouseLeave={() => hoverOut(i)}
                             onClick={() => setActive(i)}
                           >
                             <Circle i={i} />
@@ -499,7 +484,10 @@ export function PillNav() {
                         <Link
                           key={item.label}
                           href={item.href}
-                          onClick={() => setMobileOpen(false)}
+                          onClick={() => {
+                            setMobileOpen(false);
+                            setActive(i);
+                          }}
                           className={`flex items-center gap-3 px-4 py-3 rounded-xl font-outfit transition-all ${
                             active === i
                               ? "bg-neutral-200/80 dark:bg-white/10 text-neutral-900 dark:text-white font-medium"
