@@ -6,7 +6,7 @@ const DEMO_SLUGS = ["arden", "lintel", "myrtel", "strada", "gesso"];
 // Demo asset folders (everything except index.html) are served from Cloudflare R2.
 const R2 = "https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev";
 const DEMO_ASSET_DIRS: Record<string, string[]> = {
-  // arden: added after its verification finishes
+  arden: ["assets", "photos", "video"],
   strada: ["assets", "photos", "textures"],
   myrtel: ["assets", "fonts", "photos"],
 };
