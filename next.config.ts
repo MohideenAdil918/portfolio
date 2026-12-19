@@ -10,6 +10,7 @@ const DEMO_ASSET_DIRS: Record<string, string[]> = {
   strada: ["assets", "photos", "textures"],
   myrtel: ["assets", "fonts", "photos"],
   gesso: ["assets", "photos", "video"],
+  lintel: ["assets", "photos"],
 };
 
 const nextConfig: NextConfig = {

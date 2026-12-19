@@ -1,23 +1,23 @@
 # Graph Report - portfolio  (2026-12-19)
 
 ## Corpus Check
-- 134 files · ~48,019 words
+- 134 files · ~48,026 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 863 nodes · 1263 edges · 155 communities (75 shown, 80 thin omitted)
+- 864 nodes · 1263 edges · 155 communities (75 shown, 80 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `556cf959`
+- Built from commit: `ee467a87`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - carousel.tsx
 - sidebar.tsx
-- globe.tsx
+- bento.tsx
 - cn
 - devDependencies
 - compilerOptions
@@ -32,11 +32,11 @@
 - page.tsx
 - projects.tsx
 - frontend.tsx
-- ribbon.tsx
+- @radix-ui/react-select
 - form.tsx
 - fit_scrub.py
 - glass-icons.tsx
-- bento.tsx
+- asset
 - designs-gallery.tsx
 - chart.tsx
 - drawer.tsx
@@ -141,30 +141,29 @@
 - Skills, About, Voices, LiveTouch & Footer Specifications
 - AGENTS.md
 - Page Topology — parthh.in
-- @radix-ui/react-progress
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 232 edges
 2. `asset()` - 18 edges
 3. `compilerOptions` - 17 edges
-4. `buttonVariants` - 9 edges
-5. `scripts` - 9 edges
+4. `scripts` - 9 edges
+5. `buttonVariants` - 9 edges
 6. `Button()` - 8 edges
 7. `profile` - 7 edges
-8. `aliases` - 6 edges
-9. `tailwind` - 6 edges
+8. `tailwind` - 6 edges
+9. `aliases` - 6 edges
 10. `include` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Robots Crawler Policy` --conceptually_related_to--> `metadata`  [INFERRED]
   public/robots.txt → src/app/layout.tsx
-- `AlertDialogContent()` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
-- `AlertDialogDescription()` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
-- `AlertDialogFooter()` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
-- `AlertDialogHeader()` --calls--> `cn()`  [EXTRACTED]
+- `AccordionItem()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/accordion.tsx → src/lib/utils.ts
+- `AccordionTrigger()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/accordion.tsx → src/lib/utils.ts
+- `AccordionContent()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/accordion.tsx → src/lib/utils.ts
+- `AlertDialogOverlay()` --calls--> `cn()`  [EXTRACTED]
   src/components/ui/alert-dialog.tsx → src/lib/utils.ts
 
 ## Import Cycles
@@ -180,9 +179,9 @@ Nodes (32): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), Aler
 Cohesion: 0.05
 Nodes (41): Separator(), Sheet(), SheetContent(), SheetDescription(), SheetFooter(), SheetHeader(), SheetOverlay(), SheetTitle() (+33 more)
 
-### Community 2 - "globe.tsx"
-Cohesion: 0.20
-Nodes (10): CobeGlobe, FlagIndia(), FlagUAE(), CobeGlobe(), LABELS, LOCATION_COORDS, projectMarker(), toPhi() (+2 more)
+### Community 2 - "bento.tsx"
+Cohesion: 0.15
+Nodes (11): CobeGlobe, FlagIndia(), FlagUAE(), CobeGlobe(), LABELS, LOCATION_COORDS, projectMarker(), toPhi() (+3 more)
 
 ### Community 3 - "cn"
 Cohesion: 0.10
@@ -210,7 +209,7 @@ Nodes (9): DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuItem()
 
 ### Community 9 - "dependencies"
 Cohesion: 0.11
-Nodes (19): embla-carousel-react, dependencies, embla-carousel-react, @radix-ui/react-accordion, @radix-ui/react-popover, @radix-ui/react-select, @radix-ui/react-toggle, react-markdown (+11 more)
+Nodes (19): embla-carousel-react, dependencies, embla-carousel-react, @radix-ui/react-accordion, @radix-ui/react-popover, @radix-ui/react-progress, @radix-ui/react-toggle, react-markdown (+11 more)
 
 ### Community 10 - "components.json"
 Cohesion: 0.11
@@ -240,10 +239,6 @@ Nodes (3): cardSpring, Projects(), showcase
 Cohesion: 0.16
 Nodes (12): Message, User, Card(), CardAction(), CardContent(), CardDescription(), CardFooter(), CardHeader() (+4 more)
 
-### Community 17 - "ribbon.tsx"
-Cohesion: 0.50
-Nodes (3): MarqueeRow(), RibbonMarquee(), qualities
-
 ### Community 18 - "form.tsx"
 Cohesion: 0.20
 Nodes (11): FormControl(), FormDescription(), FormFieldContext, FormFieldContextValue, FormItem(), FormItemContext, FormItemContextValue, FormLabel() (+3 more)
@@ -256,9 +251,9 @@ Nodes (7): E(), fit_in(), fit_out(), Lin(), P3(), IN: f(t) rises 0->1. Grid-sear
 Cohesion: 0.60
 Nodes (4): GlassCode(), GlassIconProps, GlassPin(), GlassSvg()
 
-### Community 21 - "bento.tsx"
-Cohesion: 0.20
-Nodes (8): Robots Crawler Policy, metadata, RootLayout(), ClockCell(), FounderCell(), IdentityCell(), asset(), profile
+### Community 21 - "asset"
+Cohesion: 0.18
+Nodes (11): Robots Crawler Policy, metadata, RootLayout(), ClockCell(), FounderCell(), IdentityCell(), MarqueeRow(), RibbonMarquee() (+3 more)
 
 ### Community 22 - "designs-gallery.tsx"
 Cohesion: 0.17
@@ -281,8 +276,8 @@ Cohesion: 0.22
 Nodes (9): NavigationMenu(), NavigationMenuContent(), NavigationMenuIndicator(), NavigationMenuItem(), NavigationMenuLink(), NavigationMenuList(), NavigationMenuTrigger(), navigationMenuTriggerStyle (+1 more)
 
 ### Community 27 - "data.ts"
-Cohesion: 0.24
-Nodes (7): Skills(), aboutCarousel, aboutIntro, philosophyItems, skillset, skillsIntro, socials
+Cohesion: 0.27
+Nodes (6): Skills(), aboutCarousel, aboutIntro, skillset, skillsIntro, socials
 
 ### Community 28 - "server.ts"
 Cohesion: 0.28
@@ -361,7 +356,7 @@ Cohesion: 0.50
 Nodes (3): Differences to Fix, Overview, Skills, About, Voices, LiveTouch & Footer Specifications
 
 ## Knowledge Gaps
-- **215 isolated node(s):** `DEMO_SLUGS`, `DEMO_ASSET_DIRS`, `nextConfig`, `CarouselApi`, `CarouselContextProps` (+210 more)
+- **215 isolated node(s):** `build.sh script`, `NEXT_TELEMETRY_DISABLED`, `database-runtime-build.sh script`, `$schema`, `style` (+210 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **80 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -369,12 +364,12 @@ Nodes (3): Differences to Fix, Overview, Skills, About, Voices, LiveTouch & Foot
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `cn()` connect `cn` to `carousel.tsx`, `sidebar.tsx`, `toggle-group.tsx`, `popover.tsx`, `utils.ts`, `pill-nav.tsx`, `dropdown-menu.tsx`, `use-toast.ts`, `menubar.tsx`, `context-menu.tsx`, `frontend.tsx`, `form.tsx`, `alert.tsx`, `chart.tsx`, `drawer.tsx`, `select.tsx`, `navigation-menu.tsx`, `hover-card.tsx`?**
-  _High betweenness centrality (0.246) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `devDependencies`, `@radix-ui/react-progress`, `class-variance-authority`, `clsx`, `cmdk`, `cobe`, `date-fns`, `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`, `framer-motion`, `gsap`, `@hookform/resolvers`, `input-otp`, `lucide-react`, `@mdxeditor/editor`, `next`, `next-auth`, `next-intl`, `next-themes`, `canvas-confetti`, `prisma`, `@prisma/client`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-avatar`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-label`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-tabs`, `@radix-ui/react-toast`, `@radix-ui/react-toggle-group`, `@radix-ui/react-tooltip`, `react`, `react-day-picker`, `react-dom`, `react-hook-form`, `@react-three/fiber`, `@reactuses/core`, `recharts`, `sharp`, `simple-icons`, `sonner`, `tailwind-merge`, `tailwindcss-animate`, `@tanstack/react-query`, `@tanstack/react-table`, `three`, `@types/three`, `uuid`, `vaul`, `z-ai-web-dev-sdk`, `zod`, `zustand`?**
+  _High betweenness centrality (0.245) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `devDependencies`, `@radix-ui/react-select`, `class-variance-authority`, `clsx`, `cmdk`, `cobe`, `date-fns`, `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`, `framer-motion`, `gsap`, `@hookform/resolvers`, `input-otp`, `lucide-react`, `@mdxeditor/editor`, `next`, `next-auth`, `next-intl`, `next-themes`, `canvas-confetti`, `prisma`, `@prisma/client`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-avatar`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-label`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-tabs`, `@radix-ui/react-toast`, `@radix-ui/react-toggle-group`, `@radix-ui/react-tooltip`, `react`, `react-day-picker`, `react-dom`, `react-hook-form`, `@react-three/fiber`, `@reactuses/core`, `recharts`, `sharp`, `simple-icons`, `sonner`, `tailwind-merge`, `tailwindcss-animate`, `@tanstack/react-query`, `@tanstack/react-table`, `three`, `@types/three`, `uuid`, `vaul`, `z-ai-web-dev-sdk`, `zod`, `zustand`?**
   _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Why does `CommandDialog()` connect `pill-nav.tsx` to `cn`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `DEMO_SLUGS`, `DEMO_ASSET_DIRS`, `nextConfig` to the rest of the system?**
+- **What connects `build.sh script`, `NEXT_TELEMETRY_DISABLED`, `database-runtime-build.sh script` to the rest of the system?**
   _215 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `carousel.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06829268292682927 - nodes in this community are weakly interconnected._

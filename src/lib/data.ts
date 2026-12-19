@@ -31,7 +31,7 @@ export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
-  { label: "Blogs", href: "#contact" },
+  { label: "Designs", href: "/designs" },
 ];
 
 export const navMore = [
@@ -182,7 +182,7 @@ export const footerColumns: { title: string; links: { name: string; href: string
     title: "General",
     links: [
       { name: "Home", href: "#top" },
-      { name: "Blogs", href: "#contact" },
+      { name: "Website Designs", href: "/designs" },
       { name: "Gallery", href: "#designs" },
       { name: "Uses", href: "#skills" },
     ],

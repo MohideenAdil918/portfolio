@@ -1,7 +1,7 @@
 {
   "0": "carousel.tsx",
   "1": "sidebar.tsx",
-  "2": "globe.tsx",
+  "2": "bento.tsx",
   "3": "cn",
   "4": "devDependencies",
   "5": "compilerOptions",
@@ -16,11 +16,11 @@
   "14": "page.tsx",
   "15": "projects.tsx",
   "16": "frontend.tsx",
-  "17": "ribbon.tsx",
+  "17": "@radix-ui/react-select",
   "18": "form.tsx",
   "19": "fit_scrub.py",
   "20": "glass-icons.tsx",
-  "21": "bento.tsx",
+  "21": "asset",
   "22": "designs-gallery.tsx",
   "23": "chart.tsx",
   "24": "drawer.tsx",
@@ -38,6 +38,7 @@
   "36": "compare_series.py",
   "37": "download-assets.mjs",
   "38": "utils.ts",
+  "39": "canvas-confetti",
   "41": ".zscripts/python-runtime-build.sh",
   "42": "eslint.config.mjs",
   "43": "collapsible.tsx",
@@ -152,6 +153,5 @@
   "153": "Skills, About, Voices, LiveTouch & Footer Specifications",
   "154": "AGENTS.md",
   "155": "Page Topology — parthh.in",
-  "156": "@radix-ui/react-progress",
   "157": "CLAUDE.md"
 }

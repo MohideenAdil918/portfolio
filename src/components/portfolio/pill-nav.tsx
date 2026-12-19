@@ -6,8 +6,8 @@ import gsap from "gsap";
 import {
   Briefcase,
   ChevronDown,
-  FileText,
   House,
+  LayoutGrid,
   Phone,
   User,
 } from "lucide-react";
@@ -49,7 +49,7 @@ const DISC_BEFORE =
   "before:pointer-events-none before:absolute before:inset-0 before:z-[1] before:rounded-full before:bg-[linear-gradient(180deg,rgba(255,255,255,0.045),transparent_54%)]";
 
 /* desktop nav item icons (mobile menu rows + a11y) */
-const NAV_ICONS = [House, User, Briefcase, FileText];
+const NAV_ICONS = [House, User, Briefcase, LayoutGrid];
 const MORE_ICONS = [NavLinksIcon, NavUsesIcon, NavGuestbookIcon];
 
 export function PillNav() {

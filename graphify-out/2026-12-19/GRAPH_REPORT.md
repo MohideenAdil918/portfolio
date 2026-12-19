@@ -1,16 +1,16 @@
 # Graph Report - portfolio  (2026-12-19)
 
 ## Corpus Check
-- 134 files · ~48,022 words
+- 134 files · ~48,023 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 864 nodes · 1264 edges · 157 communities (77 shown, 80 thin omitted)
+- 863 nodes · 1263 edges · 155 communities (75 shown, 80 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8bac62ab`
+- Built from commit: `ee467a87`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,8 +22,8 @@
 - devDependencies
 - compilerOptions
 - use-toast.ts
-- command.tsx
-- sheet.tsx
+- pill-nav.tsx
+- dropdown-menu.tsx
 - dependencies
 - components.json
 - menubar.tsx
@@ -32,7 +32,7 @@
 - page.tsx
 - projects.tsx
 - frontend.tsx
-- pill-nav.tsx
+- ribbon.tsx
 - form.tsx
 - fit_scrub.py
 - glass-icons.tsx
@@ -45,7 +45,7 @@
 - data.ts
 - server.ts
 - footer.tsx
-- livetouch.tsx
+- hover-card.tsx
 - phone-mock.tsx
 - toggle-group.tsx
 - dev.sh
@@ -53,8 +53,6 @@
 - popover.tsx
 - download-assets.mjs
 - utils.ts
-- resizable.tsx
-- input-otp.tsx
 - .zscripts/python-runtime-build.sh
 - eslint.config.mjs
 - tests/database-runtime-build.sh
@@ -160,35 +158,35 @@
 ## Surprising Connections (you probably didn't know these)
 - `Robots Crawler Policy` --conceptually_related_to--> `metadata`  [INFERRED]
   public/robots.txt → src/app/layout.tsx
-- `MarqueeRow()` --calls--> `asset()`  [EXTRACTED]
-  src/components/portfolio/ribbon.tsx → src/lib/asset.ts
-- `AccordionContent()` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/accordion.tsx → src/lib/utils.ts
-- `AccordionItem()` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/accordion.tsx → src/lib/utils.ts
-- `AccordionTrigger()` --calls--> `cn()`  [EXTRACTED]
-  src/components/ui/accordion.tsx → src/lib/utils.ts
+- `AlertDialogContent()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
+- `AlertDialogDescription()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
+- `AlertDialogFooter()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
+- `AlertDialogHeader()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/alert-dialog.tsx → src/lib/utils.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (157 total, 80 thin omitted)
+## Communities (155 total, 80 thin omitted)
 
 ### Community 0 - "carousel.tsx"
 Cohesion: 0.07
 Nodes (32): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogTitle() (+24 more)
 
 ### Community 1 - "sidebar.tsx"
-Cohesion: 0.07
-Nodes (35): Input(), Separator(), Sidebar(), SidebarContent(), SidebarContext, SidebarContextProps, SidebarFooter(), SidebarGroup() (+27 more)
+Cohesion: 0.05
+Nodes (41): Separator(), Sheet(), SheetContent(), SheetDescription(), SheetFooter(), SheetHeader(), SheetOverlay(), SheetTitle() (+33 more)
 
 ### Community 2 - "globe.tsx"
 Cohesion: 0.20
 Nodes (10): CobeGlobe, FlagIndia(), FlagUAE(), CobeGlobe(), LABELS, LOCATION_COORDS, projectMarker(), toPhi() (+2 more)
 
 ### Community 3 - "cn"
-Cohesion: 0.07
-Nodes (33): Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage() (+25 more)
+Cohesion: 0.10
+Nodes (27): Avatar(), AvatarFallback(), AvatarImage(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage() (+19 more)
 
 ### Community 4 - "devDependencies"
 Cohesion: 0.06
@@ -202,13 +200,13 @@ Nodes (28): dom, dom.iterable, esnext, .next/dev/types/**/*.ts, next-env.d.ts, .
 Cohesion: 0.12
 Nodes (24): Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle, toastVariants (+16 more)
 
-### Community 7 - "command.tsx"
-Cohesion: 0.12
-Nodes (19): CommandMenu(), Command(), CommandDialog(), CommandEmpty(), CommandGroup(), CommandInput(), CommandItem(), CommandList() (+11 more)
+### Community 7 - "pill-nav.tsx"
+Cohesion: 0.08
+Nodes (29): NavGuestbookIcon(), NavHeaderDivider(), NavLabsIcon(), NavLinksIcon(), NavThemeIcon(), NavUsesIcon(), MORE_ICONS, NAV_ICONS (+21 more)
 
-### Community 8 - "sheet.tsx"
-Cohesion: 0.18
-Nodes (7): Sheet(), SheetContent(), SheetDescription(), SheetFooter(), SheetHeader(), SheetOverlay(), SheetTitle()
+### Community 8 - "dropdown-menu.tsx"
+Cohesion: 0.12
+Nodes (9): DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuItem(), DropdownMenuLabel(), DropdownMenuRadioItem(), DropdownMenuSeparator(), DropdownMenuShortcut(), DropdownMenuSubContent() (+1 more)
 
 ### Community 9 - "dependencies"
 Cohesion: 0.11
@@ -231,20 +229,20 @@ Cohesion: 0.33
 Nodes (3): ResendCube, CubeMesh(), roundedTileGeometry()
 
 ### Community 14 - "page.tsx"
-Cohesion: 0.16
-Nodes (7): About(), Bento(), EXPO_OUT, Hero(), MarqueeRow(), RibbonMarquee(), qualities
+Cohesion: 0.11
+Nodes (9): About(), Bento(), CommandMenu(), EXPO_OUT, Hero(), guestAvatars, LiveTouch(), track (+1 more)
 
 ### Community 15 - "projects.tsx"
 Cohesion: 0.17
 Nodes (3): cardSpring, Projects(), showcase
 
 ### Community 16 - "frontend.tsx"
-Cohesion: 0.18
-Nodes (11): Message, User, Card(), CardAction(), CardContent(), CardDescription(), CardFooter(), CardHeader() (+3 more)
+Cohesion: 0.16
+Nodes (12): Message, User, Card(), CardAction(), CardContent(), CardDescription(), CardFooter(), CardHeader() (+4 more)
 
-### Community 17 - "pill-nav.tsx"
-Cohesion: 0.24
-Nodes (11): NavGuestbookIcon(), NavHeaderDivider(), NavLabsIcon(), NavLinksIcon(), NavThemeIcon(), NavUsesIcon(), MORE_ICONS, NAV_ICONS (+3 more)
+### Community 17 - "ribbon.tsx"
+Cohesion: 0.50
+Nodes (3): MarqueeRow(), RibbonMarquee(), qualities
 
 ### Community 18 - "form.tsx"
 Cohesion: 0.20
@@ -259,7 +257,7 @@ Cohesion: 0.60
 Nodes (4): GlassCode(), GlassIconProps, GlassPin(), GlassSvg()
 
 ### Community 21 - "bento.tsx"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (8): Robots Crawler Policy, metadata, RootLayout(), ClockCell(), FounderCell(), IdentityCell(), asset(), profile
 
 ### Community 22 - "designs-gallery.tsx"
@@ -294,10 +292,6 @@ Nodes (8): createSystemMessage(), createUserMessage(), generateMessageId(), http
 Cohesion: 0.25
 Nodes (4): Footer(), GooeyBlob, footerColumns, footerIntro
 
-### Community 30 - "livetouch.tsx"
-Cohesion: 0.22
-Nodes (4): guestAvatars, LiveTouch(), track, curtainsIntro
-
 ### Community 31 - "phone-mock.tsx"
 Cohesion: 0.38
 Nodes (4): PhoneMock(), screenAccent, ScreenMock(), ScreenType
@@ -320,11 +314,7 @@ Nodes (4): ASSETS, downloadOne(), main(), PUBLIC_DIR
 
 ### Community 38 - "utils.ts"
 Cohesion: 0.09
-Nodes (11): AccordionContent(), AccordionItem(), AccordionTrigger(), Badge(), badgeVariants, Checkbox(), HoverCardContent(), Progress() (+3 more)
-
-### Community 40 - "input-otp.tsx"
-Cohesion: 0.40
-Nodes (3): InputOTP(), InputOTPGroup(), InputOTPSlot()
+Nodes (12): AccordionContent(), AccordionItem(), AccordionTrigger(), Badge(), badgeVariants, Checkbox(), Progress(), ResizableHandle() (+4 more)
 
 ### Community 41 - ".zscripts/python-runtime-build.sh"
 Cohesion: 0.80
@@ -371,24 +361,24 @@ Cohesion: 0.50
 Nodes (3): Differences to Fix, Overview, Skills, About, Voices, LiveTouch & Footer Specifications
 
 ## Knowledge Gaps
-- **215 isolated node(s):** `guestAvatars`, `track`, `NAV_ICONS`, `MORE_ICONS`, `cardSpring` (+210 more)
+- **215 isolated node(s):** `DEMO_SLUGS`, `DEMO_ASSET_DIRS`, `nextConfig`, `CarouselApi`, `CarouselContextProps` (+210 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **80 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `carousel.tsx`, `sidebar.tsx`, `use-toast.ts`, `command.tsx`, `sheet.tsx`, `menubar.tsx`, `context-menu.tsx`, `frontend.tsx`, `form.tsx`, `chart.tsx`, `drawer.tsx`, `select.tsx`, `navigation-menu.tsx`, `toggle-group.tsx`, `popover.tsx`, `utils.ts`, `resizable.tsx`, `input-otp.tsx`, `alert.tsx`?**
+- **Why does `cn()` connect `cn` to `carousel.tsx`, `sidebar.tsx`, `toggle-group.tsx`, `popover.tsx`, `utils.ts`, `pill-nav.tsx`, `dropdown-menu.tsx`, `use-toast.ts`, `menubar.tsx`, `context-menu.tsx`, `frontend.tsx`, `form.tsx`, `alert.tsx`, `chart.tsx`, `drawer.tsx`, `select.tsx`, `navigation-menu.tsx`, `hover-card.tsx`?**
   _High betweenness centrality (0.246) - this node is a cross-community bridge._
 - **Why does `dependencies` connect `dependencies` to `devDependencies`, `@radix-ui/react-progress`, `class-variance-authority`, `clsx`, `cmdk`, `cobe`, `date-fns`, `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`, `framer-motion`, `gsap`, `@hookform/resolvers`, `input-otp`, `lucide-react`, `@mdxeditor/editor`, `next`, `next-auth`, `next-intl`, `next-themes`, `canvas-confetti`, `prisma`, `@prisma/client`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-aspect-ratio`, `@radix-ui/react-avatar`, `@radix-ui/react-checkbox`, `@radix-ui/react-collapsible`, `@radix-ui/react-context-menu`, `@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `@radix-ui/react-hover-card`, `@radix-ui/react-label`, `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `@radix-ui/react-radio-group`, `@radix-ui/react-scroll-area`, `@radix-ui/react-separator`, `@radix-ui/react-slider`, `@radix-ui/react-slot`, `@radix-ui/react-switch`, `@radix-ui/react-tabs`, `@radix-ui/react-toast`, `@radix-ui/react-toggle-group`, `@radix-ui/react-tooltip`, `react`, `react-day-picker`, `react-dom`, `react-hook-form`, `@react-three/fiber`, `@reactuses/core`, `recharts`, `sharp`, `simple-icons`, `sonner`, `tailwind-merge`, `tailwindcss-animate`, `@tanstack/react-query`, `@tanstack/react-table`, `three`, `@types/three`, `uuid`, `vaul`, `z-ai-web-dev-sdk`, `zod`, `zustand`?**
   _High betweenness centrality (0.042) - this node is a cross-community bridge._
-- **Why does `CommandDialog()` connect `command.tsx` to `cn`?**
+- **Why does `CommandDialog()` connect `pill-nav.tsx` to `cn`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `guestAvatars`, `track`, `NAV_ICONS` to the rest of the system?**
+- **What connects `DEMO_SLUGS`, `DEMO_ASSET_DIRS`, `nextConfig` to the rest of the system?**
   _215 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `carousel.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06829268292682927 - nodes in this community are weakly interconnected._
 - **Should `sidebar.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06585365853658537 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.054693877551020405 - nodes in this community are weakly interconnected._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.07439613526570048 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10084033613445378 - nodes in this community are weakly interconnected._

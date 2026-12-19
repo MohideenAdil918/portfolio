@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ShowAllLink } from "./show-all-link";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { showcase, type ShowcaseProject } from "@/lib/designs";
 
 /* ------------------------------------------------------------------ */
@@ -578,24 +579,7 @@ export function Projects() {
 
         {/* see more */}
         <div className="w-full flex justify-center items-center py-6 pb-16 sm:py-8 sm:pb-20 lg:py-20 lg:pb-20">
-          <a
-            className="group flex w-fit items-center justify-center gap-2 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors duration-300 font-outfit"
-            href="https://github.com/ksparth12"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            See more projects
-            <div className="size-6 overflow-hidden rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 transition-colors duration-500 group-hover:bg-black/10 dark:group-hover:bg-white/10">
-              <div className="flex w-12 -translate-x-1/2 transition-transform duration-500 ease-in-out group-hover:translate-x-0">
-                <span className="flex size-6">
-                  <ArrowRight className="m-auto size-3.5" />
-                </span>
-                <span className="flex size-6">
-                  <ArrowRight className="m-auto size-3.5" />
-                </span>
-              </div>
-            </div>
-          </a>
+          <ShowAllLink href="/designs">Show all designs</ShowAllLink>
         </div>
       </div>
     </section>

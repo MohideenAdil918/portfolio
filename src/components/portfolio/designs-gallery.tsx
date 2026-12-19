@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 import { ArrowUpRight } from "lucide-react";
 import { designs, designsIntro, type Design } from "@/lib/designs";
 import { PhoneMock } from "./phone-mock";
+import { ShowAllLink } from "./show-all-link";
 
 /* ------------------------------------------------------------------ */
 /*  Designs gallery — pinned section where vertical scroll drives the  */
@@ -12,7 +13,7 @@ import { PhoneMock } from "./phone-mock";
 /*  prefers-reduced-motion, it is a native horizontal scroller.        */
 /* ------------------------------------------------------------------ */
 
-function SectionHeading() {
+export function SectionHeading({ plain = designsIntro.headingPlain, accent = designsIntro.headingAccent }: { plain?: string; accent?: string }) {
   return (
     <div className="w-full text-center relative pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-10 md:pb-12">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 sm:w-75 sm:h-75 md:w-100 md:h-100 opacity-20 pointer-events-none">
@@ -24,10 +25,10 @@ function SectionHeading() {
         </p>
         <div className="flex items-center">
           <h2 className="font-outfit font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-neutral-900 dark:text-white">
-            {designsIntro.headingPlain}
+            {plain}
           </h2>
           <h2 className="work-text ml-1.5 sm:ml-2 md:ml-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
-            {designsIntro.headingAccent}
+            {accent}
           </h2>
         </div>
       </div>
@@ -57,7 +58,9 @@ function BrowserFrame({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function DesignCard({ design }: { design: Design }) {
+const TRACK_WIDTH = "w-[82vw] sm:w-[70vw] md:w-[560px] lg:w-[640px] shrink-0 snap-center";
+
+export function DesignCard({ design, className = TRACK_WIDTH }: { design: Design; className?: string }) {
   return (
     <a
       href={design.url}
@@ -65,7 +68,7 @@ function DesignCard({ design }: { design: Design }) {
       rel="noopener noreferrer"
       draggable={false}
       aria-label={`${design.name} — ${design.tagline} (opens in a new tab)`}
-      className="group relative flex w-[82vw] sm:w-[70vw] md:w-[560px] lg:w-[640px] shrink-0 snap-center flex-col gap-4 rounded-3xl border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-white/5 p-4 sm:p-5 font-outfit transition-colors duration-300 hover:border-black/25 dark:hover:border-white/25"
+      className={`group relative flex ${className} flex-col gap-4 rounded-3xl border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-white/5 p-4 sm:p-5 font-outfit transition-colors duration-300 hover:border-black/25 dark:hover:border-white/25`}
     >
       <div
         className="relative overflow-hidden rounded-2xl p-4 sm:p-6"
@@ -137,6 +140,9 @@ function PinnedTrack() {
             <DesignCard key={d.slug} design={d} />
           ))}
         </motion.div>
+        <div className="flex justify-center pt-8">
+          <ShowAllLink href="/designs">Show all</ShowAllLink>
+        </div>
       </div>
     </div>
   );
@@ -164,6 +170,9 @@ export function DesignsGallery() {
         <div className="pb-16 md:pb-24">
           <SectionHeading />
           <NativeScroller />
+          <div className="flex justify-center pt-2">
+            <ShowAllLink href="/designs">Show all</ShowAllLink>
+          </div>
         </div>
       )}
     </section>
