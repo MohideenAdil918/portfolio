@@ -1,7 +1,7 @@
 "use client";
 
 import { qualities } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 /* ------------------------------------------------------------------ */
 /*  RibbonMarquee — two crossed red bands; the front one runs the      */

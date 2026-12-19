@@ -12,7 +12,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Github, Linkedin, ArrowUpRight, Twitter, MousePointer2 } from "lucide-react";
 import { philosophyItems, globeLocations, profile, socials } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 import { GlassPin } from "./glass-icons";
 import { FlagIndia, FlagUAE } from "./flags";
 

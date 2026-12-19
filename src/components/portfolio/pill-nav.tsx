@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav, navMore, profile } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 import { useThemeTransition } from "./theme-toggle";
 import {
   NavGuestbookIcon,

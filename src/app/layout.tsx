@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { profile } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: `${profile.name} - Developer, Freelancer & Founder; Problem Solver`,

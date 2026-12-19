@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
 import { footerColumns, footerIntro, profile, socials } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 const GooeyBlob = dynamic(
   () => import("./gooey-blob").then((m) => m.GooeyBlob),

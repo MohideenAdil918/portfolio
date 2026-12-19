@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { showcase, type ShowcaseProject } from "@/lib/data";
+import { showcase, type ShowcaseProject } from "@/lib/designs";
 
 /* ------------------------------------------------------------------ */
 /*  Projects — "VENTURE SHOWCASE". Left sticky box with scroll         */

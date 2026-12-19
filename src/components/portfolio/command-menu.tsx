@@ -18,7 +18,8 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { nav, navMore, profile, showcase, socials } from "@/lib/data";
+import { nav, navMore, profile, socials } from "@/lib/data";
+import { showcase } from "@/lib/designs";
 
 /**
  * Command menu (borrowed from parthh.in) — a ⌘K / Ctrl-K palette with

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { designs, designsIntro, type Design } from "@/lib/data";
+import { designs, designsIntro, type Design } from "@/lib/designs";
 import { PhoneMock } from "./phone-mock";
 
 /* ------------------------------------------------------------------ */

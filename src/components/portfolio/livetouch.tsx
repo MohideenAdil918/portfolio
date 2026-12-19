@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { curtainsIntro } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 /* ==================================================================== */
 /*  LiveTouch — the "main bento" grid of parthh.in, replicated 1:1 from  */

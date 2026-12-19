@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { skillset, skillsIntro } from "@/lib/data";
-import { asset } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 /* ------------------------------------------------------------------ */
 /*  Skills — steel flower image spins 28°→720° with page scroll        */
