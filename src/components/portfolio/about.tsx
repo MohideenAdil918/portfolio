@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Code2, Plane, UtensilsCrossed } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { aboutCarousel, aboutIntro, socials } from "@/lib/data";
 
 /* ------------------------------------------------------------------ */
@@ -12,17 +10,14 @@ import { aboutCarousel, aboutIntro, socials } from "@/lib/data";
 /*  the ring, active card scaled 1.1 — auto-advances every 2s).        */
 /* ------------------------------------------------------------------ */
 
-const carouselIcons = [UtensilsCrossed, Plane, Code2];
-
 function Card({ position, index }: { position: number; index: number }) {
   const item = aboutCarousel[index];
-  const Icon = carouselIcons[index % carouselIcons.length];
   const visible = position >= 0 && position < 3;
   const angle = (position * 120) % 360;
 
   return (
     <div
-      className="absolute inset-0 transition-all duration-1000 ease-in-out"
+      className="absolute inset-0 transition-[transform,opacity] duration-700 ease-in-out"
       style={{
         transform: `rotateY(${angle}deg) translateZ(${visible ? 150 : 0}px) scale(${
           visible ? (position === 1 ? 1.1 : 0.9) : 0.8
@@ -31,17 +26,17 @@ function Card({ position, index }: { position: number; index: number }) {
         zIndex: position === 1 ? 10 : 5,
       }}
     >
-      <div
-        className="relative h-full w-full overflow-hidden rounded-3xl flex flex-col items-center justify-center gap-4 text-white"
-        style={{
-          background: `linear-gradient(160deg, ${item.from}, ${item.to})`,
-          backfaceVisibility: "hidden",
-          WebkitBackfaceVisibility: "hidden",
-        }}
-      >
-        <Icon size={72} strokeWidth={1.2} className="opacity-90" />
-        <span className="font-clash font-semibold text-2xl tracking-wide">{item.title}</span>
-        <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+      <div className="relative h-full w-full overflow-hidden rounded-3xl bg-white/10 backdrop-blur-sm">
+        <img
+          src={item.src}
+          alt={item.alt}
+          width={400}
+          height={560}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+          draggable={false}
+        />
       </div>
     </div>
   );
@@ -49,15 +44,30 @@ function Card({ position, index }: { position: number; index: number }) {
 
 function Carousel3D() {
   const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const len = aboutCarousel.length;
 
   useEffect(() => {
-    const id = setInterval(() => setActive((v) => (v + 1) % len), 2000);
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      rootMargin: "100px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") setActive((v) => (v + 1) % len);
+    }, 2000);
     return () => clearInterval(id);
-  }, [len]);
+  }, [inView, len]);
 
   return (
-    <div className="relative h-full w-full" style={{ perspective: "1000px" }}>
+    <div ref={wrapRef} className="relative h-full w-full" style={{ perspective: "1000px" }}>
       <div className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
         {aboutCarousel.map((_, i) => {
           const pos = (i - active + len) % len;
@@ -69,15 +79,9 @@ function Carousel3D() {
 }
 
 export function About() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    requestAnimationFrame(() => setMounted(true));
-  }, []);
-
   return (
     <section className="relative w-full z-30 mt-12 md:mt-20 px-4 sm:px-6 lg:px-8" id="about">
-      {mounted && (
-        <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12 xl:gap-16">
             <div className="w-full lg:w-1/2 xl:w-3/5">
               <h2
@@ -105,7 +109,10 @@ export function About() {
                   <p key={i}>{p}</p>
                 ))}
                 <div className="flex gap-3 justify-center lg:justify-start -mt-2 md:-mt-4">
-                  {socials.map((s) => (
+                  {["LinkedIn", "GitHub", "X"]
+                    .map((label) => socials.find((s) => s.label === label))
+                    .filter((s): s is (typeof socials)[number] => Boolean(s))
+                    .map((s) => (
                     <a
                       key={s.label}
                       href={s.href}
@@ -199,7 +206,6 @@ export function About() {
             </div>
           </div>
         </div>
-      )}
     </section>
   );
 }

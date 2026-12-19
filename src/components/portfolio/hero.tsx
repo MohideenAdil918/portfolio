@@ -2,13 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { profile, socials } from "@/lib/data";
+import { profile } from "@/lib/data";
 
 /* ------------------------------------------------------------------ */
-/*  Hero — 1:1 with parthh.in: giant name slides up (expo.out, 2s),    */
-/*  tagline parts stagger in with a blur filter, the name's letter     */
-/*  spacing reacts to the mouse X, a spin-border pill floats on top,   */
-/*  and a bottom interface shows location + role with gradient icons.  */
+/*  Hero — giant name slides up fast (expo.out, 0.55s) with immediate  */
+/*  first-paint visibility, crisp staggered taglines, interactive      */
+/*  mouse-X letter-spacing, spin-border pill, and location + role row. */
 /* ------------------------------------------------------------------ */
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
@@ -54,10 +53,10 @@ function StackIcon({ size = 20 }: { size?: number }) {
 function XFollowPill() {
   return (
     <a
-      href={socials.find((s) => s.label === "GitHub")?.href ?? "https://github.com"}
+      href="https://ui.wensity.com"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Visit GitHub profile"
+      aria-label="Visit Wensity UI"
       className="x-pill group relative inline-flex rounded-full p-px overflow-hidden animate-fade-up no-underline"
     >
       <span
@@ -73,14 +72,14 @@ function XFollowPill() {
         className="absolute inset-px rounded-full bg-white dark:bg-neutral-950"
       />
       <span className="relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-neutral-600 dark:text-white/60 transition-colors duration-200 group-hover:text-neutral-900 dark:group-hover:text-white">
-        <span>Open source work</span>
+        <span>Visit Wensity UI</span>
         <svg
-          viewBox="0 0 24 24"
+          viewBox="0 0 64 64"
           aria-hidden="true"
           className="h-3.5 w-3.5 flex-shrink-0 text-neutral-900 dark:text-white"
-          fill="currentColor"
         >
-          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.77 1.05.77 2.12v3.15c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+          <path d="M12 44L28 12H44L28 44H12Z" fill="currentColor" />
+          <path d="M20 52L36 20H52L36 52H20Z" fill="#cd1c18" />
         </svg>
         <svg
           viewBox="0 0 16 16"
@@ -127,8 +126,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[100dvh] w-full bg-neutral-50 dark:bg-[#000000] overflow-hidden flex flex-col justify-between"
-      style={{ padding: "6rem 3rem 3rem 3rem" }}
+      className="relative h-[100dvh] w-full bg-neutral-50 dark:bg-[#000000] overflow-hidden flex flex-col justify-between pt-24 pb-12 px-5 sm:px-12"
     >
       <div className="w-full" />
 
@@ -140,9 +138,9 @@ export function Hero() {
       <div className="flex flex-col items-center justify-center w-full z-10">
         <motion.div
           className="name-container gsap-hero-title select-none"
-          initial={{ y: 100, opacity: 0 }}
+          initial={{ y: 24, opacity: 1 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 2, delay: 0.3, ease: EXPO_OUT }}
+          transition={{ duration: 0.55, delay: 0, ease: EXPO_OUT }}
           onAnimationComplete={() => {
             sectionRef.current
               ?.querySelectorAll(".name-container")
@@ -153,7 +151,7 @@ export function Hero() {
             style={{ letterSpacing }}
             className="text-[16vw] font-black leading-none text-neutral-900 dark:text-white tracking-[-0.05em] uppercase"
           >
-            {profile.firstName}
+            {profile.lastName}
           </motion.h1>
         </motion.div>
 
@@ -175,9 +173,9 @@ export function Hero() {
             <motion.div
               key={i}
               className="contents"
-              initial={{ y: 20, opacity: 0, filter: "blur(8px)" }}
-              animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-              transition={{ duration: 1.5, delay: 1.1 + i * 0.2, ease: EXPO_OUT }}
+              initial={{ y: 14, opacity: 1 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.45, delay: 0.06 + i * 0.06, ease: EXPO_OUT }}
               onAnimationComplete={() => {
                 sectionRef.current
                   ?.querySelectorAll(".tagline-part")
@@ -191,7 +189,7 @@ export function Hero() {
       </div>
 
       {/* bottom interface */}
-      <div className="w-full flex justify-between items-end z-30 pointer-events-none" style={{ marginBottom: "1rem" }}>
+      <div className="w-full flex justify-between items-end gap-4 z-30 pointer-events-none" style={{ marginBottom: "1rem" }}>
         <div className="flex flex-col items-center gap-3 pointer-events-auto">
           <LocationIcon size={20} />
           <div

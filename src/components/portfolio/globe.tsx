@@ -13,13 +13,12 @@
 import { useEffect, useRef } from "react";
 import createGlobe from "cobe";
 import { animate, useMotionValue, useVelocity } from "framer-motion";
-import { FlagIndia, FlagUSA, FlagUK } from "./flags";
+import { globeLocations } from "@/lib/data";
+import { FlagIndia, FlagUAE } from "./flags";
 
-const LOCATION_COORDS: Record<string, [number, number]> = {
-  india: [28.6139, 77.209],
-  usa: [37.7749, -122.4194],
-  uk: [51.5074, -0.1278],
-};
+const LOCATION_COORDS: Record<string, [number, number]> = Object.fromEntries(
+  globeLocations.map((loc) => [loc.key, [loc.lat, loc.lng] as [number, number]]),
+);
 
 /* lat/lng -> [phi, theta] exactly as the original chunk does */
 const toPhi = (lat: number, lng: number): [number, number] => [
@@ -32,8 +31,7 @@ const LABELS: Record<
   { name: string; Flag: (p: { className?: string }) => React.ReactElement }
 > = {
   india: { name: "India", Flag: FlagIndia },
-  usa: { name: "USA", Flag: FlagUSA },
-  uk: { name: "UK", Flag: FlagUK },
+  uae: { name: "UAE", Flag: FlagUAE },
 };
 
 /* exact port of cobe v2's marker projection (functions U / O / W):
@@ -51,16 +49,22 @@ function toVec(lat: number, lng: number): [number, number, number] {
 function projectMarker(lat: number, lng: number, phi: number, theta: number) {
   const s0 = COBE_RADIUS + MARKER_ELEVATION;
   const [vx, vy, vz] = toVec(lat, lng);
-  const t = [vx * s0, vy * s0, vz * s0];
+  const v0 = vx * s0;
+  const v1 = vy * s0;
+  const v2 = vz * s0;
   const cp = Math.cos(phi);
   const sp = Math.sin(phi);
   const ct = Math.cos(theta);
   const st = Math.sin(theta);
-  const c = ct * t[0] + st * t[2];
-  const s = st * sp * t[0] + cp * t[1] - ct * sp * t[2];
-  const x = (c + 1) / 2;
-  const y = (-s + 1) / 2;
-  const visible = -st * cp * t[0] + sp * t[1] + ct * cp * t[2] >= 0 || c * c + s * s >= 0.64;
+  /* Cobe v2 re(v) (phi rotation around Y) followed by oe(t) (theta tilt around X) */
+  const t0 = cp * v0 + sp * v2;
+  const t1 = v1;
+  const t2 = cp * v2 - sp * v0;
+  const xRot = t0;
+  const yTilt = ct * t1 - st * t2;
+  const x = (xRot + 1) / 2;
+  const y = (-yTilt + 1) / 2;
+  const visible = st * t1 + ct * t2 >= 0 || Math.hypot(xRot, yTilt) >= COBE_RADIUS;
   return { x, y, visible };
 }
 
@@ -79,52 +83,55 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
   const pointerX = useMotionValue(0);
   const pointerVelocity = useVelocity(pointerX);
 
-  /* measure container */
+  /* start facing UAE */
+  useEffect(() => {
+    basePhiRef.current = toPhi(...LOCATION_COORDS.uae)[0];
+  }, []);
+
+  /* globe render loop (initializes once container has non-zero width, tracks resize) */
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
-    const measure = () => {
-      widthRef.current = el.offsetWidth;
-    };
-    window.addEventListener("resize", measure);
-    measure();
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  /* start facing India (matches original) */
-  useEffect(() => {
-    basePhiRef.current = toPhi(...LOCATION_COORDS.india)[0];
-  }, []);
-
-  /* globe render loop */
-  useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || widthRef.current === 0) return;
+    if (!el || !canvas) return;
 
-    const globe = createGlobe(canvas, {
-      devicePixelRatio: 2,
-      width: widthRef.current * 2,
-      height: widthRef.current * 2,
-      phi: basePhiRef.current,
-      theta: 0.3,
-      dark: 1,
-      diffuse: 5,
-      mapSamples: 16000,
-      mapBrightness: 6,
-      baseColor: [0.1, 0.1, 0.1],
-      markerColor: [1, 1, 1],
-      glowColor: [0.5, 0.5, 0.5],
-      markers: Object.entries(LOCATION_COORDS).map(([id, location]) => ({
-        location,
-        size: 0.04,
-        id,
-      })),
-    });
-
+    let globe: ReturnType<typeof createGlobe> | null = null;
     let raf = 0;
+    let isIntersecting = true;
     const theta = 0.3;
+
+    const ensureGlobe = () => {
+      const w = el.offsetWidth;
+      widthRef.current = w;
+      if (w > 0 && !globe) {
+        globe = createGlobe(canvas, {
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          width: w * 2,
+          height: w * 2,
+          phi: basePhiRef.current,
+          theta,
+          dark: 1,
+          diffuse: 5,
+          mapSamples: 16000,
+          mapBrightness: 6,
+          baseColor: [0.1, 0.1, 0.1],
+          markerColor: [1, 1, 1],
+          glowColor: [0.5, 0.5, 0.5],
+          markers: Object.entries(LOCATION_COORDS).map(([id, location]) => ({
+            location,
+            size: 0.04,
+            id,
+          })),
+        });
+      }
+    };
+
     const loop = () => {
-      if (visibleRef.current) {
+      if (!visibleRef.current) {
+        raf = 0;
+        return;
+      }
+      ensureGlobe();
+      if (globe && widthRef.current > 0) {
         const phi = basePhiRef.current + dragOffsetRef.current;
         globe.update({
           phi,
@@ -133,31 +140,50 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
         });
         /* label tracking */
         for (const [id, coords] of Object.entries(LOCATION_COORDS)) {
-          const el = labelRefs.current[id];
-          if (!el) continue;
+          const elLabel = labelRefs.current[id];
+          if (!elLabel) continue;
           const p = projectMarker(coords[0], coords[1], phi, theta);
-          el.style.left = `${p.x * 100}%`;
-          el.style.top = `${p.y * 100}%`;
-          el.style.opacity = p.visible ? "1" : "0";
+          elLabel.style.left = `${p.x * 100}%`;
+          elLabel.style.top = `${p.y * 100}%`;
+          elLabel.style.opacity = p.visible ? "1" : "0";
         }
       }
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+
+    const syncRaf = () => {
+      visibleRef.current = isIntersecting && document.visibilityState === "visible";
+      if (visibleRef.current && !raf) {
+        raf = requestAnimationFrame(loop);
+      } else if (!visibleRef.current && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const ro = new ResizeObserver(() => {
+      widthRef.current = el.offsetWidth;
+      ensureGlobe();
+    });
+    ro.observe(el);
 
     const io = new IntersectionObserver(
-      ([e]) => (visibleRef.current = e.isIntersecting),
-      { rootMargin: "100px" },
+      ([e]) => {
+        isIntersecting = e.isIntersecting;
+        syncRaf();
+      },
+      { rootMargin: "150px" },
     );
-    io.observe(canvas);
-    const vis = () => (visibleRef.current = document.visibilityState === "visible");
-    document.addEventListener("visibilitychange", vis);
+    io.observe(el);
+    document.addEventListener("visibilitychange", syncRaf);
+    syncRaf();
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      ro.disconnect();
       io.disconnect();
-      document.removeEventListener("visibilitychange", vis);
-      globe.destroy();
+      document.removeEventListener("visibilitychange", syncRaf);
+      globe?.destroy();
     };
   }, []);
 

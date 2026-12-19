@@ -87,7 +87,7 @@ function CubeMesh({
   const dragGroup = useRef<THREE.Object3D>(null);
   const spinGroup = useRef<THREE.Object3D>(null);
 
-  const geometry = useMemo(() => roundedTileGeometry(1, 1, 1, 0.09, 16), []);
+  const geometry = useMemo(() => roundedTileGeometry(1, 1, 1, 0.09, 8), []);
   const material = useMemo(
     () => new THREE.MeshStandardMaterial({ color: 0, metalness: 1, roughness: 0.01 }),
     [],
@@ -207,41 +207,44 @@ export function ResendCube() {
   const [bloomEnabled, setBloomEnabled] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const failCount = useRef(0);
+  const lostAtRef = useRef(0);
 
-  /* pause when off-screen */
+  /* pause when off-screen or tab hidden */
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
-      rootMargin: "100px",
-    });
+    let inView = false;
+    const sync = () => setVisible(inView && document.visibilityState === "visible");
+    const io = new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        sync();
+      },
+      { rootMargin: "100px" },
+    );
     io.observe(el);
-    return () => io.disconnect();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
 
-  /* context-loss watchdog (same as original: 5 retries within a 10s window) */
+  /* context-loss listener (replaces polling setInterval) */
   useEffect(() => {
-    let lostAt = 0;
-    const id = window.setInterval(() => {
-      const canvas = containerRef.current?.querySelector("canvas");
-      if (!canvas) return;
-      const ctx =
-        (canvas.getContext("webgl2") as WebGL2RenderingContext | null) ||
-        (canvas.getContext("webgl") as WebGLRenderingContext | null);
-      if (!ctx) return;
+    const canvas = containerRef.current?.querySelector("canvas");
+    if (!canvas) return;
+    const onLost = (e: Event) => {
+      e.preventDefault();
       const now = Date.now();
-      if (ctx.isContextLost()) {
-        if (failCount.current >= 5 || (lostAt !== 0 && now - lostAt < 10000)) return;
-        failCount.current += 1;
-        lostAt = now;
-        setRetryKey((k) => k + 1);
-      } else {
-        lostAt = 0;
-        failCount.current = 0;
-      }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
+      if (failCount.current >= 5 || (lostAtRef.current !== 0 && now - lostAtRef.current < 10000)) return;
+      failCount.current += 1;
+      lostAtRef.current = now;
+      setRetryKey((k) => k + 1);
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+    return () => canvas.removeEventListener("webglcontextlost", onLost);
+  }, [retryKey]);
 
   return (
     <div

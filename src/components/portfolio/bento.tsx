@@ -10,17 +10,19 @@ import {
 } from "framer-motion";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import confetti from "canvas-confetti";
 import { Github, Linkedin, ArrowUpRight, Twitter, MousePointer2 } from "lucide-react";
 import { philosophyItems, globeLocations, profile, socials } from "@/lib/data";
-import { CobeGlobe } from "./globe";
-import { PhoneMock } from "./phone-mock";
-import { screenAccent } from "./screen-mock";
+import { asset } from "@/lib/utils";
 import { GlassPin } from "./glass-icons";
-import { FlagIndia, FlagUSA, FlagUK } from "./flags";
+import { FlagIndia, FlagUAE } from "./flags";
 
 const ResendCube = dynamic(
   () => import("./resend-cube").then((m) => m.ResendCube),
+  { ssr: false },
+);
+
+const CobeGlobe = dynamic(
+  () => import("./globe").then((m) => m.CobeGlobe),
   { ssr: false },
 );
 
@@ -37,98 +39,134 @@ const cellBorder =
 
 function IdentityCell() {
   const [time, setTime] = useState("");
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [showCube, setShowCube] = useState(false);
+  const cubeHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const tick = () =>
-      setTime(
-        new Date().toLocaleTimeString("en-US", { hour12: true, hour: "2-digit", minute: "2-digit" }),
-      );
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const apply = (matches: boolean) => {
-      setIsDesktop(matches);
+    const formatTime = () =>
+      new Date().toLocaleTimeString("en-US", {
+        hour12: true,
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Dubai",
+      });
+    const rafId = requestAnimationFrame(() => setTime(formatTime()));
+    let intervalId: number | undefined;
+    const msToNextMinute = (60 - new Date().getSeconds()) * 1000 - new Date().getMilliseconds();
+    const timeoutId = window.setTimeout(() => {
+      setTime(formatTime());
+      intervalId = window.setInterval(() => setTime(formatTime()), 60_000);
+    }, Math.max(250, msToNextMinute));
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timeoutId);
+      if (intervalId !== undefined) window.clearInterval(intervalId);
     };
-    apply(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => apply(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const socialHover: { color: string; rotate: number[]; y?: number[] }[] = [
-    { color: "#0A66C2", rotate: [0, -5, 5, 0] },
-    { color: "rgb(34 197 94)", rotate: [0, -10, 10, 0] },
-    { color: "#1DA1F2", rotate: [0, 5, -5, 0], y: [-2, 0] },
+  useEffect(() => {
+    const el = cubeHostRef.current;
+    if (!el) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let intersecting = false;
+    const sync = () => {
+      if (intersecting && mq.matches) setShowCube(true);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        intersecting = e.isIntersecting;
+        sync();
+      },
+      { rootMargin: "300px" },
+    );
+    io.observe(el);
+    mq.addEventListener("change", sync);
+    return () => {
+      io.disconnect();
+      mq.removeEventListener("change", sync);
+    };
+  }, []);
+
+  const identitySocials = [
+    {
+      label: "LinkedIn",
+      Icon: Linkedin,
+      href: socials.find((s) => s.label === "LinkedIn")?.href ?? "https://linkedin.com/in/ksparth128",
+      color: "#0A66C2",
+      rotate: [0, -5, 5, 0],
+    },
+    {
+      label: "GitHub",
+      Icon: Github,
+      href: socials.find((s) => s.label === "GitHub")?.href ?? "https://github.com/ksparth12",
+      color: "rgb(34 197 94)",
+      rotate: [0, -10, 10, 0],
+    },
+    {
+      label: "X",
+      Icon: Twitter,
+      href: socials.find((s) => s.label === "X")?.href ?? "https://x.com/ksparth12",
+      color: "#1DA1F2",
+      rotate: [0, 5, -5, 0],
+      y: [-2, 0],
+    },
   ];
 
   return (
-    <div className="group relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] flex flex-col p-6 sm:p-8 overflow-hidden">
+    <div ref={cubeHostRef} className="group relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] flex flex-col p-6 sm:p-8 overflow-hidden">
       {/* mobile backdrop (original uses the cube photo) */}
-      {!isDesktop && (
-        <div className="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none" aria-hidden="true">
-          <Image
-            src="/images/mobile_cube.jpeg"
-            alt=""
-            fill
-            sizes="(max-width: 1023px) 100vw, 0px"
-            className="object-cover object-center saturate-125"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/15 to-black/35" />
-        </div>
-      )}
+      <div className="lg:hidden absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none" aria-hidden="true">
+        <img
+          src={asset("/images/mobile_cube.webp")}
+          alt=""
+          width={720}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center saturate-125"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/15 to-black/35" />
+      </div>
       <div className={cellBorder} />
 
       <div className="relative z-10 flex flex-col gap-1 mb-3">
-        <h1 className="font-outfit text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight leading-none">
-          Arjun{" "}
+        <h1 className="font-outfit text-3xl lg:text-3xl xl:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight leading-none">
+          {profile.firstName}{" "}
           <span className="text-neutral-400 dark:text-white/40 font-nyght italic font-normal">
-            Mehta
+            {profile.lastName}
           </span>
         </h1>
         <div className="flex items-center gap-2 mt-2 text-neutral-500 dark:text-white/40">
           <GlassPin size={12} uniqueId="identity-location-" />
-          <span className="font-outfit text-xs uppercase tracking-wider font-medium">
-            {profile.locationShort} • {time}
+          <span className="font-outfit text-[10px] xl:text-xs uppercase tracking-wider font-medium min-h-[16px] whitespace-nowrap">
+            {profile.locationShort}{time ? ` • ${time}` : ""}
           </span>
         </div>
       </div>
 
-      {/* 3D metallic cube (desktop only, like the original lazy load) */}
-      {isDesktop && (
-        <div className="relative z-10 flex-1 flex items-center justify-center py-2 min-h-[260px]">
-          <ResendCube />
-        </div>
-      )}
+      {/* 3D metallic cube (desktop only, lazy-mounted near viewport) */}
+      <div className="hidden lg:flex relative z-10 flex-1 items-center justify-center py-2 min-h-[260px]">
+        {showCube && <ResendCube />}
+      </div>
 
       {/* socials */}
       <div className="relative z-10 flex justify-center gap-3 pt-3 mt-auto border-t border-black/5 dark:border-white/5">
-        {socials
-          .filter((s) => s.label !== "Instagram")
-          .map((s) => ({
-            Icon: s.label === "LinkedIn" ? Linkedin : s.label === "GitHub" ? Github : Twitter,
-            href: s.href,
-          }))
-          .map(({ Icon, href }, i) => (
+        {identitySocials.map(({ label, Icon, href, color, rotate, y }) => (
           <motion.a
-            key={href}
+            key={label}
             href={href}
             rel="noopener noreferrer"
             target="_blank"
             className="text-black dark:text-neutral-300 transition-colors"
             whileHover={{
               scale: 1.2,
-              color: socialHover[i].color,
-              rotate: socialHover[i].rotate,
-              ...(socialHover[i].y ? { y: socialHover[i].y } : {}),
+              color,
+              rotate,
+              ...(y ? { y } : {}),
               transition: { duration: 0.3 },
             }}
             whileTap={{ scale: 0.9 }}
-            aria-label={["LinkedIn", "GitHub", "X"][i]}
+            aria-label={label}
           >
             <Icon size={20} strokeWidth={1.5} />
           </motion.a>
@@ -286,21 +324,23 @@ function ContactCell() {
   const [emailHover, setEmailHover] = useState(false);
   const email = profile.email;
 
-  const copy = (e: React.MouseEvent) => {
+  const copy = async (e: React.MouseEvent) => {
     navigator.clipboard.writeText(email);
     setCopied(true);
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    confetti({
-      particleCount: 30,
-      spread: 50,
-      origin: {
-        x: (rect.left + rect.width / 2) / window.innerWidth,
-        y: (rect.top + rect.height / 2) / window.innerHeight,
-      },
-      colors: ["#ffffff", "#16a34a"],
-      shapes: ["square"],
-      scalar: 0.5,
-    });
+    const x = (rect.left + rect.width / 2) / window.innerWidth;
+    const y = (rect.top + rect.height / 2) / window.innerHeight;
+    try {
+      const { default: confetti } = await import("canvas-confetti");
+      confetti({
+        particleCount: 30,
+        spread: 50,
+        origin: { x, y },
+        colors: ["#ffffff", "#16a34a"],
+        shapes: ["square"],
+        scalar: 0.5,
+      });
+    } catch {}
     setTimeout(() => setCopied(false), 2500);
   };
 
@@ -308,7 +348,7 @@ function ContactCell() {
     <div
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[75.50%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] border border-black/10 dark:border-white/20 rounded-[24px] bg-white/5 dark:bg-transparent backdrop-blur-3xl flex flex-col justify-between p-6 sm:p-8 overflow-hidden transition-all duration-500 hover:border-black/20 dark:hover:border-white/50 group shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]"
+      className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[75.50%] lg:top-[3.56%] lg:w-[21.83%] lg:h-[44%] border border-black/10 dark:border-white/20 rounded-[24px] bg-white/5 dark:bg-transparent backdrop-blur-md flex flex-col justify-between p-6 sm:p-8 overflow-hidden transition-all duration-500 hover:border-black/20 dark:hover:border-white/50 group shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]"
     >
       {/* orbit icon + availability badge */}
       <div className="relative z-10 flex justify-between items-start">
@@ -454,6 +494,26 @@ function ContactCell() {
         </div>
       </div>
 
+      {/* phone + whatsapp */}
+      <div className="relative z-10 flex flex-col gap-1.5 font-outfit text-xs">
+        {profile.phones.map((p) => (
+          <div key={p.number} className="flex items-center justify-between gap-2 text-neutral-600 dark:text-neutral-300">
+            <a href={`tel:${p.number}`} className="hover:text-neutral-900 dark:hover:text-white transition-colors">
+              <span className="text-neutral-400 dark:text-white/40 uppercase tracking-widest text-[9px] mr-2">{p.country}</span>
+              {p.display}
+            </a>
+            <a
+              href={`https://wa.me/${p.number.slice(1)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] font-semibold uppercase tracking-wider text-green-600 hover:text-green-500"
+            >
+              WhatsApp
+            </a>
+          </div>
+        ))}
+      </div>
+
       {/* connect button with 3D press */}
       <div className="relative z-10 flex justify-center lg:block">
         <button
@@ -473,12 +533,16 @@ function ContactCell() {
 /* ---------------------------- clock cell ---------------------------------- */
 
 function ClockCell() {
+  const clockRef = useRef<HTMLDivElement>(null);
   const hourRef = useRef<HTMLDivElement>(null);
   const minuteRef = useRef<HTMLDivElement>(null);
   const secondRef = useRef<HTMLDivElement>(null);
-  const raf = useRef<number>(0);
 
   useEffect(() => {
+    const el = clockRef.current;
+    let rafId = 0;
+    let inView = false;
+
     const tick = () => {
       const d = new Date();
       const ms = d.getMilliseconds();
@@ -488,42 +552,67 @@ function ClockCell() {
       if (hourRef.current) hourRef.current.style.transform = `rotate(${(h % 12) * 30}deg)`;
       if (minuteRef.current) minuteRef.current.style.transform = `rotate(${m * 6}deg)`;
       if (secondRef.current) secondRef.current.style.transform = `rotate(${s * 6}deg)`;
-      raf.current = requestAnimationFrame(tick);
+      if (inView && document.visibilityState === "visible") {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
+
+    const syncRun = () => {
+      if (inView && document.visibilityState === "visible") {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        syncRun();
+      },
+      { rootMargin: "100px" },
+    );
+    if (el) io.observe(el);
+    document.addEventListener("visibilitychange", syncRun);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncRun);
+    };
   }, []);
 
   const handImage = (
     src: string,
     alt: string,
     sizes = "(max-width: 768px) 100vw, 33vw",
-    priority = false,
   ) => (
     <Image
       src={src}
       alt={alt}
       fill
       unoptimized
+      loading="lazy"
       className="object-contain"
       sizes={sizes}
-      priority={priority}
     />
   );
 
   return (
-    <div className="relative w-[clamp(180px,45vw,200px)] h-[clamp(180px,45vw,200px)] -my-[95px] mx-auto lg:m-0 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-[22.5%] lg:h-[30%] rounded-full border border-black/10 dark:border-white/20 flex items-center justify-center z-[70] transition-transform duration-300 hover:scale-[1.02] bg-neutral-50 dark:bg-black">
+    <div ref={clockRef} className="relative w-[clamp(180px,45vw,200px)] h-[clamp(180px,45vw,200px)] -my-[95px] mx-auto lg:m-0 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-[22.5%] lg:h-[30%] rounded-full border border-black/10 dark:border-white/20 flex items-center justify-center z-[70] transition-transform duration-300 hover:scale-[1.02] bg-neutral-50 dark:bg-black">
       <div className="relative w-full h-full">
         {/* dial + hands — the same four photorealistic layers as the original */}
-        {handImage("/images/clock/clockDial.png", "Clock dial", "(max-width: 768px) 100vw, 33vw", true)}
+        {handImage(asset("/images/clock/clockDial.webp"), "Clock dial", "(max-width: 768px) 100vw, 33vw")}
         <div ref={hourRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-          {handImage("/images/clock/hourHand.png", "Hour hand")}
+          {handImage(asset("/images/clock/hourHand.png"), "Hour hand")}
         </div>
         <div ref={minuteRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-          {handImage("/images/clock/minuteHand.png", "Minute hand")}
+          {handImage(asset("/images/clock/minuteHand.png"), "Minute hand")}
         </div>
         <div ref={secondRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-          {handImage("/images/clock/secondHand.png", "Second hand")}
+          {handImage(asset("/images/clock/secondHand.png"), "Second hand")}
         </div>
       </div>
     </div>
@@ -533,12 +622,24 @@ function ClockCell() {
 /* ----------------------------- globe cell --------------------------------- */
 
 function GlobeCell() {
-  const [activeLocation, setActiveLocation] = useState("india");
-  const [mounted, setMounted] = useState(false);
+  const [activeLocation, setActiveLocation] = useState("uae");
+  const [showGlobe, setShowGlobe] = useState(false);
+  const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(raf);
+    const el = hostRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShowGlobe(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const current = globeLocations.find((l) => l.key === activeLocation) ?? globeLocations[0];
@@ -546,17 +647,16 @@ function GlobeCell() {
   const flagFor = (key: string) => {
     const cls = "relative z-10 w-6 h-[18px] rounded-[4px] object-cover shrink-0";
     if (key === "india") return <FlagIndia className={cls} />;
-    if (key === "usa") return <FlagUSA className={cls} />;
-    return <FlagUK className={cls} />;
+    return <FlagUAE className={cls} />;
   };
 
   return (
-    <div className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[50.67%] lg:w-[46.17%] lg:h-[45.78%] isolate rounded-[24px] overflow-hidden bg-neutral-100 dark:bg-black">
+    <div ref={hostRef} className="relative w-full min-h-[340px] h-auto lg:absolute lg:left-[2.67%] lg:top-[50.67%] lg:w-[46.17%] lg:h-[45.78%] isolate rounded-[24px] overflow-hidden bg-neutral-100 dark:bg-black">
       <div className="absolute inset-0 border border-black/10 dark:border-white/20 rounded-[24px] z-30 pointer-events-none shadow-[inset_0_0_80px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_80px_rgba(255,255,255,0.08)]" />
       <div className="hidden lg:block absolute right-[-31.95%] top-[-41.26%] w-[58.84%] h-[79.13%] rounded-full bg-neutral-50 dark:bg-black border border-black/10 dark:border-white/20 z-40" />
 
       <div className="absolute -left-[20%] -bottom-[25%] w-[80%] aspect-square z-10">
-        {mounted && <CobeGlobe activeLocation={activeLocation} />}
+        {showGlobe && <CobeGlobe activeLocation={activeLocation} />}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgb(245,245,245)_70%)] dark:bg-[radial-gradient(circle_at_center,transparent_40%,black_70%)] z-20 pointer-events-none" />
       </div>
 
@@ -598,30 +698,93 @@ function GlobeCell() {
       </div>
 
       <div className="absolute bottom-6 right-6 z-50 flex flex-col gap-1 items-end">
-        <div className="flex items-center gap-2 text-white/40">
+        <div className="flex items-center gap-2 text-neutral-500 dark:text-white/40">
           <GlassPin size={20} uniqueId="systems-location-" />
           <span className="text-sm uppercase tracking-wider">Remote</span>
         </div>
-        <span className="text-white text-base font-medium">{current.label}</span>
+        <span className="text-neutral-900 dark:text-white text-base font-medium">{current.label}</span>
       </div>
 
-      <div className="absolute -left-1/4 -bottom-1/4 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_70%)] pointer-events-none z-0 lg:blur-3xl" />
+      <div className="absolute -left-1/4 -bottom-1/4 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_70%)] pointer-events-none z-0" />
     </div>
   );
 }
 
 /* ---------------------------- founder cell -------------------------------- */
 
+function FounderPhoneFrame({
+  src,
+  alt,
+  compact = false,
+}: {
+  src: string;
+  alt: string;
+  compact?: boolean;
+}) {
+  const outerRadius = compact ? "rounded-[14px]" : "rounded-[28px]";
+  const innerRadius = compact ? "rounded-[12px]" : "rounded-[24px]";
+  const pad = compact ? "2px" : "3px";
+  const sideW = compact ? "w-[2px]" : "w-[3px]";
+  const btnW = compact ? "w-[2px]" : "w-[4px]";
+  const leftOff = compact ? "-left-[1px]" : "-left-[2px]";
+  const rightOff = compact ? "-right-[1px]" : "-right-[2px]";
+  const notchTop = compact ? "top-[5px]" : "top-[10px]";
+  const notchH = compact ? "h-[8px]" : "h-[14px]";
+  const notchW = compact ? "w-[25%]" : "w-[30%]";
+
+  return (
+    <div className="relative h-full w-full" style={{ padding: pad }}>
+      <div
+        className={`absolute inset-0 ${outerRadius}`}
+        style={{
+          background:
+            "linear-gradient(145deg, #5a5a5a 0%, #2a2a2a 20%, #1a1a1a 40%, #3a3a3a 60%, #4a4a4a 80%, #2a2a2a 100%)",
+          boxShadow: compact
+            ? "inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.4)"
+            : "inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.5), 0 20px 50px rgba(0,0,0,0.5)",
+        }}
+      />
+      <div
+        className={`absolute left-0 top-[10%] bottom-0 ${sideW} rounded-l-full`}
+        style={{ background: "linear-gradient(180deg, #666 0%, #999 20%, #777 40%, #aaa 60%, #888 80%, #555 100%)" }}
+      />
+      <div
+        className={`absolute right-0 top-[10%] bottom-0 ${sideW} rounded-r-full`}
+        style={{ background: "linear-gradient(180deg, #555 0%, #888 20%, #666 40%, #999 60%, #777 80%, #666 100%)" }}
+      />
+      <div
+        className={`absolute top-[18%] ${leftOff} ${btnW} h-[8%] rounded-l-sm`}
+        style={{ background: "linear-gradient(90deg, #777, #333)" }}
+      />
+      <div
+        className={`absolute top-[30%] ${leftOff} ${btnW} h-[12%] rounded-l-sm`}
+        style={{ background: "linear-gradient(90deg, #777, #333)" }}
+      />
+      <div
+        className={`absolute top-[25%] ${rightOff} ${btnW} h-[15%] rounded-r-sm`}
+        style={{ background: "linear-gradient(270deg, #777, #333)" }}
+      />
+      <div
+        className={`relative h-full w-full bg-black ${innerRadius} overflow-hidden`}
+        style={{ border: "1px solid rgba(0,0,0,0.8)" }}
+      >
+        <div
+          className={`absolute ${notchTop} left-1/2 -translate-x-1/2 ${notchW} ${notchH} bg-black rounded-full z-20`}
+          style={{ boxShadow: "inset 0 1px 2px rgba(0,0,0,0.8)" }}
+        />
+        <img src={src} alt={alt} width={260} height={560} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" draggable={false} />
+        <div className="absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none" />
+      </div>
+    </div>
+  );
+}
+
 function FounderCell() {
   const ref = useRef<HTMLDivElement>(null);
-  const isMobileRef = useRef(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const check = () => {
-      isMobileRef.current = window.innerWidth < 1024;
-      setIsMobile(isMobileRef.current);
-    };
+    const check = () => setIsMobile(window.innerWidth < 1024);
     const raf = requestAnimationFrame(check);
     window.addEventListener("resize", check);
     return () => {
@@ -640,8 +803,6 @@ function FounderCell() {
   const rotateL = useSpring(rawRotateL, spring);
   const rotateR = useSpring(rawRotateR, spring);
   const yCenter = useSpring(rawCenter, spring);
-
-  void isMobile;
 
   return (
     <div
@@ -671,12 +832,12 @@ function FounderCell() {
                   animation: "gradient-x 6s infinite",
                 }}
               >
-                Fluxmart
+                Rune
               </span>
               <motion.span
                 initial={{ width: 0, opacity: 0 }}
                 whileInView={{ width: "100%", opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
+                transition={{ delay: 0.2, duration: 0.45, ease: "easeOut" }}
                 className="absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-neutral-300 via-neutral-200 to-transparent dark:from-white/60 dark:via-white/30 dark:to-transparent"
               />
             </span>
@@ -685,7 +846,7 @@ function FounderCell() {
             className="text-neutral-500 dark:text-white/40 text-sm mt-2 font-nyght tracking-wide italic"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.1 }}
           >
             <motion.span animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>
               &lt;
@@ -703,29 +864,29 @@ function FounderCell() {
             style={{ y: yOuter, rotate: rotateL }}
             className="w-[26%] aspect-[9/19] -mr-12 mb-8 z-10 origin-bottom-right pointer-events-auto"
           >
-            <PhoneMock screen="store" accent={screenAccent.fluxmart} className="h-full w-full" hover={false} />
+            <FounderPhoneFrame src={asset("/images/projects/Project Images/Updated/RuneHub1.webp")} alt="RuneHub Mobile" />
           </motion.div>
           <motion.div style={{ y: yCenter }} className="w-[30%] aspect-[9/19] -mb-4 z-20 shadow-2xl pointer-events-auto">
-            <PhoneMock screen="chat" accent={screenAccent.insightboard} className="h-full w-full" hover={false} />
+            <FounderPhoneFrame src={asset("/images/projects/Project Images/Updated/Rune1.webp")} alt="Rune Mobile" />
           </motion.div>
           <motion.div
             style={{ y: yOuter, rotate: rotateR }}
             className="w-[26%] aspect-[9/19] -ml-12 mb-8 z-10 origin-bottom-left pointer-events-auto"
           >
-            <PhoneMock screen="dashboard" accent={screenAccent.nimbus} className="h-full w-full" hover={false} />
+            <FounderPhoneFrame src={asset("/images/projects/Project Images/Updated/RuneLearn1.webp")} alt="RuneLearn Mobile" />
           </motion.div>
         </div>
 
         {/* mobile static fan */}
         <div className="flex lg:hidden absolute left-1/2 -translate-x-1/2 top-[38%] items-center justify-center pointer-events-none z-30">
           <div className="w-[80px] h-[160px] -mr-3 z-10 pointer-events-auto flex-shrink-0" style={{ transform: "rotate(-8deg) translateY(8px)" }}>
-            <PhoneMock screen="store" accent={screenAccent.fluxmart} className="h-full w-full" compact hover={false} />
+            <FounderPhoneFrame src={asset("/images/projects/Project Images/Updated/RuneHub1.webp")} alt="RuneHub Mobile" compact />
           </div>
           <div className="w-[88px] h-[176px] z-20 shadow-2xl pointer-events-auto flex-shrink-0">
-            <PhoneMock screen="chat" accent={screenAccent.insightboard} className="h-full w-full" compact hover={false} />
+            <FounderPhoneFrame src={asset("/images/projects/Project Images/Updated/Rune1.webp")} alt="Rune Mobile" compact />
           </div>
           <div className="w-[80px] h-[160px] -ml-3 z-10 pointer-events-auto flex-shrink-0" style={{ transform: "rotate(8deg) translateY(8px)" }}>
-            <PhoneMock screen="dashboard" accent={screenAccent.nimbus} className="h-full w-full" compact hover={false} />
+            <FounderPhoneFrame src={asset("/images/projects/Project Images/Updated/RuneLearn1.webp")} alt="RuneLearn Mobile" compact />
           </div>
         </div>
       </div>
@@ -736,32 +897,22 @@ function FounderCell() {
 /* ------------------------------ container --------------------------------- */
 
 export function Bento() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   return (
     <div className="relative w-full min-h-screen bg-transparent flex flex-col lg:justify-center lg:items-center overflow-visible lg:overflow-hidden">
       <div className="relative w-full h-auto lg:aspect-[4/3]">
         <div className="relative lg:absolute inset-0 bg-transparent flex flex-col gap-6 p-4 pb-20 lg:p-0 lg:pb-0 lg:block">
-          {mounted && (
-            <>
-              <IdentityCell />
-              <PhilosophyCell />
-              <div className="hidden lg:block">
-                <ClockCell />
-              </div>
-              <GlobeCell />
-              <div className="order-last lg:order-none">
-                <ContactCell />
-              </div>
-              <div className="order-last lg:order-none">
-                <FounderCell />
-              </div>
-            </>
-          )}
+          <IdentityCell />
+          <PhilosophyCell />
+          <div className="hidden lg:block">
+            <ClockCell />
+          </div>
+          <GlobeCell />
+          <div className="order-last lg:order-none">
+            <ContactCell />
+          </div>
+          <div className="order-last lg:order-none">
+            <FounderCell />
+          </div>
         </div>
       </div>
     </div>

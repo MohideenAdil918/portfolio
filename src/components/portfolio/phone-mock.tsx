@@ -14,12 +14,15 @@ export function PhoneMock({
   className = "",
   compact = false,
   hover = true,
+  image,
 }: {
   screen?: ScreenType;
   accent?: string;
   className?: string;
   compact?: boolean;
   hover?: boolean;
+  /** real screenshot; replaces the drawn screen mock */
+  image?: string;
 }) {
   const iOuter = compact ? "rounded-[14px]" : "rounded-[28px]";
   const iInner = compact ? "rounded-[12px]" : "rounded-[24px]";
@@ -68,7 +71,11 @@ export function PhoneMock({
 
       {/* screen */}
       <div className={`relative w-full h-full overflow-hidden ${iInner} bg-black`} style={{ border: "1px solid rgba(0,0,0,0.8)" }}>
-        <ScreenMock type={screen} accent={accent} />
+        {image ? (
+          <img src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" draggable={false} />
+        ) : (
+          <ScreenMock type={screen} accent={accent} />
+        )}
         <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
       </div>
 

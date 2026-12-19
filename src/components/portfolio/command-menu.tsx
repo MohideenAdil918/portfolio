@@ -68,7 +68,7 @@ export function CommandMenu() {
 
           <CommandGroup heading="Navigate">
             {[...nav, ...navMore].map((item) => (
-              <CommandItem key={item.href} onSelect={() => go(item.href)}>
+              <CommandItem key={`${item.label}-${item.href}`} onSelect={() => go(item.href)}>
                 <Map aria-hidden="true" className="mr-2 h-4 w-4" />
                 {item.label}
                 <span className="ml-auto t-micro text-neutral-400">{item.href}</span>

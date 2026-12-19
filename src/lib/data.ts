@@ -1,33 +1,32 @@
 /* ==========================================================================
- *  PORTFOLIO CONTENT — EDIT THIS FILE ONLY
- *  Every section of the site reads from here. Swap the sample values with
- *  your own name, projects, skills, testimonials and links and the whole
- *  site updates automatically. (Sample persona used for the demo.)
+ *  PORTFOLIO CONTENT — 1:1 with https://parthh.in/
  * ========================================================================== */
 
+import { ASSET_BASE, asset } from "@/lib/utils";
+
 export const profile = {
-  name: "Arjun Mehta",
-  firstName: "Arjun",
+  name: "Mohideen Adil",
+  firstName: "Mohideen",
+  lastName: "Adil",
   role: "Full Stack Dev,",
   roleSuffix: "& DESIGNER",
-  // browser-tab / OpenGraph title form (no trailing comma, title case)
-  titleRole: "Full Stack Dev & Designer",
-  // hero: small tracked line + big serif italic line
+  titleRole: "Developer, Freelancer & Founder; Problem Solver",
   taglineSmall: "I design and build products that",
   taglineSerif: "deliver real impact.",
   availability: "Available for work",
-  location: "Bengaluru,",
-  locationCountry: "INDIA",
-  locationShort: "Bengaluru, IN",
-  email: "hello@arjunmehta.dev",
-  bio: "Full Stack Developer from Bengaluru. I build websites, mobile apps, and practical AI tools — from the first brief to the deployed product.",
+  location: "Dubai",
+  locationCountry: "UNITED ARAB EMIRATES",
+  locationShort: "Dubai, UAE",
+  email: "mohideenadil@gmail.com",
+  phones: [
+    { country: "UAE", display: "+971 56 468 7193", number: "+971564687193" },
+    { country: "India", display: "+91 86187 64453", number: "+918618764453" },
+  ],
+  bio: "Full-Stack Developer, Freelancer, Software Engineer, and Problem Solver. Passionate about building innovative products and web apps that deliver exceptional user experiences.",
   eyebrowRole: "Creative Engineer",
   eyebrowTagline: "Building the Future",
 };
 
-/* Pill nav — mirrors parthh.in's [Home About Work …] pill rhythm.
-   Four primary pills + a More mega-dropdown (Labs card + rows) +
-   divider + theme toggle + Book a Call, all inside one dark pill. */
 export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
@@ -38,14 +37,16 @@ export const nav = [
 export const navMore = [
   { label: "Links", sub: "Socials & Profiles", href: "#contact" },
   { label: "Uses", sub: "My gear & software", href: "#skills" },
-  { label: "Guestbook", sub: "Sign my wall", href: "#voices" },
+  { label: "Gallery", sub: "Code and Chill designs", href: "#designs" },
 ];
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/arjunmehta", hover: "#22c55e" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/arjunmehta", hover: "#0A66C2" },
-  { label: "X", href: "https://x.com/arjunmehta", hover: "#1DA1F2" },
-  { label: "Instagram", href: "https://instagram.com/arjun.mehta", hover: "#E4405F" },
+  { label: "GitHub", href: "https://github.com/ksparth12", hover: "#22c55e" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/ksparth128", hover: "#0A66C2" },
+  { label: "X", href: "https://x.com/ksparth12", hover: "#1DA1F2" },
+  { label: "Telegram", href: "https://t.me/ksparth12", hover: "#26A5E4" },
+  { label: "Instagram", href: "https://instagram.com/ksparth12", hover: "#E4405F" },
+  { label: "WhatsApp", href: "https://wa.me/971564687193", hover: "#25D366" },
 ];
 
 /* ------------------------- showcase (VENTURE) ----------------------------- */
@@ -54,7 +55,9 @@ export interface ShowcaseProject {
   id: string;
   name: string;
   url: string;
-  screen: "dashboard" | "chat" | "store" | "menu" | "mobile" | "field";
+  image: string;
+  mobile1: string;
+  mobile2: string;
   imageFit: "cover" | "contain" | "fill";
   gradient: string;
   textColor: string;
@@ -66,196 +69,250 @@ export interface ShowcaseProject {
   tech: { name: string; icon: string }[];
 }
 
+/** Design screenshots live in the Cloudflare R2 bucket "portfolio-designs" (source files: public/images/designs/). */
+export const DESIGN_IMG_BASE = `${ASSET_BASE}/images/designs`;
+
 export const showcase: ShowcaseProject[] = [
   {
-    id: "nimbus",
-    name: "Nimbus",
-    url: "#",
-    screen: "dashboard",
+    id: "arden",
+    name: "Arden Homes",
+    url: "/arden",
+    image: `${DESIGN_IMG_BASE}/arden/desktop.webp`,
+    mobile1: `${DESIGN_IMG_BASE}/arden/mobile-1.webp`,
+    mobile2: `${DESIGN_IMG_BASE}/arden/mobile-2.webp`,
     imageFit: "cover",
     gradient:
-      "linear-gradient(10deg, rgb(41, 50, 203) 49.9%, rgb(41, 50, 203) 81.7%, rgb(121, 128, 255) 99.88%, rgb(249, 215, 147) 113.5%)",
-    textColor: "text-blue-300",
-    shadow: "shadow-[0_0_30px_#2932CB]",
-    headerText:
-      "Real-time analytics workspace with live dashboards, alerts, and reports in one calm surface.",
-    color: "blue",
-    description:
-      "Nimbus is a real-time analytics workspace for small teams — dashboards, alerts, and scheduled reports in one fast surface. Built for teams that want numbers without the noise.",
-    features: [
-      "Live dashboards with sub-second chart updates over WebSockets",
-      "Role-based workspaces with granular, per-view permissions",
-      "Scheduled reports that land in Slack and email automatically",
-    ],
-    tech: [
-      { name: "NextJS", icon: "nextjs_icon_dark" },
-      { name: "TypeScript", icon: "typescript" },
-      { name: "PostgreSQL", icon: "postgresql" },
-      { name: "Redis", icon: "nodejs" },
-    ],
-  },
-  {
-    id: "insightboard",
-    name: "InsightBoard AI",
-    url: "#",
-    screen: "chat",
-    imageFit: "contain",
-    gradient:
-      "linear-gradient(10deg, rgb(88, 28, 135) 49.9%, rgb(88, 28, 135) 81.7%, rgb(168, 85, 247) 99.88%, rgb(233, 213, 255) 113.5%)",
-    textColor: "text-purple-200",
-    shadow: "shadow-[0_0_30px_#7E22CE]",
-    headerText:
-      "RAG-powered document intelligence with citations, streaming answers, and semantic search.",
-    color: "purple",
-    description:
-      "InsightBoard AI turns messy documents into decision-ready summaries. A RAG pipeline with citations keeps every claim traceable — the whole thing won its hackathon bracket.",
-    features: [
-      "Retrieval-augmented answers with inline citations to source pages",
-      "Streaming responses with token-level latency under 300ms",
-      "Document library with OCR, chunking, and semantic search",
-    ],
-    tech: [
-      { name: "NextJS", icon: "nextjs_icon_dark" },
-      { name: "Motion", icon: "Motion_dark" },
-      { name: "FastAPI", icon: "Express.js_dark" },
-      { name: "PostgreSQL", icon: "postgresql" },
-    ],
-  },
-  {
-    id: "fluxmart",
-    name: "Fluxmart Store",
-    url: "#",
-    screen: "store",
-    imageFit: "cover",
-    gradient:
-      "linear-gradient(10deg, rgb(19, 78, 74) 49.9%, rgb(19, 78, 74) 81.7%, rgb(45, 212, 191) 99.88%, rgb(204, 251, 241) 113.5%)",
-    textColor: "text-teal-200",
-    shadow: "shadow-[0_0_30px_#134E4A]",
-    headerText:
-      "Headless commerce storefront with a one-page checkout that actually converts.",
-    color: "green",
-    description:
-      "Fluxmart is a headless commerce storefront with a checkout that converts. Sub-second page loads, optimistic cart updates, and payments that just work.",
-    features: [
-      "Edge-rendered catalogue with instant search and faceted filters",
-      "One-page checkout with Stripe, UPI, and wallet support",
-      "Admin panel for inventory, orders, and discount rules",
-    ],
-    tech: [
-      { name: "NextJS", icon: "nextjs_icon_dark" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
-      { name: "Stripe", icon: "zod" },
-      { name: "Vercel", icon: "Vercel_dark" },
-    ],
-  },
-  {
-    id: "cafe",
-    name: "Cafe Aroma",
-    url: "#",
-    screen: "menu",
-    imageFit: "cover",
-    gradient:
-      "linear-gradient(10deg, rgb(136, 19, 55) 49.9%, rgb(136, 19, 55) 81.7%, rgb(190, 24, 93) 99.88%, rgb(251, 207, 232) 113.5%)",
-    textColor: "text-rose-200",
-    shadow: "shadow-[0_0_30px_#9F1239]",
-    headerText:
-      "Editorial site for a specialty coffee roaster — menu, story, and online ordering.",
-    color: "red",
-    description:
-      "A warm, editorial site for a specialty coffee roaster — menu, story, and online ordering. Built with the owner, not just for them, so updates take minutes.",
-    features: [
-      "CMS-driven menu that the staff updates from their phones",
-      "Ordering flow with pickup slots and WhatsApp confirmation",
-      "Lighthouse 98+ across the board on 3G hardware",
-    ],
-    tech: [
-      { name: "NextJS", icon: "nextjs_icon_dark" },
-      { name: "Prisma", icon: "Prisma_dark" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
-    ],
-  },
-  {
-    id: "fittrack",
-    name: "FitTrack",
-    url: "#",
-    screen: "mobile",
-    imageFit: "fill",
-    gradient:
-      "linear-gradient(12deg, rgb(63, 63, 70) 49.9%, rgb(63, 63, 70) 81.7%, rgb(113, 113, 122) 99.88%, rgb(250, 250, 250) 113.5%)",
-    textColor: "text-zinc-200",
-    shadow: "shadow-[0_0_30px_#71717A]",
-    headerText:
-      "Offline-first training companion — log lifts anywhere, sync later, see trends.",
+      "linear-gradient(10deg, rgb(19, 19, 19) 49.9%, rgb(75, 75, 73) 81.7%, rgb(185, 185, 183) 99.88%, rgb(247, 246, 243) 113.5%)",
+    textColor: "text-neutral-200",
+    shadow: "shadow-[0_0_30px_#4B4B49]",
+    headerText: "A calm, editorial real-estate agency landing page that sells homes with big type and film.",
     color: "neutral",
     description:
-      "FitTrack is an offline-first training companion — log lifts anywhere, sync later. Charts that actually motivate, not decorate.",
+      "Arden is a real-estate agency landing page with oversized typography, a warm neutral palette and scroll-driven storytelling that lets the photography do the selling.",
     features: [
-      "Offline-first storage with conflict-free background sync",
-      "Personal-record detection with plate-math calculator",
-      "Weekly trends rendered with custom canvas charts",
+      "Oversized headline hero that opens into a full-bleed property photo",
+      "Filmed walk-throughs so buyers can tour a home before visiting",
+      "Smooth Lenis scrolling with GSAP ScrollTrigger reveals",
+      "Property, invest and agent navigation with a one-tap call booking CTA",
     ],
     tech: [
-      { name: "Flutter", icon: "expo" },
-      { name: "Firebase", icon: "bun" },
-      { name: "TypeScript", icon: "typescript" },
+      { name: "GSAP", icon: asset("/icons/gsap.svg") },
     ],
   },
   {
-    id: "agrosense",
-    name: "AgroSense",
-    url: "#",
-    screen: "field",
+    id: "strada",
+    name: "Strada",
+    url: "/strada",
+    image: `${DESIGN_IMG_BASE}/strada/desktop.webp`,
+    mobile1: `${DESIGN_IMG_BASE}/strada/mobile-1.webp`,
+    mobile2: `${DESIGN_IMG_BASE}/strada/mobile-2.webp`,
     imageFit: "cover",
     gradient:
-      "linear-gradient(10deg, rgb(22, 101, 52) 49.9%, rgb(22, 101, 52) 81.7%, rgb(74, 222, 128) 99.88%, rgb(254, 249, 195) 113.5%)",
-    textColor: "text-green-200",
-    shadow: "shadow-[0_0_30px_#166534]",
-    headerText:
-      "Sensor pipeline + AI assistant delivering irrigation and disease alerts over SMS.",
+      "linear-gradient(10deg, rgb(10, 11, 9) 49.9%, rgb(47, 53, 39) 81.7%, rgb(150, 180, 60) 99.88%, rgb(217, 245, 107) 113.5%)",
+    textColor: "text-lime-200",
+    shadow: "shadow-[0_0_30px_#D9F56B]",
+    headerText: "A dark, cinematic luxury car rental landing page with a lime-accent booking bar.",
     color: "green",
     description:
-      "AgroSense pairs low-cost sensors with an AI assistant so small-hold farmers get irrigation and disease alerts in plain language, over SMS. Runner-up at CodeStorm 2026.",
+      "Strada is a luxury car rental landing page: a dramatic dark hero, a filterable fleet and a booking bar that gets visitors from browsing to reserving in seconds.",
     features: [
-      "Sensor pipeline with anomaly detection for moisture and pH",
-      "Multilingual assistant over SMS with zero-app onboarding",
-      "Field dashboard tuned for patchy rural connectivity",
+      "Class switcher (Sport, SUV, Sedan, Electric) with live 0-100, power and price stats",
+      "Booking bar with driver option, round-trip toggle and pick-up and return dates",
+      "Filterable vehicle fleet cards with colour swatches",
+      "Animated trust counters and scroll choreography with GSAP and Lenis",
     ],
     tech: [
-      { name: "NextJS", icon: "nextjs_icon_dark" },
-      { name: "Gemini", icon: "Sanity_dark" },
-      { name: "FastAPI", icon: "Express.js_dark" },
-      { name: "Docker", icon: "docker" },
+      { name: "GSAP", icon: asset("/icons/gsap.svg") },
+    ],
+  },
+  {
+    id: "myrtel",
+    name: "Myrtel",
+    url: "/myrtel",
+    image: `${DESIGN_IMG_BASE}/myrtel/desktop.webp`,
+    mobile1: `${DESIGN_IMG_BASE}/myrtel/mobile-1.webp`,
+    mobile2: `${DESIGN_IMG_BASE}/myrtel/mobile-2.webp`,
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(30, 31, 30) 49.9%, rgb(47, 95, 134) 81.7%, rgb(156, 194, 164) 99.88%, rgb(238, 239, 233) 113.5%)",
+    textColor: "text-emerald-100",
+    shadow: "shadow-[0_0_30px_#9CC2A4]",
+    headerText: "A landlord dashboard for rent, payouts and upkeep across every home you let.",
+    color: "green",
+    description:
+      "Myrtel is a single-page landlord dashboard that tracks rent collected, cash balance and payouts across a portfolio of rental homes, with a matching mobile app layout.",
+    features: [
+      "Net-income, rent-collected and costs tiles with sparkline trends",
+      "Cash balance chart and a rent-this-month gauge showing who has paid",
+      "Money moves feed, cards and wallet views for payouts",
+      "Calendar, homes, tenants and settings pages, responsive down to a bottom tab bar",
+    ],
+    tech: [
+      { name: "React", icon: asset("/icons/React_dark.svg") },
+      { name: "GSAP", icon: asset("/icons/gsap.svg") },
+    ],
+  },
+  {
+    id: "lintel",
+    name: "Lintel",
+    url: "/lintel",
+    image: `${DESIGN_IMG_BASE}/lintel/desktop.webp`,
+    mobile1: `${DESIGN_IMG_BASE}/lintel/mobile-1.webp`,
+    mobile2: `${DESIGN_IMG_BASE}/lintel/mobile-2.webp`,
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(18, 23, 34) 49.9%, rgb(184, 83, 15) 81.7%, rgb(251, 146, 60) 99.88%, rgb(251, 220, 198) 113.5%)",
+    textColor: "text-orange-200",
+    shadow: "shadow-[0_0_30px_#B8530F]",
+    headerText: "A real-estate CRM that keeps listings, deals and client chat in one glass-clean workspace.",
+    color: "orange",
+    description:
+      "Lintel is a real-estate CRM with listings, a deals pipeline and live chat, wrapped in a frosted-glass interface that stays readable on desktop and phone.",
+    features: [
+      "Commission chart and pipeline-by-stage board for deals",
+      "Featured listing carousel with sale status and location",
+      "Live chat with voice notes and photo threads from clients",
+      "Daily agenda with viewings, calls and follow-ups",
+    ],
+    tech: [
+      { name: "GSAP", icon: asset("/icons/gsap.svg") },
+    ],
+  },
+  {
+    id: "gesso",
+    name: "Gesso",
+    url: "/gesso",
+    image: `${DESIGN_IMG_BASE}/gesso/desktop.webp`,
+    mobile1: `${DESIGN_IMG_BASE}/gesso/mobile-1.webp`,
+    mobile2: `${DESIGN_IMG_BASE}/gesso/mobile-2.webp`,
+    imageFit: "cover",
+    gradient:
+      "linear-gradient(10deg, rgb(23, 20, 15) 49.9%, rgb(44, 68, 242) 81.7%, rgb(205, 189, 255) 99.88%, rgb(244, 241, 234) 113.5%)",
+    textColor: "text-indigo-200",
+    shadow: "shadow-[0_0_30px_#2C44F2]",
+    headerText: "An art marketplace landing page where artwork cards fan out across a warm paper wall.",
+    color: "blue",
+    description:
+      "Gesso is an art marketplace landing page where artists exhibit and sell work and collectors find the piece they will live with, led by a fan of artwork cards.",
+    features: [
+      "Hero fan of artwork cards that spread out with artist handle tags",
+      "Marketplace pitch for exhibiting, selling and collecting original work",
+      "Studio Sessions feature with artist video and playback control",
+      "Membership call to action with Lenis smooth scrolling and GSAP reveals",
+    ],
+    tech: [
+      { name: "GSAP", icon: asset("/icons/gsap.svg") },
     ],
   },
 ];
 
+/* ---------------------------- designs gallery ----------------------------- */
+
+export interface Design {
+  slug: string;
+  name: string;
+  kind: "website" | "app";
+  tagline: string;
+  url: string;
+  /** desktop shot for websites, first phone shot for apps */
+  image: string;
+  /** extra phone shots (apps) */
+  screens?: string[];
+  accent: string;
+}
+
+export const designsIntro = {
+  eyebrow: "Code and Chill",
+  headingPlain: "DESIGN",
+  headingAccent: "GALLERY",
+};
+
+export const designs: Design[] = [
+  {
+    slug: "arden",
+    name: "Arden Homes",
+    kind: "website",
+    tagline: "Real-estate agency landing page",
+    url: "/arden",
+    image: `${DESIGN_IMG_BASE}/arden/desktop.webp`,
+    accent: "#4B4B49",
+  },
+  {
+    slug: "strada",
+    name: "Strada",
+    kind: "website",
+    tagline: "Luxury car rental landing page",
+    url: "/strada",
+    image: `${DESIGN_IMG_BASE}/strada/desktop.webp`,
+    accent: "#D9F56B",
+  },
+  {
+    slug: "myrtel",
+    name: "Myrtel",
+    kind: "website",
+    tagline: "Landlord dashboard for rent and payouts",
+    url: "/myrtel",
+    image: `${DESIGN_IMG_BASE}/myrtel/desktop.webp`,
+    accent: "#2F5F86",
+  },
+  {
+    slug: "lintel",
+    name: "Lintel",
+    kind: "website",
+    tagline: "Real-estate CRM with deals and live chat",
+    url: "/lintel",
+    image: `${DESIGN_IMG_BASE}/lintel/desktop.webp`,
+    accent: "#B8530F",
+  },
+  {
+    slug: "gesso",
+    name: "Gesso",
+    kind: "website",
+    tagline: "Art marketplace with fanned-out cards",
+    url: "/gesso",
+    image: `${DESIGN_IMG_BASE}/gesso/desktop.webp`,
+    accent: "#2C44F2",
+  },
+];
+
+
 /* ------------------------------ skillset ---------------------------------- */
 
-export const skillset: { name: string; icon: string; variant?: "light" | "invert" | "invertDark" }[] = [
-  { name: "ReactJS", icon: "React_dark", variant: "light" },
-  { name: "NextJS", icon: "nextjs_icon_dark", variant: "invert" },
-  { name: "TypeScript", icon: "typescript" },
-  { name: "Tailwind CSS", icon: "tailwindcss" },
-  { name: "Motion", icon: "Motion_dark", variant: "light" },
-  { name: "Sanity", icon: "Sanity_dark", variant: "light" },
-  { name: "Contentful", icon: "contentful", variant: "invertDark" },
-  { name: "NodeJS", icon: "nodejs" },
-  { name: "ExpressJS", icon: "Express.js_dark", variant: "light" },
-  { name: "PostgreSQL", icon: "postgresql" },
-  { name: "MongoDB", icon: "MongoDB_dark", variant: "light" },
-  { name: "Prisma", icon: "Prisma_dark", variant: "light" },
-  { name: "Zustand", icon: "zustand-original" },
-  { name: "Zod", icon: "zod" },
-  { name: "pnpm", icon: "Pnpm_dark", variant: "light" },
-  { name: "Bun", icon: "bun" },
-  { name: "Git", icon: "git" },
-  { name: "GitHub", icon: "GitHub_dark", variant: "light" },
-  { name: "Vercel", icon: "Vercel_dark", variant: "light" },
-  { name: "AWS", icon: "Amazon Web Services_dark", variant: "light" },
-  { name: "Docker", icon: "docker" },
-  { name: "Expo", icon: "expo", variant: "invertDark" },
-  { name: "Clerk", icon: "Clerk_dark", variant: "light" },
-  { name: "Linux", icon: "linux" },
+export const skillset: {
+  name: string;
+  icon: string;
+  iconLight?: string;
+  invertInLight?: boolean;
+  invertInDark?: boolean;
+}[] = [
+  { name: "ReactJS", icon: asset("/icons/React_dark.svg"), iconLight: asset("/icons/React_light.svg") },
+  { name: "NextJS", icon: asset("/icons/nextjs_icon_dark.svg"), invertInLight: true },
+  { name: "TypeScript", icon: asset("/icons/typescript.svg") },
+  { name: "Tailwind CSS", icon: asset("/icons/tailwindcss.svg") },
+  { name: "Motion", icon: asset("/icons/Motion_dark.svg"), iconLight: asset("/icons/Motion_light.svg") },
+  { name: "Sanity", icon: asset("/icons/Sanity_dark.svg"), iconLight: asset("/icons/Sanity_light.svg") },
+  { name: "Contentful", icon: asset("/icons/contentful.svg"), invertInDark: true },
+  { name: "NodeJS", icon: asset("/icons/nodejs.svg") },
+  { name: "ExpressJS", icon: asset("/icons/Express.js_dark.svg"), iconLight: asset("/icons/Express.js_light.svg") },
+  { name: "PostgreSQL", icon: asset("/icons/postgresql.svg") },
+  { name: "MongoDB", icon: asset("/icons/MongoDB_dark.svg"), iconLight: asset("/icons/MongoDB_light.svg") },
+  { name: "Prisma", icon: asset("/icons/Prisma_dark.svg"), iconLight: asset("/icons/Prisma_light.svg") },
+  { name: "Zustand", icon: asset("/icons/zustand-original.svg") },
+  { name: "Zod", icon: asset("/icons/zod.svg") },
+  { name: "pnpm", icon: asset("/icons/Pnpm_dark.svg"), iconLight: asset("/icons/Pnpm_light.svg") },
+  { name: "Bun", icon: asset("/icons/bun.svg") },
+  { name: "Git", icon: asset("/icons/git.svg") },
+  { name: "GitHub", icon: asset("/icons/GitHub_dark.svg"), iconLight: asset("/icons/GitHub_light.svg") },
+  { name: "Vercel", icon: asset("/icons/Vercel_dark.svg"), iconLight: asset("/icons/Vercel_light.svg") },
+  {
+    name: "AWS",
+    icon: asset("/icons/Amazon Web Services_dark.svg"),
+    iconLight: asset("/icons/Amazon Web Services_light.svg"),
+  },
+  { name: "Docker", icon: asset("/icons/docker.svg") },
+  { name: "Expo", icon: asset("/icons/expo.svg"), invertInDark: true },
+  { name: "Clerk", icon: asset("/icons/Clerk_dark.svg"), iconLight: asset("/icons/Clerk_light.svg") },
+  { name: "Linux", icon: asset("/icons/linux.svg") },
 ];
 
 export const skillsIntro = {
@@ -285,85 +342,18 @@ export const aboutIntro = {
   headline: "Building the bridge between ideas and ",
   headlineHighlight: "experiences",
   paragraphs: [
-    "I'm Arjun Mehta, a full-stack developer who turns complex technical challenges into high-speed web products. I manage the entire stack with a focus on clean, reusable code and seamless performance — from the first brief to the deployed product.",
-    "As the builder of Fluxmart and InsightBoard, I ship products end-to-end: storefronts that convert, AI tools people actually use, and dashboards that stay calm under load.",
-    "My code is built to last, helping your product reach the next level!",
+    "I'm Mohideen Adil, an engineering-driven developer who turns complex technical challenges into high-speed web products. I manage the entire stack with a focus on clean, reusable code and seamless performance. I excel in Next.js and full-stack architecture, always delivering modern solutions that actually solve problems for every user.",
+    "As the founder of Rune, I manage platforms like Rune AI and Rune Hub. Building a startup ecosystem has taught me how to ship products that scale.",
+    "My code is built to last, helping your startup reach the next level !",
   ],
   ctaText: "Dive in deeper",
   ctaLink: "#contact",
 };
 
 export const aboutCarousel = [
-  { title: "I Eat", icon: "utensils", from: "#7c2d12", to: "#f59e0b" },
-  { title: "I Travel", icon: "plane", from: "#0e7490", to: "#67e8f9" },
-  { title: "I Code", icon: "code", from: "#1e1b4b", to: "#818cf8" },
-];
-
-/* ------------------------------- voices ----------------------------------- */
-
-export interface Voice {
-  content: string;
-  author: string;
-  position: string;
-  logo: "trend" | "info" | "layers" | "google" | "amazon" | "microsoft" | "meta";
-}
-
-export const voicesIntro = {
-  eyebrow: "WHAT OTHERS SAY",
-  headingPlain: "The Voices ",
-  headingAccent: "Behind",
-};
-
-export const voices: Voice[] = [
-  {
-    content:
-      "Arjun's attention to detail and focus on smooth interfaces helped refine our product significantly. His frontend skills stand out clearly.",
-    author: "Priya Raghavan",
-    position: "Founder, Fluxmart",
-    logo: "trend",
-  },
-  {
-    content:
-      "Working with Arjun has been genuinely positive. He brings strong full-stack knowledge and a fresh perspective to every problem, making collaboration smooth.",
-    author: "Dhruv Anand",
-    position: "Design Lead, Studio North",
-    logo: "info",
-  },
-  {
-    content:
-      "Arjun contributed solid improvements through structured thinking and clear communication. He's someone you can rely on when building quality interfaces.",
-    author: "Kavya Shetty",
-    position: "CTO, InsightBoard",
-    logo: "layers",
-  },
-  {
-    content:
-      "Arjun stands out as a reliable contributor. His clean code and user-friendly interfaces consistently add value with dependable initiative.",
-    author: "Rohit Iyer",
-    position: "Owner, Cafe Aroma",
-    logo: "google",
-  },
-  {
-    content:
-      "Arjun is a great developer who understood our needs and improved things effectively. His attention to detail made collaboration comfortable.",
-    author: "Meera Krishnan",
-    position: "PM, Retail Platform",
-    logo: "amazon",
-  },
-  {
-    content:
-      "Arjun brings balanced technical understanding and practical thinking. His full-stack knowledge simplified complex ideas into usable, elegant interfaces.",
-    author: "Vikram Shah",
-    position: "Senior Developer, Fintech",
-    logo: "microsoft",
-  },
-  {
-    content:
-      "I've worked with Arjun on challenging tasks. His structured, calm approach and grasp of frontend concepts helps move work forward efficiently.",
-    author: "Sara Thomas",
-    position: "Engineering Manager, SaaS",
-    logo: "meta",
-  },
+  { src: asset("/images/webp/EAT.webp"), alt: "Food and dining experiences", title: "I Eat" },
+  { src: asset("/images/webp/TRAVEL.webp"), alt: "Travel and exploration adventures", title: "I Travel" },
+  { src: asset("/images/webp/CODE.webp"), alt: "Coding and development passion", title: "I Code" },
 ];
 
 /* ------------------------------ bento ------------------------------------- */
@@ -392,9 +382,8 @@ export const philosophyItems = [
 ];
 
 export const globeLocations = [
-  { key: "uk", label: "UK", lat: 55.3781, lng: -3.436 },
-  { key: "india", label: "India", lat: 20.5937, lng: 78.9629 },
-  { key: "usa", label: "USA", lat: 37.0902, lng: -95.7129 },
+  { key: "india", label: "India", lat: 28.6139, lng: 77.209 },
+  { key: "uae", label: "UAE", lat: 25.2048, lng: 55.2708 },
 ];
 
 /* ---------------------------- livetouch ----------------------------------- */
@@ -410,7 +399,7 @@ export const curtainsIntro = {
 export const footerIntro = {
   headingTop: "Let's create",
   headingBottom: "something real.",
-  signature: "Arjun Mehta",
+  signature: "Mohideen Adil",
   blurb:
     "Building digital experiences that matter, one line of code at a time. Crafting interfaces that feel alive, solving problems that make a difference, and turning ideas into reality. Every pixel has a purpose. Every interaction tells a story.",
 };
@@ -420,9 +409,9 @@ export const footerColumns: { title: string; links: { name: string; href: string
     title: "General",
     links: [
       { name: "Home", href: "#top" },
-      { name: "Work", href: "#work" },
-      { name: "Skills", href: "#skills" },
-      { name: "Voices", href: "#voices" },
+      { name: "Blogs", href: "#contact" },
+      { name: "Gallery", href: "#designs" },
+      { name: "Uses", href: "#skills" },
     ],
   },
   {
@@ -436,23 +425,25 @@ export const footerColumns: { title: string; links: { name: string; href: string
   {
     title: "Startup",
     links: [
-      { name: "Fluxmart", href: "#" },
-      { name: "Fluxmart Admin", href: "#" },
-      { name: "InsightBoard", href: "#" },
+      { name: "Rune", href: "https://rune.codes" },
+      { name: "RuneHub", href: "https://rune.codes/hub" },
+      { name: "RuneLearn", href: "https://rune.codes/learn" },
+      { name: "RuneCareer", href: "https://rune.codes/career" },
+      { name: "RuneAI", href: "https://ai.rune.codes" },
     ],
   },
   {
     title: "Products",
     links: [
-      { name: "Nimbus", href: "#" },
-      { name: "FitTrack", href: "#" },
+      { name: "Wensity", href: "https://wensity.com" },
+      { name: "Wensity UI", href: "https://ui.wensity.com" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms & Conditions", href: "#" },
+      { name: "Privacy Policy", href: "#guestbook" },
+      { name: "Terms & Conditions", href: "#guestbook" },
     ],
   },
 ];

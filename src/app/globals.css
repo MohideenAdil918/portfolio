@@ -7,72 +7,72 @@
 
 @font-face {
   font-family: "Outfit";
-  src: url("/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Clash Display";
-  src: url("/fonts/ClashDisplay-Variable.ttf") format("truetype");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/ClashDisplay-Variable.ttf") format("truetype");
   font-weight: 200 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("/fonts/NyghtSerif-Regular.ttf") format("truetype");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/NyghtSerif-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("/fonts/NyghtSerif-RegularItalic.ttf") format("truetype");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/NyghtSerif-RegularItalic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "NyghtSerif";
-  src: url("/fonts/NyghtSerif-MediumItalic.ttf") format("truetype");
+  font-family: "Nyght Serif";
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/NyghtSerif-MediumItalic.ttf") format("truetype");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Fjalla One";
-  src: url("/fonts/FjallaOne-Regular.ttf") format("truetype");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/FjallaOne-Regular.ttf") format("truetype");
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Regular.woff2") format("woff2");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Medium.woff2") format("woff2");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Medium.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Bold.woff2") format("woff2");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("/fonts/CabinetGrotesk-Extrabold.woff2") format("woff2");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Extrabold.woff2") format("woff2");
   font-weight: 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Autography";
-  src: url("/fonts/Autography.otf") format("opentype");
+  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/Autography.otf") format("opentype");
   font-display: swap;
 }
 
@@ -89,7 +89,7 @@
 :root {
   --background: #fafafa;
   --foreground: #171717;
-  --app-cursor: url(/cursor-dark.svg) 6 5, auto;
+  --app-cursor: url(https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/cursor-dark.svg) 6 5, auto;
   --surface: #fff;
   --surface-muted: #f4f4f5;
   --border: rgba(10, 10, 10, 0.08);
@@ -122,7 +122,7 @@
   color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ededed;
-  --app-cursor: url(/cursor.svg) 6 5, auto;
+  --app-cursor: url(https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/cursor.svg) 6 5, auto;
   --surface: #111113;
   --surface-muted: #18181b;
   --border: rgba(255, 255, 255, 0.08);
@@ -490,7 +490,7 @@ html.page-transition .liquid-glass-bend {
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
-  font-family: NyghtSerif, serif;
+  font-family: var(--font-nyght-serif), serif;
   font-style: italic;
   font-weight: 500;
   animation: 6s infinite gradient-x;
@@ -553,18 +553,13 @@ html.page-transition .liquid-glass-bend {
 }
 
 /* hero gsap pipeline states */
-.gsap-hero-title,
 .gsap-hero-subtitle,
-.gsap-hero-tagline,
 .gsap-hero-description,
 .gsap-hero-badge,
 .gsap-hero-divider {
   opacity: 0;
 }
-.gsap-hero-initial {
-  opacity: 0;
-  transform: translateY(100px);
-}
+.gsap-hero-animated,
 .gsap-animated {
   opacity: 1 !important;
 }
@@ -625,23 +620,13 @@ html.page-transition .liquid-glass-bend {
 @media (min-width: 1024px) {
   .lg\:project-card-animate {
     opacity: 0;
-    will-change: transform, opacity;
     backface-visibility: hidden;
-    transform: translateZ(0);
   }
   .project-card {
-    will-change: transform, opacity;
     transition: box-shadow 0.4s;
-    transform: translateZ(0);
   }
   .project-frame {
-    will-change: transform;
     backface-visibility: hidden;
-    transform: translateZ(0);
-  }
-  #sticky-box {
-    will-change: transform;
-    transform: translateZ(0);
   }
 }
 @media (max-width: 1023px) {
@@ -790,7 +775,11 @@ html.page-transition .liquid-glass-bend {
   .animate-spin-border,
   .animate-gradient-x,
   .animate-spin-slow,
-  .animate-fade-up {
+  .animate-fade-up,
+  .bg-gradient-animated,
+  .work-text,
+  .runeai-gemini-btn,
+  .runeai-gemini-btn:before {
     animation: none;
   }
 }

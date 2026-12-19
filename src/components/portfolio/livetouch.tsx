@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { curtainsIntro } from "@/lib/data";
+import { asset } from "@/lib/utils";
 
 /* ==================================================================== */
 /*  LiveTouch — the "main bento" grid of parthh.in, replicated 1:1 from  */
@@ -182,10 +183,10 @@ function PromoCard() {
       <ArcArt />
       {/* full-card link overlay (matches real DOM) */}
       <a
-        href="#work"
+        href="https://ui.wensity.com"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Explore Fluxmart"
+        aria-label="Explore Wensity UI"
         className="absolute inset-0 z-20"
       />
       <div className="p-6 flex flex-col h-full justify-between relative z-10 pointer-events-none">
@@ -202,13 +203,10 @@ function PromoCard() {
             <path d="M20 52L36 20H52L36 52H20Z" fill="#cd1c18" />
           </svg>
           <span
-            aria-label="Fluxmart"
+            aria-label="Wensity"
             role="img"
-            className="flex h-[28px] w-[116px] items-center overflow-hidden bg-gradient-to-br from-[#ffb09f] via-[#cd1c18] to-[#7a0f10] bg-clip-text text-[24px] font-semibold leading-none tracking-tight text-transparent"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
-          >
-            fluxmart
-          </span>
+            className="h-[28px] w-[116px] bg-gradient-to-br from-[#ffb09f] via-[#cd1c18] to-[#7a0f10] [mask-image:url('https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/images/wensity-wordmark.svg')] [mask-position:left_center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url('https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/images/wensity-wordmark.svg')] [-webkit-mask-position:left_center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+          />
         </div>
         {/* middle headline */}
         <div className="mb-auto mt-8">
@@ -216,9 +214,9 @@ function PromoCard() {
             className="text-3xl font-medium leading-[1.15] tracking-tight text-neutral-950 dark:text-white md:text-4xl"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
-            Storefronts, checkouts{" "}
+            Components, blocks{" "}
             <span className="text-colorfull animate-gradient-x font-nyght italic">
-              &amp; conversions.
+              &amp; templates.
             </span>
           </p>
         </div>
@@ -228,7 +226,7 @@ function PromoCard() {
             className="truncate font-mono text-xs text-neutral-500 dark:text-white/30"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
-            fluxmart.store
+            ui.wensity.com
           </span>
           <span className="flex items-center gap-1.5 text-sm font-medium text-neutral-950 dark:text-white">
             <span className="relative">
@@ -258,9 +256,9 @@ function PromoCard() {
 /* ------------------------- 3. guestbook card -------------------------- */
 
 const guestAvatars = [
-  { initials: "PR", color: "#7c3aed" },
-  { initials: "DA", color: "#0891b2" },
-  { initials: "KS", color: "#b45309" },
+  { src: asset("/images/testimonials/armaan.webp"), alt: "Armaan" },
+  { src: asset("/images/testimonials/gaurav.webp"), alt: "Gaurav" },
+  { src: asset("/images/testimonials/yuvika.webp"), alt: "Yuvika" },
 ];
 
 function GuestbookCard() {
@@ -295,13 +293,16 @@ function GuestbookCard() {
             <div className="flex items-center gap-4 hidden sm:flex">
               <div className="flex -space-x-3">
                 {guestAvatars.map((a) => (
-                  <span
-                    key={a.initials}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-white dark:border-black/50 text-[10px] font-bold text-white"
-                    style={{ backgroundColor: a.color }}
-                  >
-                    {a.initials}
-                  </span>
+                  <img
+                    key={a.alt}
+                    src={a.src}
+                    alt={a.alt}
+                    width={36}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-9 h-9 rounded-full border-2 border-white dark:border-black/50 object-cover"
+                  />
                 ))}
               </div>
               <span
@@ -313,7 +314,7 @@ function GuestbookCard() {
             </div>
             <div className="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-300 w-full sm:w-auto justify-end">
               <a
-                href="mailto:hello@arjunmehta.dev?subject=Guestbook"
+                href="mailto:mohideenadil@gmail.com?subject=Guestbook"
                 className="runeai-gemini-btn rounded-full font-bold px-5 py-2.5 z-10 w-full sm:w-auto"
               >
                 <span
@@ -523,16 +524,9 @@ function NowPlayingCard() {
 /* ------------------------------ section ------------------------------- */
 
 export function LiveTouch() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   return (
     <section className="relative w-full z-30 my-20 py-10" id="contact">
-      {mounted && (
-        <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
           <h2 className="relative z-2 text-4xl font-medium tracking-tight sm:text-5xl md:text-6xl text-balance text-center mb-4 md:mb-4 max-w-xl mx-auto">
             <p
               className="mb-3 text-xs font-outfit tracking-widest text-neutral-500 dark:text-white/70 uppercase md:text-sm"
@@ -564,7 +558,6 @@ export function LiveTouch() {
             </div>
           </div>
         </div>
-      )}
     </section>
   );
 }

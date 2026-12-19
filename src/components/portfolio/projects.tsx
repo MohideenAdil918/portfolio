@@ -2,17 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { showcase, type ShowcaseProject } from "@/lib/data";
-import { PhoneMock } from "./phone-mock";
-import { ScreenMock, screenAccent } from "./screen-mock";
 
 /* ------------------------------------------------------------------ */
-/*  Projects — "VENTURE SHOWCASE". Left sticky box (GSAP pin → CSS     */
-/*  sticky) with a scroll-progress rail whose gradient fill and        */
-/*  avatar bubble follow the page; right column of project cards       */
-/*  with scrub fade-ups, parallax frames and a "VISIT PROJECT"         */
-/*  circular-text badge chasing the cursor.                            */
+/*  Projects — "VENTURE SHOWCASE". Left sticky box with scroll         */
+/*  progress rail + avatar; right column of project cards with         */
+/*  real mobile + desktop screenshots, parallax frames and cursor      */
+/*  "VISIT PROJECT" circular-text badge.                               */
 /* ------------------------------------------------------------------ */
 
 const cardSpring = { stiffness: 260, damping: 15, mass: 1 };
@@ -20,7 +17,7 @@ const cardSpring = { stiffness: 260, damping: 15, mass: 1 };
 function StarIcon({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 24 24" className="size-4 lg:size-5 shrink-0" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" fill={color} />
+      <path d="M12 1C12 1 12 8 10 10C8 12 1 12 1 12C1 12 8 12 10 14C12 16 12 23 12 23C12 23 12 16 14 14C16 12 23 12 23 12C23 12 16 12 14 10C12 8 12 1 12 1Z" fill={color} />
     </svg>
   );
 }
@@ -98,6 +95,88 @@ function VisitBadge({
   );
 }
 
+/* ------------------------- mobile screenshot bezel ------------------------ */
+
+function MobileScreenshotCard({
+  imageSrc,
+  alt,
+  gradient,
+  delay = 0,
+}: {
+  imageSrc: string;
+  alt: string;
+  gradient: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg"
+      style={{ background: gradient, height: "190.41px" }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay }}
+    >
+      <div className="absolute inset-x-0 top-4 sm:top-5 flex justify-center">
+        <div className="relative w-[55%] max-w-[190px]" style={{ padding: "2px" }}>
+          <div
+            className="absolute inset-0 rounded-[18px] sm:rounded-[22px]"
+            style={{
+              background:
+                "linear-gradient(145deg, #5a5a5a 0%, #2a2a2a 20%, #1a1a1a 40%, #3a3a3a 60%, #4a4a4a 80%, #2a2a2a 100%)",
+              boxShadow:
+                "inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.4)",
+            }}
+          />
+          <div
+            className="absolute left-0 top-[10%] bottom-0 w-[2px] rounded-l-full"
+            style={{ background: "linear-gradient(180deg, #666 0%, #999 20%, #777 40%, #aaa 60%, #888 80%, #555 100%)" }}
+          />
+          <div
+            className="absolute right-0 top-[10%] bottom-0 w-[2px] rounded-r-full"
+            style={{ background: "linear-gradient(180deg, #555 0%, #888 20%, #666 40%, #999 60%, #777 80%, #666 100%)" }}
+          />
+          <div
+            className="absolute top-0 left-[15%] right-[15%] h-[2px] rounded-t-full"
+            style={{ background: "linear-gradient(90deg, #444 0%, #888 30%, #bbb 50%, #888 70%, #444 100%)" }}
+          />
+          <div
+            className="absolute top-[18%] -left-[1.5px] w-[3px] h-[8%] rounded-l-sm"
+            style={{ background: "linear-gradient(90deg, #777, #333)" }}
+          />
+          <div
+            className="absolute top-[30%] -left-[1.5px] w-[3px] h-[12%] rounded-l-sm"
+            style={{ background: "linear-gradient(90deg, #777, #333)" }}
+          />
+          <div
+            className="absolute top-[25%] -right-[1.5px] w-[3px] h-[15%] rounded-r-sm"
+            style={{ background: "linear-gradient(270deg, #777, #333)" }}
+          />
+          <div
+            className="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-2.5 sm:h-3 bg-black rounded-full z-20"
+            style={{ boxShadow: "inset 0 1px 2px rgba(0,0,0,0.8)" }}
+          />
+          <div
+            className="relative bg-white rounded-[14px] sm:rounded-[18px] overflow-hidden"
+            style={{ border: "1px solid rgba(0,0,0,0.8)" }}
+          >
+            <img
+              src={imageSrc}
+              alt={alt}
+              width={280}
+              height={580}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-cover object-top"
+              draggable={false}
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none" />
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 /* ------------------------- project card ----------------------------------- */
 
 function ProjectCard({
@@ -136,7 +215,6 @@ function ProjectCard({
     if (enter) setHovered(true);
   };
 
-  /* scrub fade-up (GSAP fromTo with scrub 0.5 → framer useScroll) */
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.5"],
@@ -145,7 +223,6 @@ function ProjectCard({
   const fy = useTransform(scrollYProgress, [0, 1], [50, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
 
-  /* frame parallax y: -20 */
   const frameRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: fp } = useScroll({
     target: frameRef,
@@ -161,8 +238,6 @@ function ProjectCard({
     }
   }, [isMobile, opacity, fy, scale]);
 
-  const accent = screenAccent[project.id] ?? "#3b82f6";
-
   return (
     <>
       {!isMobile && <VisitBadge x={x} y={y} isVisible={hovered} />}
@@ -177,10 +252,11 @@ function ProjectCard({
         <div className="flex flex-col w-full lg:max-w-[865px]">
           <a
             href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
             draggable={false}
             className="project-frame group relative block w-full lg:max-w-[865px] lg:h-auto lg:min-h-[350px]"
             style={{ background: "transparent" }}
-            onClick={(e) => project.url === "#" && e.preventDefault()}
           >
             <div
               ref={boundsRef}
@@ -196,14 +272,24 @@ function ProjectCard({
                 {/* desktop layout: phones + laptop */}
                 <div className="hidden sm:grid sm:grid-cols-[minmax(160px,28%)_minmax(0,1fr)] lg:grid-cols-[minmax(200px,262px)_minmax(400px,1fr)] gap-3 sm:gap-4 lg:gap-5 h-full justify-center w-full">
                   <div className="flex flex-col gap-4 lg:gap-[30px]">
-                    <PhoneMock screen={project.screen} accent={accent} className="h-[190.41px]" />
-                    <PhoneMock screen={project.screen} accent={accent} className="h-[190.41px]" />
+                    <MobileScreenshotCard
+                      imageSrc={project.mobile1}
+                      alt={`${project.name} Mobile View 1`}
+                      gradient={project.gradient}
+                      delay={0}
+                    />
+                    <MobileScreenshotCard
+                      imageSrc={project.mobile2}
+                      alt={`${project.name} Mobile View 2`}
+                      gradient={project.gradient}
+                      delay={0.15}
+                    />
                   </div>
-                  <LaptopMock project={project} accent={accent} hovered={hovered} />
+                  <LaptopMock project={project} hovered={hovered} />
                 </div>
                 {/* mobile layout */}
                 <div className="sm:hidden aspect-[16/10]">
-                  <LaptopMock project={project} accent={accent} hovered={hovered} />
+                  <LaptopMock project={project} hovered={hovered} />
                 </div>
               </motion.div>
             </div>
@@ -215,16 +301,21 @@ function ProjectCard({
   );
 }
 
-/* gradient laptop/monitor frame with live screen mock */
+/* gradient laptop/monitor frame with real screenshot */
 function LaptopMock({
   project,
-  accent,
   hovered,
 }: {
   project: ShowcaseProject;
-  accent: string;
   hovered: boolean;
 }) {
+  const fitClass =
+    project.imageFit === "contain"
+      ? "object-contain"
+      : project.imageFit === "fill"
+        ? "object-fill"
+        : "object-cover";
+
   return (
     <motion.div
       className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg h-full"
@@ -250,7 +341,16 @@ function LaptopMock({
                     transition: "transform 0.6s cubic-bezier(0.22,1,0.36,1)",
                   }}
                 >
-                  <ScreenMock type={project.screen} accent={accent} />
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full ${fitClass} object-top`}
+                    draggable={false}
+                  />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent pointer-events-none mix-blend-overlay z-10 opacity-50" />
               </div>
@@ -263,16 +363,17 @@ function LaptopMock({
   );
 }
 
-/* mobile-only info card under each card (lg:hidden in the original) */
+/* mobile-only info card under each card */
 function CardHeader({ project }: { project: ShowcaseProject }) {
   const colorMap: Record<string, { bg: string; star: string }> = {
-    blue: { bg: "bg-blue-600", star: "fill-blue-600 text-blue-400 bg-blue-600/20" },
-    purple: { bg: "bg-purple-600", star: "fill-purple-600 text-purple-400 bg-purple-600/20" },
-    green: { bg: "bg-green-600", star: "fill-green-600 text-green-400 bg-green-600/20" },
-    red: { bg: "bg-red-600", star: "fill-red-600 text-red-400 bg-red-600/20" },
-    neutral: { bg: "bg-neutral-500", star: "fill-neutral-400 text-neutral-300 bg-neutral-600/20" },
+    blue: { bg: "bg-blue-600", star: "#2563eb" },
+    purple: { bg: "bg-purple-600", star: "#a855f7" },
+    green: { bg: "bg-green-600", star: "#16a34a" },
+    red: { bg: "bg-red-600", star: "#e11d48" },
+    orange: { bg: "bg-orange-600", star: "#ea580c" },
+    neutral: { bg: "bg-neutral-500", star: "#71717a" },
   };
-  const t = colorMap[project.color] ?? colorMap.blue;
+  const t = colorMap[project.color] ?? colorMap.red;
   return (
     <div className="mobile-project-info mt-4 sm:mt-5 p-4 sm:p-5 bg-neutral-100 dark:bg-white/5 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 lg:hidden">
       <div className="flex items-center mb-2 sm:mb-3">
@@ -290,20 +391,11 @@ function CardHeader({ project }: { project: ShowcaseProject }) {
             key={i}
             className="flex items-start mb-1.5 sm:mb-2 text-neutral-600 dark:text-gray-300 text-xs sm:text-sm font-outfit"
           >
-            <StarIcon color={t.bg.includes("blue") ? "#2563eb" : t.bg.includes("purple") ? "#a855f7" : t.bg.includes("green") ? "#16a34a" : t.bg.includes("red") ? "#e11d48" : "#71717a"} />
+            <StarIcon color={t.star} />
             <span className="ml-1.5 sm:ml-2 mt-0.5">{f}</span>
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-        {project.tech.slice(0, 6).map((tech) => (
-          <div key={tech.name} className="tech-pill">
-            { }
-            <img src={`/icons/${tech.icon}.svg`} alt={tech.name} width={16} height={16} className="w-4 h-4 object-contain" />
-            <span className="text-sm">{tech.name}</span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
@@ -316,6 +408,7 @@ function DetailsPanel({ details, isActive }: { details: ShowcaseProject; isActiv
     purple: "#a855f7",
     green: "#16a34a",
     red: "#e11d48",
+    orange: "#ea580c",
     neutral: "#71717a",
   };
   const bg: Record<string, string> = {
@@ -323,6 +416,7 @@ function DetailsPanel({ details, isActive }: { details: ShowcaseProject; isActiv
     purple: "bg-purple-600",
     green: "bg-green-600",
     red: "bg-red-600",
+    orange: "bg-orange-600",
     neutral: "bg-neutral-500",
   };
   const c = details.color;
@@ -339,7 +433,7 @@ function DetailsPanel({ details, isActive }: { details: ShowcaseProject; isActiv
           className="flex w-full h-auto lg:h-[400px] relative"
           style={{ paddingRight: "20px" }}
         >
-          <div aria-hidden="true" className={`my-4 mr-4 rounded-full flex-shrink-0 ${bg[c]}`} style={{ width: 24, height: 4 }} />
+          <div aria-hidden="true" className={`my-4 mr-4 rounded-full flex-shrink-0 ${bg[c] ?? bg.red}`} style={{ width: 24, height: 4 }} />
           <div className="flex flex-col items-start w-full">
             <h3 className="text-2xl lg:text-3xl font-bold text-neutral-900 dark:text-white font-outfit leading-tight">
               {details.name}
@@ -354,28 +448,13 @@ function DetailsPanel({ details, isActive }: { details: ShowcaseProject; isActiv
                   className="flex items-start text-sm font-outfit"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...cardSpring, delay: i * 0.1 }}
+                  transition={{ ...cardSpring, delay: i * 0.04 }}
                 >
-                  <StarIcon color={starColor[c]} />
+                  <StarIcon color={starColor[c] ?? starColor.red} />
                   <span className="ml-2 leading-tight">{f}</span>
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-6 lg:mt-8 flex flex-wrap gap-2 lg:gap-3 text-xs lg:text-sm">
-              {details.tech.map((t, i) => (
-                <motion.div
-                  key={t.name}
-                  initial={i >= 2 ? { opacity: 0, scale: 0.5 } : false}
-                  animate={i >= 2 ? { opacity: 1, scale: 1 } : false}
-                  transition={i >= 2 ? { type: "spring", stiffness: 300, damping: 20, delay: 0.2 + (i - 2) * 0.1 } : undefined}
-                  className="tech-pill"
-                >
-                  { }
-                  <img src={`/icons/${t.icon}.svg`} alt={t.name} width={16} height={16} className="w-4 h-4 object-contain" />
-                  <span className="text-sm">{t.name}</span>
-                </motion.div>
-              ))}
-            </div>
           </div>
         </motion.div>
       ) : null}
@@ -413,23 +492,13 @@ function SectionHeading() {
 export function Projects() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
 
   const setCardRef = (el: HTMLDivElement | null, i: number) => {
     cardRefs.current[i] = el;
   };
 
-  /* the sticky details panel follows whichever card crosses the
-     upper-middle of the viewport — same behaviour as the original
-     ScrollTrigger onEnter/onEnterBack sync */
   useEffect(() => {
-    if (!mounted) return;
     const els = cardRefs.current.filter(Boolean) as HTMLDivElement[];
     if (els.length === 0) return;
     const io = new IntersectionObserver(
@@ -445,17 +514,15 @@ export function Projects() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [mounted]);
+  }, []);
 
-  /* scroll progress over the whole card column */
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 0.18", "end 0.95"],
   });
-  const pct = useSpring(scrollYProgress, { damping: 30, stiffness: 100, mass: 0.5 });
-  const scaleY = useTransform(pct, [0, 1], [0, 1]);
-  const top = useTransform(pct, (v) => `${v * 100}%`);
-  const fillOpacity = useTransform(pct, (v) => (v > 0 ? 1 : 0));
+  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const thumbY = useTransform(scrollYProgress, [0, 1], [0, 560]);
+  const fillOpacity = useTransform(scrollYProgress, (v) => (v > 0 ? 1 : 0));
 
   return (
     <section
@@ -463,18 +530,17 @@ export function Projects() {
       className="w-full min-h-screen flex flex-col justify-start items-center z-20 font-outfit px-4 sm:px-6 lg:px-4 py-12 sm:py-16 lg:pt-16 pb-24 sm:pb-32 lg:pb-[200px]"
       style={{ margin: 0, border: 0, position: "relative" }}
     >
-      {mounted && <SectionHeading />}
+      <SectionHeading />
       <div className="mx-auto flex w-full max-w-[1400px] flex-col lg:max-w-[1400px]">
         <div className="flex w-full flex-col lg:flex-row relative" style={{ gap: "clamp(2rem, 5vw, 4rem)", position: "relative" }}>
-          {/* sticky box (CSS sticky replaces the GSAP pin) */}
           <div id="left-box-container" ref={containerRef} className="hidden lg:block lg:w-[40%] xl:w-[35%] lg:min-w-[340px] relative">
             <div
               id="sticky-box"
               className="z-50 w-full relative flex lg:sticky lg:top-[160px]"
-              style={{ height: "auto", minHeight: "400px" }}
+              style={{ height: "auto", minHeight: "560px" }}
             >
               {/* progress rail */}
-              <div className="absolute -right-6 top-0 h-full w-8 z-10">
+              <div className="absolute -right-6 top-0 h-[560px] w-8 z-10">
                 <div className="relative h-full w-full">
                   <div className="absolute top-0 bottom-0 left-1/2 w-1.5 -translate-x-1/2 rounded-full bg-neutral-200 dark:bg-neutral-800 shadow-[inset_0_2px_1.5px_rgba(165,174,184,0.62)]">
                     <motion.div
@@ -482,15 +548,13 @@ export function Projects() {
                       style={{ scaleY, opacity: fillOpacity }}
                     />
                   </div>
-                  <motion.div className="absolute -right-0.5 z-10 flex" style={{ top, height: "36px", y: "-50%" }}>
+                  <motion.div className="absolute top-0 -right-0.5 z-10 flex" style={{ y: thumbY, height: "36px", marginTop: "-18px" }}>
                     <motion.div
-                      className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-white dark:border-neutral-900 bg-white dark:bg-neutral-900 shadow-md"
+                      className="relative flex items-center justify-center h-9 w-9 overflow-hidden rounded-full border-2 border-white dark:border-neutral-900 bg-white dark:bg-neutral-900 shadow-md"
                       whileHover={{ scale: 1.15 }}
                       transition={{ type: "spring", stiffness: 400, damping: 17 }}
                     >
-                      <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 text-white font-clash font-bold text-xs">
-                        AM
-                      </span>
+                      <Sparkles className="h-4 w-4 text-orange-500" aria-hidden="true" />
                     </motion.div>
                   </motion.div>
                 </div>
@@ -516,7 +580,7 @@ export function Projects() {
         <div className="w-full flex justify-center items-center py-6 pb-16 sm:py-8 sm:pb-20 lg:py-20 lg:pb-20">
           <a
             className="group flex w-fit items-center justify-center gap-2 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors duration-300 font-outfit"
-            href="https://github.com/arjunmehta"
+            href="https://github.com/ksparth12"
             target="_blank"
             rel="noopener noreferrer"
           >

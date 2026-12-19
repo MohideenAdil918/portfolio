@@ -1,6 +1,7 @@
 "use client";
 
 import { qualities } from "@/lib/data";
+import { asset } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
 /*  RibbonMarquee — two crossed red bands; the front one runs the      */
@@ -23,7 +24,7 @@ function MarqueeRow() {
             width={28}
             height={28}
             decoding="async"
-            src="/star.svg"
+            src={asset("/star.svg")}
             className="w-5 lg:w-7"
             style={{ color: "transparent" }}
           />

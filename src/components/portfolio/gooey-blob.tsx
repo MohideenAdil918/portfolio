@@ -81,6 +81,11 @@ export function GooeyBlob({
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const bgRef = useRef(backgroundColor);
+
+  useEffect(() => {
+    bgRef.current = backgroundColor;
+  }, [backgroundColor]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -133,6 +138,7 @@ export function GooeyBlob({
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
     let raf = 0;
+    let inView = false;
     let hover = 0;
     let hoverTarget = 0;
     const onEnter = () => (hoverTarget = 1);
@@ -153,8 +159,12 @@ export function GooeyBlob({
 
     const t0 = performance.now();
     const render = () => {
+      if (!inView || document.visibilityState !== "visible") {
+        raf = 0;
+        return;
+      }
       hover += (hoverTarget - hover) * 0.06;
-      const [r, g, b] = hexToRgb(backgroundColor);
+      const [r, g, b] = hexToRgb(bgRef.current);
       gl.uniform1f(uTime, (performance.now() - t0) / 1000);
       gl.uniform2f(uRes, canvas!.width, canvas!.height);
       gl.uniform1f(uHover, hover);
@@ -163,16 +173,34 @@ export function GooeyBlob({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       raf = requestAnimationFrame(render);
     };
-    render();
+    const syncRun = () => {
+      if (inView && document.visibilityState === "visible") {
+        if (!raf) raf = requestAnimationFrame(render);
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        inView = e.isIntersecting;
+        syncRun();
+      },
+      { rootMargin: "150px" },
+    );
+    io.observe(host);
+    document.addEventListener("visibilitychange", syncRun);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncRun);
       ro.disconnect();
       host.removeEventListener("mouseenter", onEnter);
       host.removeEventListener("mouseleave", onLeave);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      gl.deleteProgram(prog);
     };
-  }, [backgroundColor]);
+  }, []);
 
   return (
     <div ref={hostRef} className={`w-full h-full ${className}`} aria-hidden="true">

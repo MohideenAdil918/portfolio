@@ -1,0 +1,19 @@
+# Exclude raw tool dumps, archived HTML captures, and static media/icon assets
+tool-results/
+download/
+scripts/research/
+docs/research/*.html
+public/icons/
+public/images/
+public/logos/
+public/og/
+public/*.svg
+# Mirrored Code and Chill demo builds, R2 upload sources and reanimate captures
+public/arden/
+public/strada/
+public/myrtel/
+public/lintel/
+public/gesso/
+public/fonts/
+r2-source/
+.reanimate/

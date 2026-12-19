@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav, navMore, profile } from "@/lib/data";
+import { asset } from "@/lib/utils";
 import { useThemeTransition } from "./theme-toggle";
 import {
   NavGuestbookIcon,
@@ -225,16 +226,28 @@ export function PillNav() {
               href="#top"
               className="relative flex items-center justify-center transition-all duration-300 hover:scale-105 group"
             >
-              <span className="size-8 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center font-clash font-bold text-sm shadow-md group-hover:shadow-lg transition-shadow">
-                {profile.firstName[0]}
-                {profile.name.split(" ")[1]?.[0]}
-              </span>
+              <img
+                src={asset("/logos/updated/PS-WhiteBg-Circle.webp")}
+                alt="Logo"
+                width={32}
+                height={32}
+                decoding="async"
+                className="object-contain dark:hidden"
+              />
+              <img
+                src={asset("/logos/updated/PS-transparent-darkmode.webp")}
+                alt="Logo"
+                width={32}
+                height={32}
+                decoding="async"
+                className="object-contain hidden dark:block"
+              />
             </Link>
             <div className="hidden lg:flex items-center gap-3 border-l border-white/10 pl-4 overflow-hidden">
               <div className="relative group/emerald">
                 <div className="absolute inset-0 bg-green-600/20 blur-lg rounded-full opacity-50 group-hover/emerald:opacity-100 transition-opacity duration-500" />
                 <img
-                  src="/icons/emerald.svg"
+                  src={asset("/icons/emerald.svg")}
                   alt="Emerald"
                   width={18}
                   height={18}
@@ -253,7 +266,7 @@ export function PillNav() {
           </div>
 
           {/* center: everything lives inside ONE dark pill bar */}
-          <motion.div className="flex-1 flex justify-center relative z-50">
+          <div className="flex-1 flex justify-center relative z-50">
             <div className="flex items-center gap-6 transition-none">
               <div
                 className={`relative isolate hidden md:flex items-center rounded-full overflow-visible ${DISC} ${DISC_BEFORE} z-[101]`}
@@ -378,7 +391,7 @@ export function PillNav() {
                 </ul>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* right: single ⌘ command-menu disc */}
           <div className="hidden md:flex items-center justify-end w-[200px]">
@@ -418,9 +431,9 @@ export function PillNav() {
       {/* ================= mobile: expanding glass pill ================= */}
       <div className="md:hidden fixed top-4 left-0 w-full flex justify-center z-[100] px-4">
         <motion.div
-          initial={{ opacity: 0, y: -20, scale: 0.95 }}
+          initial={{ opacity: 0, y: -12, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, ease: "circOut" }}
+          transition={{ duration: 0.28, ease: "circOut" }}
           className="w-full flex justify-center"
         >
           <motion.div
@@ -445,10 +458,22 @@ export function PillNav() {
                   className="relative z-30"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <span className="size-7 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black flex items-center justify-center font-clash font-bold text-xs">
-                    {profile.firstName[0]}
-                    {profile.name.split(" ")[1]?.[0]}
-                  </span>
+                  <img
+                    src={asset("/logos/updated/PS-WhiteBg-Circle.webp")}
+                    alt="Logo"
+                    width={28}
+                    height={28}
+                    decoding="async"
+                    className="object-contain dark:hidden"
+                  />
+                  <img
+                    src={asset("/logos/updated/PS-transparent-darkmode.webp")}
+                    alt="Logo"
+                    width={28}
+                    height={28}
+                    decoding="async"
+                    className="object-contain hidden dark:block"
+                  />
                 </Link>
                 <NavHeaderDivider />
                 <span className="font-outfit text-neutral-800 dark:text-white/90 text-xs font-medium tracking-wide flex-1">
