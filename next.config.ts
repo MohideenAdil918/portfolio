@@ -9,6 +9,7 @@ const DEMO_ASSET_DIRS: Record<string, string[]> = {
   arden: ["assets", "photos", "video"],
   strada: ["assets", "photos", "textures"],
   myrtel: ["assets", "fonts", "photos"],
+  gesso: ["assets", "photos", "video"],
 };
 
 const nextConfig: NextConfig = {
