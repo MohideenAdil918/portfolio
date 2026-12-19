@@ -342,15 +342,15 @@
     "semantic_hash": ""
   },
   "src/components/portfolio/pill-nav.tsx": {
-    "mtime": 1797671835.347156,
-    "seen": 1797671915.976408,
-    "ast_hash": "57e9d7c64420b28fbe23ba26f8da5648",
+    "mtime": 1797673990.9235744,
+    "seen": 1797674036.4588315,
+    "ast_hash": "7752f04fb3c5e4ee751d619960006555",
     "semantic_hash": ""
   },
   "src/components/portfolio/projects.tsx": {
-    "mtime": 1797671835.371139,
-    "seen": 1797671915.9764102,
-    "ast_hash": "c2d2313e5beafb3e6e5233353b9d9183",
+    "mtime": 1797673990.9290364,
+    "seen": 1797674036.4588332,
+    "ast_hash": "d3ae9faa49174209a563f35d79886d1a",
     "semantic_hash": ""
   },
   "src/components/portfolio/resend-cube.tsx": {
@@ -684,9 +684,9 @@
     "semantic_hash": "9ba64fc4134b167b51e5e1070a510a00"
   },
   "src/lib/data.ts": {
-    "mtime": 1797671835.287199,
-    "seen": 1797671915.9765267,
-    "ast_hash": "6182d3cab32af208da31612fff29a3c0",
+    "mtime": 1797673990.9234347,
+    "seen": 1797674036.4589303,
+    "ast_hash": "0cbbae056ab2cfa1bbcf970be4a6e9f5",
     "semantic_hash": ""
   },
   "src/lib/db.ts": {
@@ -780,9 +780,9 @@
     "semantic_hash": "f9dff89adf98833e676de2205921996a"
   },
   "src/components/portfolio/designs-gallery.tsx": {
-    "mtime": 1797671835.3890612,
-    "seen": 1797671915.9763877,
-    "ast_hash": "aeaa83b09bdb4ed08e55371fe3b9b131",
+    "mtime": 1797683069.8126347,
+    "seen": 1797683880.4007258,
+    "ast_hash": "bfc91f2818dd6159cbace1bb995d1293",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -813,6 +813,18 @@
     "mtime": 1797671835.2861998,
     "seen": 1797671915.976531,
     "ast_hash": "e47938bc15eac36fb9fa069c8d4939cc",
+    "semantic_hash": ""
+  },
+  "src/app/designs/page.tsx": {
+    "mtime": 1797673995.105614,
+    "seen": 1797674036.4588015,
+    "ast_hash": "19aab3b1b10d4e262402bf4aea4a8d06",
+    "semantic_hash": ""
+  },
+  "src/components/portfolio/show-all-link.tsx": {
+    "mtime": 1797673990.9051266,
+    "seen": 1797674036.4588401,
+    "ast_hash": "5d8419211efc89085c9194caf516bde7",
     "semantic_hash": ""
   }
 }
