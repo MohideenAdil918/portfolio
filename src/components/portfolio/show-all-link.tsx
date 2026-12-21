@@ -4,17 +4,17 @@ import { ArrowRight } from "lucide-react";
 export function ShowAllLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
-      className="group flex w-fit items-center justify-center gap-2 text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors duration-300 font-outfit"
+      className="group flex h-12 md:h-14 w-fit items-center justify-center gap-3 rounded-full bg-neutral-900 px-6 md:px-7 font-outfit text-base md:text-lg font-medium text-white shadow-lg shadow-black/15 dark:bg-white dark:text-black dark:shadow-white/10 motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.03] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-black"
       href={href}
     >
       {children}
-      <div className="size-6 overflow-hidden rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 transition-colors duration-500 group-hover:bg-black/10 dark:group-hover:bg-white/10">
-        <div className="flex w-12 -translate-x-1/2 transition-transform duration-500 ease-in-out group-hover:translate-x-0">
-          <span className="flex size-6">
-            <ArrowRight className="m-auto size-3.5" />
+      <div dir="ltr" className="size-8 md:size-9 shrink-0 overflow-hidden rounded-full bg-white text-neutral-900 dark:bg-neutral-900 dark:text-white">
+        <div className="flex w-16 md:w-[4.5rem] -translate-x-1/2 motion-safe:transition-transform duration-500 ease-in-out group-hover:translate-x-0">
+          <span className="flex size-8 md:size-9">
+            <ArrowRight className="m-auto size-4 md:size-5 rtl:-scale-x-100" />
           </span>
-          <span className="flex size-6">
-            <ArrowRight className="m-auto size-3.5" />
+          <span className="flex size-8 md:size-9">
+            <ArrowRight className="m-auto size-4 md:size-5 rtl:-scale-x-100" />
           </span>
         </div>
       </div>

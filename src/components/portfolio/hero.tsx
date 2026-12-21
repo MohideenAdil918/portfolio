@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { profile } from "@/lib/data";
+import { useContent, useUi } from "./lang-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Hero — giant name slides up fast (expo.out, 0.55s) with immediate  */
@@ -49,54 +49,9 @@ function StackIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-/* pill with a rotating conic-gradient border */
-function XFollowPill() {
-  return (
-    <a
-      href="https://ui.wensity.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit Wensity UI"
-      className="x-pill group relative inline-flex rounded-full p-px overflow-hidden animate-fade-up no-underline"
-    >
-      <span
-        aria-hidden="true"
-        className="absolute inset-[-200%] animate-spin-border"
-        style={{
-          background:
-            "conic-gradient(from 0deg, transparent 0%, transparent 30%, #ff8000 42%, #ff00cc 55%, #0044ff 65%, transparent 70%, transparent 100%)",
-        }}
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-px rounded-full bg-white dark:bg-neutral-950"
-      />
-      <span className="relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-neutral-600 dark:text-white/60 transition-colors duration-200 group-hover:text-neutral-900 dark:group-hover:text-white">
-        <span>Visit Wensity UI</span>
-        <svg
-          viewBox="0 0 64 64"
-          aria-hidden="true"
-          className="h-3.5 w-3.5 flex-shrink-0 text-neutral-900 dark:text-white"
-        >
-          <path d="M12 44L28 12H44L28 44H12Z" fill="currentColor" />
-          <path d="M20 52L36 20H52L36 52H20Z" fill="#cd1c18" />
-        </svg>
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          className="h-3 w-3 fill-current opacity-40 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0.5"
-        >
-          <path
-            fillRule="evenodd"
-            d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06z"
-          />
-        </svg>
-      </span>
-    </a>
-  );
-}
-
 export function Hero() {
+  const { profile } = useContent();
+  const t = useUi();
   const sectionRef = useRef<HTMLElement>(null);
 
   /* letter-spacing tracks the mouse X: -0.05em → ±0.1em offset */
@@ -131,7 +86,6 @@ export function Hero() {
       <div className="w-full" />
 
       <div className="absolute top-32 md:top-28 left-1/2 -translate-x-1/2 z-20">
-        <XFollowPill />
       </div>
 
       {/* name + tagline */}
@@ -196,7 +150,7 @@ export function Hero() {
             className="text-xs md:text-sm tracking-wider uppercase text-center font-clash"
           >
             <span className="text-neutral-900 dark:text-white font-medium">
-              BASED IN {profile.location},
+              {t.basedIn(profile.location)}
             </span>
             <br />
             <span className="text-neutral-500 dark:text-white/50">{profile.locationCountry}</span>
@@ -205,7 +159,7 @@ export function Hero() {
         <div className="flex flex-col items-center gap-3 pointer-events-auto">
           <StackIcon size={20} />
           <div className="text-xs md:text-sm tracking-wider uppercase text-center font-clash">
-            <span className="text-neutral-900 dark:text-white font-medium">Full Stack Dev,</span>
+            <span className="text-neutral-900 dark:text-white font-medium">{profile.role}</span>
             <br />
             <span className="text-neutral-500 dark:text-white/50">{profile.roleSuffix}</span>
           </div>

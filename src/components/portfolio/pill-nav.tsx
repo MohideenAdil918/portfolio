@@ -12,9 +12,10 @@ import {
   User,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { nav, navMore, profile } from "@/lib/data";
 import { asset } from "@/lib/asset";
 import { useThemeTransition } from "./theme-toggle";
+import { useContent, useUi } from "./lang-provider";
+import { LangToggle } from "./lang-toggle";
 import {
   NavGuestbookIcon,
   NavHeaderDivider,
@@ -23,6 +24,19 @@ import {
   NavThemeIcon,
   NavUsesIcon,
 } from "./nav-icons";
+
+function Monogram({ size }: { size: number }) {
+  return (
+    <span
+      role="img"
+      aria-label="Mohideen Adil"
+      style={{ width: size, height: size, fontSize: size * 0.38 }}
+      className="flex items-center justify-center rounded-full bg-black text-white dark:bg-white dark:text-black font-outfit font-bold tracking-tight select-none"
+    >
+      MA
+    </span>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /*  PillNav — 1:1 rebuild of the parthh.in root-layout header.         */
@@ -62,6 +76,8 @@ export function PillNav() {
   const [active, setActive] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleTheme = useThemeTransition();
+  const { nav, navMore, profile } = useContent();
+  const t = useUi();
 
   /* measure + build one PAUSED gsap timeline per pill — verbatim port of
      the original: radius = (w²/4 + h²) / 2h, size = ⌈2r⌉+2,
@@ -142,7 +158,7 @@ export function PillNav() {
      click-driven state: the clicked pill lights and stays lit, initial =
      Home. Scrolling never changes the pill. */
 
-  const items = [...nav, { label: "More ", href: "#more" }];
+  const items = [...nav, { label: t.more, href: "#more" }];
 
   /* hover in/out — scrub the paused timeline with expo.out from wherever
      it currently is. Timings calibrated against the LIVE parthh.in build
@@ -226,29 +242,14 @@ export function PillNav() {
               href="#top"
               className="relative flex items-center justify-center transition-all duration-300 hover:scale-105 group"
             >
-              <img
-                src={asset("/logos/updated/PS-WhiteBg-Circle.webp")}
-                alt="Logo"
-                width={32}
-                height={32}
-                decoding="async"
-                className="object-contain dark:hidden"
-              />
-              <img
-                src={asset("/logos/updated/PS-transparent-darkmode.webp")}
-                alt="Logo"
-                width={32}
-                height={32}
-                decoding="async"
-                className="object-contain hidden dark:block"
-              />
+              <Monogram size={32} />
             </Link>
-            <div className="hidden lg:flex items-center gap-3 border-l border-white/10 pl-4 overflow-hidden">
+            <div className="hidden lg:flex items-center gap-3 border-s border-white/10 ps-4 overflow-hidden">
               <div className="relative group/emerald">
                 <div className="absolute inset-0 bg-green-600/20 blur-lg rounded-full opacity-50 group-hover/emerald:opacity-100 transition-opacity duration-500" />
                 <img
                   src={asset("/icons/emerald.svg")}
-                  alt="Emerald"
+                  alt={t.emerald}
                   width={18}
                   height={18}
                   className="relative z-10 w-4.5 h-4.5 drop-shadow-[0_0_8px_rgba(22,163,74,0.5)]"
@@ -317,13 +318,13 @@ export function PillNav() {
                           <div className="absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 w-[530px] bg-white/95 dark:bg-[#0a0a0a]/90 backdrop-blur-xl border border-neutral-200 dark:border-white/10 rounded-3xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 shadow-2xl overflow-hidden flex flex-row gap-2 z-[50]">
                             {/* Labs card */}
                             <Link
-                              href="#work"
+                              href="#designs"
                               className="w-[260px] shrink-0 relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/[0.14] dark:border-t-white/[0.25] hover:border-black/20 dark:hover:border-white/30 bg-neutral-200 dark:bg-[#0a0a0a] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_1px_2px_rgba(0,0,0,0.4)] transition-all duration-500 ease-out group/labs flex flex-col justify-end p-5"
                             >
                               <NavLabsIcon className="absolute inset-0 m-auto w-44 h-44 group-hover/labs:scale-105 transition-transform duration-500 ease-out" />
-                              <div className="absolute top-5 left-5 z-10">
+                              <div className="absolute top-5 start-5 z-10">
                                 <h3 className="font-outfit text-xl font-bold text-neutral-900 dark:text-white">
-                                  Labs
+                                  {t.labs}
                                 </h3>
                               </div>
                             </Link>
@@ -366,7 +367,7 @@ export function PillNav() {
                     <button
                       type="button"
                       onClick={(e) => toggleTheme(e.currentTarget)}
-                      aria-label="Toggle theme"
+                      aria-label={t.toggleTheme}
                       className="group relative inline-flex items-center justify-center h-full overflow-hidden rounded-full bg-white/[0.035] border border-white/[0.09] px-3 py-1.5 text-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-1px_0_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-white/[0.07] hover:text-white dark:bg-white/[0.035] dark:border-white/[0.095] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.09),inset_0_-1px_0_rgba(0,0,0,0.62)] dark:hover:bg-white/[0.075] cursor-pointer"
                     >
                       <div className="flex items-center gap-1.5 min-w-[14px]">
@@ -375,13 +376,18 @@ export function PillNav() {
                     </button>
                   </li>
 
+                  {/* language toggle INSIDE the pill */}
+                  <li className="relative flex h-full ms-1.5">
+                    <LangToggle variant="pill" />
+                  </li>
+
                   {/* Book a Call INSIDE the pill */}
                   <li className="relative flex h-full">
                     <Link
-                      href="#contact"
-                      className="book-call-pill group relative isolate inline-flex items-center justify-center h-full overflow-hidden rounded-full border px-4 py-1.5 text-sm whitespace-nowrap transition-all duration-300 font-outfit cursor-pointer ml-2"
+                      href="#guestbook"
+                      className="book-call-pill group relative isolate inline-flex items-center justify-center h-full overflow-hidden rounded-full border px-4 py-1.5 text-sm whitespace-nowrap transition-all duration-300 font-outfit cursor-pointer ms-2"
                     >
-                      <span className="relative z-[2]">Book a Call</span>
+                      <span className="relative z-[2]">{t.bookCall}</span>
                       <div
                         aria-hidden="true"
                         className="book-call-glow absolute bottom-0 left-0 h-px w-full rounded-full"
@@ -398,7 +404,7 @@ export function PillNav() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("open-command-menu"))}
-              aria-label="Open Command Menu"
+              aria-label={t.openCommandMenu}
               className={`group relative isolate flex items-center justify-center w-11 h-11 rounded-full ${DISC} ${DISC_BEFORE} transition-all duration-300 hover:border-white/[0.18] hover:bg-[#151515] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.78),0_12px_30px_rgba(0,0,0,0.4)] cursor-pointer`}
             >
               <span className="relative z-[2] text-white/70 transition-colors duration-300 group-hover:text-white">
@@ -451,29 +457,14 @@ export function PillNav() {
                 onClick={() => setMobileOpen((o) => !o)}
                 role="button"
                 aria-expanded={mobileOpen}
-                aria-label="Toggle menu"
+                aria-label={t.toggleMenu}
               >
                 <Link
                   href="#top"
                   className="relative z-30"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <img
-                    src={asset("/logos/updated/PS-WhiteBg-Circle.webp")}
-                    alt="Logo"
-                    width={28}
-                    height={28}
-                    decoding="async"
-                    className="object-contain dark:hidden"
-                  />
-                  <img
-                    src={asset("/logos/updated/PS-transparent-darkmode.webp")}
-                    alt="Logo"
-                    width={28}
-                    height={28}
-                    decoding="async"
-                    className="object-contain hidden dark:block"
-                  />
+                  <Monogram size={28} />
                 </Link>
                 <NavHeaderDivider />
                 <span className="font-outfit text-neutral-800 dark:text-white/90 text-xs font-medium tracking-wide flex-1">
@@ -485,11 +476,12 @@ export function PillNav() {
                     e.stopPropagation();
                     toggleTheme(e.currentTarget);
                   }}
-                  aria-label="Toggle theme"
+                  aria-label={t.toggleTheme}
                   className="relative z-30 flex items-center justify-center w-8 h-8 rounded-full bg-neutral-200/50 dark:bg-white/10 hover:bg-neutral-300/50 dark:hover:bg-white/20 transition-all duration-300"
                 >
                   <NavThemeIcon size={16} className="text-neutral-600 dark:text-white" />
                 </button>
+                <LangToggle variant="mobile" />
               </div>
 
               {/* expanding menu */}
@@ -544,14 +536,14 @@ export function PillNav() {
                       );
                     })}
                     <Link
-                      href="#contact"
+                      href="#guestbook"
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 rounded-xl bg-neutral-900 dark:bg-white/10 text-white dark:text-white hover:bg-neutral-800 dark:hover:bg-white/15 font-outfit transition-all"
                     >
                       <span className="opacity-70">
                         <Phone className="w-5 h-5" />
                       </span>
-                      <span className="text-sm font-medium">Book a Call</span>
+                      <span className="text-sm font-medium">{t.bookCall}</span>
                     </Link>
                     <button
                       type="button"
@@ -559,7 +551,7 @@ export function PillNav() {
                         setMobileOpen(false);
                         window.dispatchEvent(new CustomEvent("open-command-menu"));
                       }}
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5 font-outfit transition-all w-full text-left"
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/5 font-outfit transition-all w-full text-start"
                     >
                       <div className="w-5 h-5 flex items-center justify-center opacity-70">
                         <svg
@@ -575,7 +567,7 @@ export function PillNav() {
                           <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
                         </svg>
                       </div>
-                      <span className="text-sm">Command Menu</span>
+                      <span className="text-sm">{t.commandMenu}</span>
                     </button>
                   </motion.div>
                 )}

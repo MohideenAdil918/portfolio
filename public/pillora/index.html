@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Pillora — pharmacy back office — © 2026 Hasib (OVERSHOOT). All rights reserved. Licensed, not sold: see LICENSE.md. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pillora — pharmacy back office</title>
+  <meta name="description" content="Pillora is the back office of a neighbourhood pharmacy in soft mint and deep teal: sales results in pastel tiles, a revenue donut, striped daily capsules, recent sales, a product catalogue with stock and expiry, an order board you drag, a prescription queue, a working register, customers and rewards, supplier bills and refunds, and a report builder — light and dark, fully animated." />
+  <meta name="theme-color" content="#e5f2ee" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pillora — pharmacy back office" />
+  <meta property="og:description" content="A pharmacy dashboard: sales, stock, expiry, orders, prescriptions, a register, customers, payments and reports." />
+  <link rel="preload" href="/pillora/fonts/urbanist/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    /* Before first paint: the saved theme, appearance and sidebar, so a reload
+       never flashes the wrong colours or the wide sidebar. Mirrors
+       src/appearance.ts (same keys, no imports). Under ?record the page waits
+       for the rig and ignores everything saved. */
+    (function (d) {
+      d.classList.add('js');
+      var rec = /[?&]record\b/.test(location.search);
+      if (rec) d.classList.add('is-record');
+      var th = location.search.match(/[?&]theme=(dark|light)\b/);
+      var theme = 'light', p = null, rail = false;
+      try { if (!rec) { p = JSON.parse(localStorage.getItem('pillora:appearance') || 'null'); rail = localStorage.getItem('pillora:rail') === '1'; } } catch (e) {}
+      if (p && p.v === 1) {
+        theme = p.theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : (p.theme === 'dark' ? 'dark' : 'light');
+        if (p.vars && typeof p.vars === 'object') for (var k in p.vars) if (/^--[a-z0-9-]+$/.test(k) && typeof p.vars[k] === 'string') d.style.setProperty(k, p.vars[k]);
+        if (p.surface === 'glass') d.dataset.surface = 'glass';
+        if (p.density === 'compact') d.dataset.density = 'compact';
+        if (p.motion === 'calm') d.dataset.motion = 'calm';
+      }
+      if (rec && th) theme = th[1];
+      d.dataset.theme = theme;
+      var w = innerWidth;
+      if ((w > 760 && w < 1280) || (w >= 1280 && rail) || /[?&]rail\b/.test(location.search)) d.classList.add('is-rail');
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0b1514');
+    })(document.documentElement);
+  </script>
+  <script type="module" crossorigin src="https://cdn.mohideenadil.com/pillora/assets/index-quhi32G6.js"></script>
+  <link rel="stylesheet" crossorigin href="https://cdn.mohideenadil.com/pillora/assets/index-BFI4OdWC.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="root"></div>
+  <noscript><p style="padding:24px">Pillora needs JavaScript to run.</p></noscript>
+</body>
+</html>

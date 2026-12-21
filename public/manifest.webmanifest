@@ -8,7 +8,7 @@
   "theme_color": "#000000",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/og/og-image.png", "sizes": "1200x630", "type": "image/png" }
+    { "src": "https://cdn.mohideenadil.com/og/og-image.png", "sizes": "1200x630", "type": "image/png" }
   ],
   "categories": ["portfolio", "technology", "developer"],
   "lang": "en",

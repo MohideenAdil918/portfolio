@@ -7,72 +7,72 @@
 
 @font-face {
   font-family: "Outfit";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Clash Display";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/ClashDisplay-Variable.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/ClashDisplay-Variable.ttf") format("truetype");
   font-weight: 200 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/NyghtSerif-Regular.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/NyghtSerif-RegularItalic.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-RegularItalic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/NyghtSerif-MediumItalic.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-MediumItalic.ttf") format("truetype");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Fjalla One";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/FjallaOne-Regular.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/FjallaOne-Regular.ttf") format("truetype");
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Regular.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Medium.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Medium.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Bold.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/CabinetGrotesk-Extrabold.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Extrabold.woff2") format("woff2");
   font-weight: 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Autography";
-  src: url("https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/fonts/Autography.otf") format("opentype");
+  src: url("https://cdn.mohideenadil.com/fonts/Autography.otf") format("opentype");
   font-display: swap;
 }
 
@@ -89,7 +89,7 @@
 :root {
   --background: #fafafa;
   --foreground: #171717;
-  --app-cursor: url(https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/cursor-dark.svg) 6 5, auto;
+  --app-cursor: url(https://cdn.mohideenadil.com/cursor-dark.svg) 6 5, auto;
   --surface: #fff;
   --surface-muted: #f4f4f5;
   --border: rgba(10, 10, 10, 0.08);
@@ -122,7 +122,7 @@
   color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ededed;
-  --app-cursor: url(https://pub-7c5703d1313e4155a3eb9f4dacdbabc6.r2.dev/cursor.svg) 6 5, auto;
+  --app-cursor: url(https://cdn.mohideenadil.com/cursor.svg) 6 5, auto;
   --surface: #111113;
   --surface-muted: #18181b;
   --border: rgba(255, 255, 255, 0.08);
@@ -402,15 +402,6 @@ html.page-transition .liquid-glass-bend {
   }
 }
 
-@keyframes spin-border {
-  0% {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes gradient-x {
   0% {
     background-position: 0%;
@@ -442,10 +433,6 @@ html.page-transition .liquid-glass-bend {
 
 .animate-fade-up {
   animation: 0.8s ease-out 0.2s both fade-up;
-}
-
-.animate-spin-border {
-  animation: 4s linear infinite spin-border;
 }
 
 .animate-gradient-x {
@@ -494,62 +481,6 @@ html.page-transition .liquid-glass-bend {
   font-style: italic;
   font-weight: 500;
   animation: 6s infinite gradient-x;
-}
-
-/* ---- rainbow-border pill CTA (guestbook button, 1:1 from root.css) ---- */
-
-.runeai-gemini-btn {
-  cursor: pointer;
-  color: var(--foreground);
-  background-image: linear-gradient(#fff, #fff),
-    linear-gradient(#fff 50%, #12121399 80%, #12121300),
-    linear-gradient(90deg, #ff4500, #ff8c00, orange, #ffb347);
-  background-size: 200%;
-  background-origin: border-box;
-  background-clip: padding-box, border-box, border-box;
-  border: 1px solid #0000;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  transition: transform 0.25s, box-shadow 0.25s;
-  animation: 2s linear infinite runeai-rainbow;
-  display: inline-flex;
-  position: relative;
-}
-
-.runeai-gemini-btn:before {
-  content: "";
-  z-index: 0;
-  filter: blur(0.75rem);
-  background: linear-gradient(90deg, #ff4500, #ff8c00, orange, #ffb347) 0 0 / 200%;
-  width: 100%;
-  height: 20%;
-  animation: 2s linear infinite runeai-rainbow;
-  position: absolute;
-  bottom: -20%;
-  left: 50%;
-  transform: translate(-50%);
-}
-
-.runeai-gemini-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px #4285f438, 0 6px 14px #ea433529;
-}
-
-.dark .runeai-gemini-btn {
-  color: #fff;
-  background-image: linear-gradient(#0a0a0a, #0a0a0a),
-    linear-gradient(#0a0a0a 50%, #fff9 80%, #0000),
-    linear-gradient(90deg, #ff4500, #ff8c00, orange, #ffb347);
-}
-
-@keyframes runeai-rainbow {
-  0% {
-    background-position: 0%;
-  }
-  to {
-    background-position: 200%;
-  }
 }
 
 /* hero gsap pipeline states */
@@ -772,14 +703,58 @@ html.page-transition .liquid-glass-bend {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-spin-border,
   .animate-gradient-x,
   .animate-spin-slow,
   .animate-fade-up,
   .bg-gradient-animated,
-  .work-text,
-  .runeai-gemini-btn,
-  .runeai-gemini-btn:before {
+  .work-text {
     animation: none;
   }
+}
+
+/* ---------------------------- Arabic / RTL ---------------------------------- */
+/* Latin glyphs keep their original face; Arabic glyphs fall through to IBM Plex Sans Arabic. */
+html[lang="ar"] {
+  --font-outfit: "Outfit", var(--font-arabic), sans-serif;
+  --font-clash: "Clash Display", var(--font-arabic), sans-serif;
+  --font-fjalla: "Fjalla One", var(--font-arabic), sans-serif;
+  --font-cabinet: "Cabinet Grotesk", var(--font-arabic), sans-serif;
+}
+/* serif-italic accents have no Arabic glyphs: swap face, drop italic, keep the gradient colour */
+html[dir="rtl"] .font-nyght,
+html[dir="rtl"] .work-text {
+  font-family: var(--font-arabic), sans-serif;
+  font-style: normal;
+  transform: none;
+}
+/* tracking and skew make Arabic letters disconnect (the hero surname keeps its motion) */
+html[dir="rtl"] :not(.name-container *) {
+  letter-spacing: normal !important;
+}
+html[dir="rtl"] .font-nyght {
+  font-weight: 500;
+}
+html[dir="rtl"] .italic {
+  font-style: normal;
+}
+
+/* Emirates map section: pin entrance (after the land draws in) and the looping pulse. */
+.emap .emap-pin-in { opacity: 0; transform: scale(0); transform-origin: 0 0; }
+[data-in] .emap .emap-pin-in {
+  animation: emap-pin-scale 0.8s cubic-bezier(0.4, 1.7, 0.45, 1) both, emap-pin-fade 0.3s linear both;
+  animation-delay: calc(1.215s + var(--i) * 0.14s);
+}
+.emap .emap-pulse {
+  opacity: 0.22;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emap-pulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+@keyframes emap-pin-scale { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes emap-pin-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes emap-pulse { from { transform: scale(0.3); opacity: 0.5; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .emap .emap-pin-in { opacity: 1; transform: none; animation: none !important; }
+  .emap .emap-pulse { animation: none; }
 }

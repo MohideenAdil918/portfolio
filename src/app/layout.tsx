@@ -1,32 +1,46 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { profile } from "@/lib/data";
+import { profileAr } from "@/lib/data.ar";
 import { asset } from "@/lib/asset";
+import { getLang } from "@/lib/i18n";
+import { LangProvider } from "@/components/portfolio/lang-provider";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 
-export const metadata: Metadata = {
-  title: `${profile.name} - Developer, Freelancer & Founder; Problem Solver`,
-  description: profile.bio,
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false,
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const p = lang === "ar" ? profileAr : profile;
+  const title = `${profile.name} - ${p.titleRole}`;
+  return {
+  title,
+  description: p.bio,
   openGraph: {
-    title: `${profile.name} - Developer, Freelancer & Founder; Problem Solver`,
-    description: profile.bio,
+    title,
+    description: p.bio,
     siteName: profile.name,
-    locale: "en_US",
+    locale: lang === "ar" ? "ar_AE" : "en_US",
     type: "website",
     images: [
       {
         url: asset("/og/og-image.png"),
         width: 1200,
         height: 630,
-        alt: `${profile.name} - Developer, Freelancer & Founder; Problem Solver`,
+        alt: title,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@ksparth12",
-    creator: "@ksparth12",
-    title: `${profile.name} - Developer, Freelancer & Founder; Problem Solver`,
-    description: profile.bio,
+    title,
+    description: p.bio,
     images: [asset("/og/og-image.png")],
   },
   icons: {
@@ -34,18 +48,20 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   manifest: "/manifest.webmanifest",
-};
+  };
+}
 
-/* Sets the theme class before first paint: saved choice, dark by default. */
-const themeInit = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":true;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
+/* Sets the theme class before first paint: saved choice, light by default. */
+const themeInit = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark";if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lang = await getLang();
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`scroll-smooth ${arabic.variable}`} suppressHydrationWarning>
       <head>
         <link
           rel="preload"
@@ -64,7 +80,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body className="font-outfit antialiased bg-[var(--background)] text-[var(--foreground)]">
-        {children}
+        <LangProvider initial={lang}>{children}</LangProvider>
       </body>
     </html>
   );

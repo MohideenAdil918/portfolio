@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useUi } from "./lang-provider";
 
 /* Theme switch with the circular clip-path reveal from the trigger point,
    matching parthh.in's useThemeTransition (View Transitions API). */
@@ -46,11 +47,12 @@ export function useThemeTransition() {
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const toggle = useThemeTransition();
+  const t = useUi();
 
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
+      aria-label={t.toggleTheme}
       onClick={(e) => toggle(e.currentTarget)}
       className={`group relative flex size-8 items-center justify-center rounded-full border border-black/10 bg-black/5 text-neutral-800 transition-all duration-300 hover:border-black/25 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:border-white/25 dark:hover:text-white ${className}`}
     >

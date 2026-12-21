@@ -18,14 +18,15 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { nav, navMore, profile, socials } from "@/lib/data";
-import { showcase } from "@/lib/designs";
+import { useContent, useUi } from "./lang-provider";
 
 /**
  * Command menu (borrowed from parthh.in) — a ⌘K / Ctrl-K palette with
  * navigation, projects, and contact actions. Floating trigger bottom-right.
  */
 export function CommandMenu() {
+  const { nav, navMore, profile, showcase } = useContent();
+  const t = useUi();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -62,43 +63,43 @@ export function CommandMenu() {
 
   return (
     <>
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Search the site…" />
+      <CommandDialog open={open} onOpenChange={setOpen} title={t.commandTitle} description={t.commandDesc}>
+        <CommandInput placeholder={t.searchSite} />
         <CommandList className="nice-scroll">
-          <CommandEmpty>No results.</CommandEmpty>
+          <CommandEmpty>{t.noResults}</CommandEmpty>
 
-          <CommandGroup heading="Navigate">
+          <CommandGroup heading={t.navigate}>
             {[...nav, ...navMore].map((item) => (
               <CommandItem key={`${item.label}-${item.href}`} onSelect={() => go(item.href)}>
-                <Map aria-hidden="true" className="mr-2 h-4 w-4" />
+                <Map aria-hidden="true" className="me-2 h-4 w-4" />
                 {item.label}
-                <span className="ml-auto t-micro text-neutral-400">{item.href}</span>
+                <span className="ms-auto t-micro text-neutral-400">{item.href}</span>
               </CommandItem>
             ))}
           </CommandGroup>
           <CommandSeparator />
 
-          <CommandGroup heading="Projects">
+          <CommandGroup heading={t.projects}>
             {showcase.map((p) => (
-              <CommandItem key={p.name} onSelect={() => go("#work")}>
-                <FolderGit2 aria-hidden="true" className="mr-2 h-4 w-4" />
+              <CommandItem key={p.name} onSelect={() => go("#designs")}>
+                <FolderGit2 aria-hidden="true" className="me-2 h-4 w-4" />
                 {p.name}
-                <span className="ml-auto t-micro text-neutral-400">{p.id}</span>
+                <span className="ms-auto t-micro text-neutral-400">{p.id}</span>
               </CommandItem>
             ))}
           </CommandGroup>
           <CommandSeparator />
 
-          <CommandGroup heading="Contact">
+          <CommandGroup heading={t.contact}>
             <CommandItem
               onSelect={() => {
                 copyEmail();
                 setOpen(false);
               }}
             >
-              <Copy aria-hidden="true" className="mr-2 h-4 w-4" />
-              {copied ? "Copied!" : "Copy email"}
-              <span className="ml-auto t-micro text-neutral-400">{profile.email}</span>
+              <Copy aria-hidden="true" className="me-2 h-4 w-4" />
+              {copied ? t.copied : t.copyEmail}
+              <span className="ms-auto t-micro text-neutral-400">{profile.email}</span>
             </CommandItem>
             <CommandItem
               onSelect={() => {
@@ -106,25 +107,9 @@ export function CommandMenu() {
                 window.location.href = `mailto:${profile.email}`;
               }}
             >
-              <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
-              Send email
+              <Mail aria-hidden="true" className="me-2 h-4 w-4" />
+              {t.sendEmail}
             </CommandItem>
-            {socials.map((s) => (
-              <CommandItem
-                key={s.label}
-                onSelect={() => {
-                  setOpen(false);
-                  window.open(s.href, "_blank", "noopener,noreferrer");
-                }}
-              >
-                <User aria-hidden="true" className="mr-2 h-4 w-4" />
-                {s.label}
-                <ArrowDownRight
-                  aria-hidden="true"
-                  className="ml-auto h-3.5 w-3.5 text-neutral-400"
-                />
-              </CommandItem>
-            ))}
           </CommandGroup>
         </CommandList>
       </CommandDialog>

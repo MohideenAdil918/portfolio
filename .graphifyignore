@@ -8,12 +8,7 @@ public/images/
 public/logos/
 public/og/
 public/*.svg
-# Mirrored Code and Chill demo builds, R2 upload sources and reanimate captures
-public/arden/
-public/strada/
-public/myrtel/
-public/lintel/
-public/gesso/
-public/fonts/
+# Mirrored design demo builds, R2 upload sources and reanimate captures
+public/*/
 r2-source/
 .reanimate/

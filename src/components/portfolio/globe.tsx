@@ -26,6 +26,11 @@ const toPhi = (lat: number, lng: number): [number, number] => [
   (lat * Math.PI) / 180,
 ];
 
+const GLOW_DARK: [number, number, number] = [0.5, 0.5, 0.5];
+const GLOW_LIGHT: [number, number, number] = [0.96, 0.96, 0.96];
+const glowForTheme = () =>
+  document.documentElement.classList.contains("dark") ? GLOW_DARK : GLOW_LIGHT;
+
 const LABELS: Record<
   string,
   { name: string; Flag: (p: { className?: string }) => React.ReactElement }
@@ -98,6 +103,11 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
     let raf = 0;
     let isIntersecting = true;
     const theta = 0.3;
+    const glowRef = { current: glowForTheme() };
+    const mo = new MutationObserver(() => {
+      glowRef.current = glowForTheme();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     const ensureGlobe = () => {
       const w = el.offsetWidth;
@@ -115,7 +125,7 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
           mapBrightness: 6,
           baseColor: [0.1, 0.1, 0.1],
           markerColor: [1, 1, 1],
-          glowColor: [0.5, 0.5, 0.5],
+          glowColor: glowForTheme(),
           markers: Object.entries(LOCATION_COORDS).map(([id, location]) => ({
             location,
             size: 0.04,
@@ -137,6 +147,7 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
           phi,
           width: widthRef.current * 2,
           height: widthRef.current * 2,
+          glowColor: glowRef.current,
         });
         /* label tracking */
         for (const [id, coords] of Object.entries(LOCATION_COORDS)) {
@@ -181,6 +192,7 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
     return () => {
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
+      mo.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", syncRaf);
       globe?.destroy();

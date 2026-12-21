@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
-import { footerColumns, footerIntro, profile, socials } from "@/lib/data";
-import { asset } from "@/lib/asset";
+import { profile as profileEn } from "@/lib/data";
+import { useContent, useUi } from "./lang-provider";
+import { MessageCircle, Mail } from "lucide-react";
 
 const GooeyBlob = dynamic(
   () => import("./gooey-blob").then((m) => m.GooeyBlob),
@@ -13,17 +13,19 @@ const GooeyBlob = dynamic(
 );
 
 /* ------------------------------------------------------------------ */
-/*  Footer — giant "Let's create / something real." with hoverable     */
-/*  avatar, WebGL gooey blob circle, white card with SVG signature     */
+/*  Footer — giant "Let's create / something real." with WebGL gooey   */
+/*  blob, get-in-touch card, white card with SVG signature             */
 /*  that draws itself (strokeDashoffset 920 → 0 over 1.8s) plus the    */
 /*  five link columns and social row.                                  */
 /* ------------------------------------------------------------------ */
 
 function Signature() {
   const reduced = useReducedMotion() ?? false;
+  const t = useUi();
+  const { footerIntro, profile } = useContent();
 
   return (
-    <div className="relative -ml-2 w-fit max-w-full" aria-label={`${profile.name} signature`}>
+    <div className="relative -ms-2 w-fit max-w-full" aria-label={t.signature(profile.name)}>
       <motion.svg
         version="1.1"
         xmlns="http://www.w3.org/2000/svg"
@@ -60,29 +62,20 @@ function Signature() {
   );
 }
 
-function XIcon() {
-  return (
-    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
+const whatsapp = profileEn.phones[0];
 
 export function Footer() {
+  const { footerColumns, footerIntro, profile } = useContent();
+  const t = useUi();
   const footerRef = useRef<HTMLElement>(null);
   const [showBlob, setShowBlob] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const syncTheme = () => setIsDark(document.documentElement.classList.contains("dark"));
-    const syncSize = () => setIsDesktop(window.matchMedia("(min-width: 768px)").matches);
     syncTheme();
-    syncSize();
     const mo = new MutationObserver(syncTheme);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    const mq = window.matchMedia("(min-width: 768px)");
-    mq.addEventListener("change", syncSize);
     const el = footerRef.current;
     let io: IntersectionObserver | undefined;
     if (el) {
@@ -99,7 +92,6 @@ export function Footer() {
     }
     return () => {
       mo.disconnect();
-      mq.removeEventListener("change", syncSize);
       io?.disconnect();
     };
   }, []);
@@ -107,45 +99,58 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="w-full bg-neutral-100 dark:bg-black pt-10 md:pt-20 pb-6 md:pb-10 px-4 md:px-10 border-t border-black/5 dark:border-neutral-900 transition-colors duration-500"
+      className="w-full overflow-x-clip bg-neutral-100 dark:bg-black pt-10 md:pt-20 pb-6 md:pb-10 px-4 md:px-10 border-t border-black/5 dark:border-neutral-900 transition-colors duration-500"
       id="guestbook"
     >
-      {/* headline + blob */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-2 md:gap-10 mb-12 md:mb-32">
-        <div className="flex flex-row items-end justify-between w-full md:w-2/3 gap-2">
-          <div className="flex flex-col gap-4 md:gap-8 flex-1">
-            <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium text-neutral-900 dark:text-white tracking-tight leading-[0.9] font-clash">
-              <span className="inline-flex items-center gap-2 md:gap-4">
-                <motion.span
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                  className="inline-flex"
-                >
-                  <img
-                    src={asset("/images/my-image/Main-Avatar.webp")}
-                    alt="Avatar"
-                    width={80}
-                    height={80}
-                    loading="lazy"
-                    decoding="async"
-                    className="rounded-full cursor-pointer w-12 h-12 md:w-20 md:h-20 border-2 border-white dark:border-transparent shadow-lg dark:shadow-none object-cover"
-                  />
-                </motion.span>
-                {footerIntro.headingTop}
+      {/* headline + blob | get-in-touch card */}
+      <div className="flex flex-col min-[90rem]:flex-row justify-between items-start min-[90rem]:items-end gap-8 min-[90rem]:gap-10 mb-12 md:mb-32">
+        <div className="relative flex flex-row items-end justify-between w-full min-[90rem]:flex-1 gap-2">
+          <h2 className="relative z-10 isolate text-4xl sm:text-5xl md:text-7xl 2xl:text-8xl font-medium text-neutral-900 dark:text-white tracking-tight leading-[0.9] font-clash">
+            <span className="relative inline-block">
+              <span className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[2.4em] -translate-x-1/2 -translate-y-1/2 opacity-75" aria-hidden="true">
+                {showBlob && <GooeyBlob backgroundColor={isDark ? "#000000" : "#f5f5f5"} />}
               </span>
-              <br />
-              <span className="text-neutral-500">{footerIntro.headingBottom}</span>
-            </h2>
-          </div>
-          <div className="flex-shrink-0 md:hidden -mb-2">
-            <div className="relative w-[70px] h-[70px] rounded-full overflow-hidden">
-              {showBlob && !isDesktop && <GooeyBlob backgroundColor={isDark ? "#000000" : "#f5f5f5"} />}
-            </div>
-          </div>
+              {footerIntro.headingTop.split(" ")[0]}
+            </span>
+            {footerIntro.headingTop.slice(footerIntro.headingTop.split(" ")[0].length)}
+            <br />
+            <span className="text-neutral-500">{footerIntro.headingBottom}</span>
+          </h2>
         </div>
-        <div className="hidden md:flex w-auto justify-end pb-2">
-          <div className="relative w-[200px] h-[200px] rounded-full overflow-hidden">
-            {showBlob && isDesktop && <GooeyBlob backgroundColor={isDark ? "#000000" : "#f5f5f5"} />}
+
+        <div className="relative z-10 w-full min-[90rem]:w-[520px] flex-shrink-0 flex flex-col gap-5 rounded-3xl border border-black/5 dark:border-white/10 bg-white dark:bg-[#0A0A0A] p-8 md:p-12 shadow-sm dark:shadow-none transition-colors duration-500">
+          <span className="flex w-fit items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900/50 px-3 py-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 font-outfit">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+            </span>
+            {profile.availability}
+          </span>
+          <div className="flex flex-col gap-2">
+            <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-neutral-900 dark:text-white font-clash">
+              {t.getInTouch}
+            </h3>
+            <p className="text-sm md:text-lg leading-relaxed text-neutral-500 dark:text-neutral-400 font-fjalla">
+              {footerIntro.contactBlurb}
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row min-[90rem]:flex-col gap-3">
+            <a
+              href={`https://wa.me/${whatsapp.number.slice(1)}?text=${encodeURIComponent(footerIntro.whatsappMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sm:flex-1 min-[90rem]:flex-none inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green-600 px-6 text-base font-semibold text-white transition-colors hover:bg-green-500 font-outfit"
+            >
+              <MessageCircle className="size-4" />
+              {t.messageWhatsapp}
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="sm:flex-1 min-[90rem]:flex-none inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-black/15 dark:border-white/20 px-6 text-base font-semibold text-neutral-900 dark:text-white transition-colors hover:bg-black/5 dark:hover:bg-white/10 font-outfit"
+            >
+              <Mail className="size-4" />
+              {t.sendAnEmail}
+            </a>
           </div>
         </div>
       </div>
@@ -174,10 +179,10 @@ export function Footer() {
                     >
                       <span className="relative inline-block text-sm md:text-base text-neutral-600 dark:text-white tracking-wide font-fjalla">
                         {l.name}
-                        <span className="absolute left-0 bottom-0 w-full h-[1px] bg-black dark:bg-white origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
+                        <span className="absolute start-0 bottom-0 w-full h-[1px] bg-black dark:bg-white origin-left rtl:origin-right scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
                       </span>
                       <svg
-                        className="w-3 h-3 text-neutral-900 dark:text-white opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
+                        className="w-3 h-3 text-neutral-900 dark:text-white opacity-0 -translate-x-2 rtl:translate-x-2 rtl:-scale-x-100 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -192,104 +197,12 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800">
-          <a
-            href="https://www.dmca.com/Protection/Status.aspx?ID=76ded1bc-fdea-4259-ac3d-31817178320f&refurl=https://parthh.in/"
-            title="DMCA.com Protection Status"
-            className="dmca-badge inline-block opacity-70 hover:opacity-100 transition-opacity duration-300"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="https://images.dmca.com/Badges/dmca_protected_sml_120m.png?ID=76ded1bc-fdea-4259-ac3d-31817178320f"
-              alt="DMCA.com Protection Status"
-              width={120}
-              height={20}
-              loading="lazy"
-              decoding="async"
-              className="h-5 w-auto"
-            />
-          </a>
-          <p className="text-[10px] text-neutral-400 dark:text-neutral-500 mt-2 leading-relaxed font-outfit">
-            This site is protected. Read our{" "}
-            <a href="#guestbook" className="underline hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors">
-              Privacy Policy
-            </a>{" "}
-            &amp;{" "}
-            <a href="#guestbook" className="underline hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors">
-              Terms
-            </a>
-            .
-          </p>
-        </div>
       </div>
 
-      {/* socials — same bottom row as the copyright, right-aligned like the original */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-black/5 dark:border-neutral-900 transition-colors duration-500">
         <p className="text-neutral-500 text-sm font-fjalla">
-          © 2026 {profile.name.toUpperCase()}. ALL RIGHTS RESERVED.
+          {t.rights(profile.name)}
         </p>
-        <div className="flex items-center gap-4">
-          <motion.a
-            href={socials.find((s) => s.label === "GitHub")?.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-green-600 dark:hover:text-green-500 transition-colors duration-300"
-            whileHover={{ y: -3, scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="GitHub"
-          >
-            <Github className="w-5 h-5" fill="currentColor" strokeWidth={0} />
-          </motion.a>
-          <motion.a
-            href={socials.find((s) => s.label === "LinkedIn")?.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-[#0A66C2] transition-colors duration-300"
-            whileHover={{ y: -3, scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="LinkedIn"
-          >
-            <Linkedin className="w-5 h-5" fill="currentColor" strokeWidth={0} />
-          </motion.a>
-          <motion.a
-            href={socials.find((s) => s.label === "X")?.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-300"
-            whileHover={{ y: -3, scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="X"
-          >
-            <XIcon />
-          </motion.a>
-          <motion.a
-            href={socials.find((s) => s.label === "Telegram")?.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-[#26A5E4] transition-colors duration-300"
-            whileHover={{ y: -3, scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Telegram"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-            </svg>
-          </motion.a>
-          <motion.a
-            href={socials.find((s) => s.label === "Instagram")?.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-[#E4405F] transition-colors duration-300"
-            whileHover={{ y: -3, scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Instagram"
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg>
-          </motion.a>
-        </div>
       </div>
     </footer>
   );

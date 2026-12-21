@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Aerivo — the flight desk of Ashcombe Private Aviation — © 2026 Hasib (OVERSHOOT). All rights reserved. Licensed, not sold: see LICENSE.md. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aerivo — the flight desk of Ashcombe Private Aviation</title>
+  <meta name="description" content="Aerivo is the flight desk of a private jet charter operator: a live world map of the fleet, departures, a fleet timeline you drag legs across, charter enquiries to booked trips, trip pricing, aircraft and hangar, crew duty limits, clients, revenue and invoices, airports and reports — light and dark, fully animated." />
+  <meta name="theme-color" content="#141312" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aerivo — the flight desk of Ashcombe Private Aviation" />
+  <meta property="og:description" content="A private-aviation operations desk: live flights on a dotted world map, a draggable fleet timeline, charter pipeline, crew duty and money in one animated app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&display=swap" rel="stylesheet" />
+  <script>
+    /* Before first paint: the saved theme, so a reload never flashes the
+       wrong colours. Night is the default. Under ?record the page waits
+       for the rig and ignores saved choices. */
+    (function (d) {
+      d.classList.add('js');
+      var rec = /[?&]record\b/.test(location.search);
+      if (rec) d.classList.add('is-record');
+      var th = location.search.match(/[?&]theme=(dark|light)\b/);
+      if (rec && th) d.dataset.theme = th[1];
+      try {
+        if (!rec) {
+          var t = JSON.parse(localStorage.getItem('aerivo:theme') || '"dark"');
+          d.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <script type="module" crossorigin src="https://cdn.mohideenadil.com/aerivo/assets/index-BcGl2jpj.js"></script>
+  <link rel="modulepreload" crossorigin href="https://cdn.mohideenadil.com/aerivo/assets/kit-JoK0S8ZE.js">
+  <link rel="modulepreload" crossorigin href="https://cdn.mohideenadil.com/aerivo/assets/actions-CzPPAsyE.js">
+  <link rel="stylesheet" crossorigin href="https://cdn.mohideenadil.com/aerivo/assets/actions-CuYhwTjV.css">
+  <link rel="stylesheet" crossorigin href="https://cdn.mohideenadil.com/aerivo/assets/index-BqHUhkWW.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="root"></div>
+  <noscript><p style="padding:24px">Aerivo needs JavaScript to run.</p></noscript>
+</body>
+</html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { qualities } from "@/lib/data";
+import { useContent, useUi } from "./lang-provider";
 import { asset } from "@/lib/asset";
 
 /* ------------------------------------------------------------------ */
@@ -10,6 +10,8 @@ import { asset } from "@/lib/asset";
 /* ------------------------------------------------------------------ */
 
 function MarqueeRow() {
+  const { qualities } = useContent();
+  const t = useUi();
   return (
     <div className="flex shrink-0 justify-around [gap:var(--gap)] animate-marquee flex-row">
       {qualities.map((q, i) => (
@@ -19,7 +21,7 @@ function MarqueeRow() {
           </span>
           { }
           <img
-            alt="star"
+            alt={t.star}
             loading="lazy"
             width={28}
             height={28}
@@ -40,6 +42,7 @@ export function RibbonMarquee() {
       <div className="z-0 translate-y-10 rotate-6 bg-gradient-to-r from-red-600 to-red-700 py-4 opacity-60 md:rotate-3 lg:translate-y-16 lg:py-8" />
       <div className="z-2 -mx-1 flex -rotate-3 items-center justify-center overflow-x-clip bg-gradient-to-r from-red-600 to-red-700 py-1.5 lg:py-3">
         <div
+          dir="ltr"
           className="group flex overflow-hidden p-2 [--gap:1rem] [gap:var(--gap)] flex-row [--duration:30s]"
           style={{
             maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",

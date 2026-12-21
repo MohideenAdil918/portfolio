@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ScreenMock, type ScreenType } from "./screen-mock";
 
@@ -15,6 +16,7 @@ export function PhoneMock({
   compact = false,
   hover = true,
   image,
+  children,
 }: {
   screen?: ScreenType;
   accent?: string;
@@ -23,6 +25,8 @@ export function PhoneMock({
   hover?: boolean;
   /** real screenshot; replaces the drawn screen mock */
   image?: string;
+  /** live content (e.g. an iframe); replaces the screenshot and drawn mock */
+  children?: ReactNode;
 }) {
   const iOuter = compact ? "rounded-[14px]" : "rounded-[28px]";
   const iInner = compact ? "rounded-[12px]" : "rounded-[24px]";
@@ -71,19 +75,21 @@ export function PhoneMock({
 
       {/* screen */}
       <div className={`relative w-full h-full overflow-hidden ${iInner} bg-black`} style={{ border: "1px solid rgba(0,0,0,0.8)" }}>
-        {image ? (
+        {children ?? (image ? (
           <img src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" draggable={false} />
         ) : (
           <ScreenMock type={screen} accent={accent} />
-        )}
+        ))}
         <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
       </div>
 
-      {/* speaker */}
-      <div
-        className={`absolute ${notchTop} left-1/2 -translate-x-1/2 ${notchW} ${notchH} bg-black rounded-full z-20`}
-        style={{ boxShadow: "inset 0 1px 2px rgba(0,0,0,0.8)" }}
-      />
+      {/* speaker — left off live demos, whose web build has no status-bar inset for it */}
+      {!children && (
+        <div
+          className={`absolute ${notchTop} left-1/2 -translate-x-1/2 ${notchW} ${notchH} bg-black rounded-full z-20`}
+          style={{ boxShadow: "inset 0 1px 2px rgba(0,0,0,0.8)" }}
+        />
+      )}
     </>
   );
 

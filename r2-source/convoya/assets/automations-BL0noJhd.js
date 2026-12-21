@@ -1,0 +1,129 @@
+import{$ as e,A as t,B as n,C as r,E as i,F as a,G as o,I as s,J as c,M as l,N as u,O as d,Q as f,R as ee,S as p,Y as m,Z as h,a as te,b as ne,c as re,d as ie,f as g,g as _,j as v,l as ae,n as oe,p as se,r as ce,rt as y,tt as b,u as le,w as ue,y as de}from"./index-DuuZzlRH.js";var x={wait:`clock`,send:`send`,condition:`split`,tag:`tag`},S={wait:`Wait`,send:`Send message`,condition:`Condition`,tag:`Add tag`},C=e=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${e===`up`?`M12 19V5M6.5 10.5 12 5l5.5 5.5`:`M12 5v14M6.5 13.5 12 19l5.5-5.5`}"/></svg>`,fe=[`sms`,`whatsapp`,`email`],w={sms:320,whatsapp:1e3,email:2e3},T=[`Contact joins`,`Cart abandoned for 1 hour`,`24 hours before delivery`,`No activity for 60 days`,`Order delivered`,`Contact’s birthday`,`Product back in stock`,`Workshop attended`,`Tag added: VIP`,`Added manually`];function E(e=24){return e%24==0?[e/24,`days`]:[e,`hours`]}function D(e){switch(e.kind){case`wait`:{let[t,n]=E(e.hours);return`Wait ${t} ${t===1?n.slice(0,-1):n}`}case`send`:return`Send ${u[e.channel??`sms`]}: ${e.text?.trim()||`no message yet`}`;case`condition`:return`If: ${e.question?.trim()||`no question yet`} — No → exit`;case`tag`:return`Add tag: ${e.tag??a[0]}`}}var O=t=>t.kind===`send`?`<span class="auto-sum__ch"><i class="auto-chdot auto-chdot--${t.channel??`sms`}"></i>Send ${u[t.channel??`sms`]}:</span> ${e(t.text?.trim()||`no message yet`)}`:t.kind===`condition`?`If: ${e(t.question?.trim()||`no question yet`)} <span class="auto-sum__no">— No → exit</span>`:e(D(t)),k,A=null,j,M=new Set,N=0,P=!1,F=!1,I=null,pe=0,L=()=>c(`.auto-flow`,k);function R(e){let t=k.querySelector(`.auto-saved`);t&&(t.dataset.state=e,t.innerHTML=e===`saving`?`<span class="auto-saved__spin" aria-hidden="true"></span>Saving…`:`${_(`check`)}Saved`,e===`saved`&&y.fromTo(t,{opacity:.4,y:3},{opacity:1,y:0,duration:f(.35),ease:`power3.out`,clearProps:`transform,opacity`}))}function z(){clearTimeout(N),P=!1,F=!0,s(`automations`),F=!1,R(`saved`)}function B(){P=!0,R(`saving`),clearTimeout(N),N=window.setTimeout(z,600)}function me(t){let n=`auto-f-${t.id}`,r=e=>`data-step="${t.id}" data-f="${e}"`;switch(t.kind){case`wait`:{let[e,i]=E(t.hours);return`<div class="auto-fields auto-fields--row">
+        <div class="field"><label class="field__label" for="${n}-n">Wait for</label><input id="${n}-n" class="input" type="number" min="1" max="999" inputmode="numeric" value="${e}" ${r(`n`)}></div>
+        <div class="field"><label class="field__label" for="${n}-u">Unit</label><select id="${n}-u" class="select" ${r(`u`)}>
+          <option value="hours"${i===`hours`?` selected`:``}>Hours</option><option value="days"${i===`days`?` selected`:``}>Days</option></select></div>
+      </div>`}case`send`:{let i=t.channel??`sms`;return`<div class="auto-fields">
+        <div class="field auto-f-ch"><label class="field__label" for="${n}-ch">Channel</label><select id="${n}-ch" class="select" ${r(`ch`)}>
+          ${fe.map(e=>`<option value="${e}"${e===i?` selected`:``}>${u[e]}</option>`).join(``)}</select></div>
+        <div class="field"><label class="field__label" for="${n}-txt">Message</label>
+          <textarea id="${n}-txt" class="textarea" rows="3" maxlength="${w[i]}" aria-describedby="${n}-cnt ${n}-hint" ${r(`txt`)}>${e(t.text??``)}</textarea>
+          <div class="auto-txtfoot"><p class="field__hint" id="${n}-hint">Use {first} for the contact’s first name.</p><p class="auto-counter" id="${n}-cnt">${V(t)}</p></div>
+        </div>
+      </div>`}case`condition`:return`<div class="auto-fields">
+        <div class="field"><label class="field__label" for="${n}-q">Question</label><input id="${n}-q" class="input" maxlength="80" value="${e(t.question??``)}" aria-describedby="${n}-qh" ${r(`q`)}>
+        <p class="field__hint" id="${n}-qh">Yes continues to the next step. No ends the flow for that contact.</p></div>
+      </div>`;case`tag`:return`<div class="auto-fields"><div class="field"><label class="field__label" for="${n}-tag">Tag to add</label><select id="${n}-tag" class="select" ${r(`tag`)}>
+        ${a.map(n=>`<option${n===t.tag?` selected`:``}>${e(n)}</option>`).join(``)}</select></div></div>`}}function V(e){let t=e.channel??`sms`,n=(e.text??``).length;return t===`sms`?`${p(n)} / 160${n>160?` · ${Math.ceil(n/153)} SMS`:``}`:`${p(n)} / ${p(w[t])}`}function he(t,n,r){let i=M.has(t.id),a=D(t),o=a.length>40?a.slice(0,38)+`…`:a;return`<li class="auto-step" data-key="${t.id}">
+    <div class="auto-node" data-kind="${t.kind}">
+      <div class="auto-node__head">
+        <button type="button" class="auto-node__open" aria-expanded="${i}" aria-controls="auto-ed-${t.id}">
+          <span class="auto-node__ico">${_(x[t.kind])}</span>
+          <span class="auto-node__txt"><span class="auto-node__kind">Step ${n+1} · ${S[t.kind]}</span><span class="auto-node__sum">${O(t)}</span></span>
+          ${_(`down`,`auto-node__chev`)}
+        </button>
+        <span class="auto-node__tools">
+          <button type="button" class="icon-btn" data-tool="up" aria-label="Move step ${n+1} up: ${e(o)}"${n===0?` disabled`:``}>${C(`up`)}</button>
+          <button type="button" class="icon-btn" data-tool="down" aria-label="Move step ${n+1} down: ${e(o)}"${n===r-1?` disabled`:``}>${C(`down`)}</button>
+          <button type="button" class="icon-btn auto-node__del" data-tool="del" aria-label="Delete step ${n+1}: ${e(o)}">${_(`trash`)}</button>
+        </span>
+      </div>
+      <div class="auto-node__ed" id="auto-ed-${t.id}"${i?``:` hidden`}>${me(t)}</div>
+      ${t.kind===`condition`?`<div class="auto-branch"><i class="auto-branch__line" aria-hidden="true"></i><span class="auto-branch__pill">No → Exit</span></div>`:``}
+      <i class="auto-node__ring" aria-hidden="true"></i>
+    </div>
+    ${H(n+1,t.kind===`condition`,n===r-1?`at the end`:`after step ${n+1}`)}
+  </li>`}function H(e,t,n){return`<div class="auto-gap">
+    <i class="auto-line" aria-hidden="true"></i>
+    ${t?`<span class="auto-yes" aria-hidden="true">Yes</span>`:``}
+    <button type="button" class="auto-add" data-at="${e}" aria-haspopup="menu" aria-expanded="false" aria-label="Add a step ${n}">${_(`plus`)}</button>
+  </div>`}function ge(){let t=M.has(`trigger`),n=A.trigger,r=T.includes(n)?T:[n,...T];return`<li class="auto-step auto-step--trigger" data-key="trigger">
+    <div class="auto-node auto-node--trigger" data-kind="trigger">
+      <div class="auto-node__head">
+        <button type="button" class="auto-node__open" aria-expanded="${t}" aria-controls="auto-ed-trigger">
+          <span class="auto-node__ico">${_(`bolt`)}</span>
+          <span class="auto-node__txt"><span class="auto-node__kind">Trigger</span><span class="auto-node__sum">When: ${e(n)}</span></span>
+          ${_(`down`,`auto-node__chev`)}
+        </button>
+      </div>
+      <div class="auto-node__ed" id="auto-ed-trigger"${t?``:` hidden`}>
+        <div class="auto-fields"><div class="field"><label class="field__label" for="auto-f-trigger">Start this automation when</label>
+          <select id="auto-f-trigger" class="select" data-step="trigger" data-f="trigger">${r.map(t=>`<option${t===n?` selected`:``}>${e(t)}</option>`).join(``)}</select></div></div>
+      </div>
+      <i class="auto-node__ring" aria-hidden="true"></i>
+    </div>
+    ${H(0,!1,A.steps.length?`after the trigger`:`at the end`)}
+  </li>`}function U(){if(!A)return;let e=A.steps.length;L().innerHTML=ge()+A.steps.map((t,n)=>he(t,n,e)).join(``),c(`.auto-steps-n`,k).textContent=e?`${e} ${e===1?`step`:`steps`}`:`No steps yet`}function _e(e){return`<div class="stat"><dt class="stat__label">Runs</dt><dd class="stat__value" data-stat="runs">${p(e.runs)}</dd></div>
+    <div class="stat"><dt class="stat__label">Conversions</dt><dd class="stat__value" data-stat="conv">${p(e.conversions)}</dd></div>
+    <div class="stat"><dt class="stat__label">Conversion rate</dt><dd class="stat__value">${e.runs?r(e.conversions,e.runs):`—`}</dd></div>`}function ve(){let t=A;k.innerHTML=`
+    <a class="auto-back" href="#/automations">${_(`back`)}All automations</a>
+    <section class="card auto-head${t.active?``:` is-paused`}" aria-labelledby="auto-ed-h">
+      <h2 class="sr-only" id="auto-ed-h">Automation details</h2>
+      <div class="auto-head__top">
+        <div class="auto-head__name">
+          <label class="sr-only" for="auto-name">Automation name</label>
+          <input id="auto-name" class="auto-name" maxlength="60" autocomplete="off" spellcheck="false" value="${e(t.name)}">
+          ${_(`edit`,`auto-name__ico`)}
+        </div>
+        <span class="auto-saved" role="status" data-state="saved">${_(`check`)}Saved</span>
+      </div>
+      <p class="auto-head__meta"><span class="auto-trig">${_(`bolt`)}${e(t.trigger)}</span><span class="muted">Created ${se(t.createdAt,!0)}</span></p>
+      <div class="auto-head__row">
+        <div class="auto-head__sw">
+          ${d(`auto-ed-active`,t.active,`Active`)}
+          <span class="auto-state" aria-hidden="true">${t.active?`Active`:`Paused`}</span>
+        </div>
+        <dl class="auto-head__stats">${_e(t)}</dl>
+        <div class="auto-head__btns">
+          <button type="button" class="btn btn--primary" data-ed="test">${_(`play`)}<span>Test run</span></button>
+          <button type="button" class="btn btn--ghost auto-delbtn" data-ed="delete">${_(`trash`)}Delete</button>
+        </div>
+      </div>
+    </section>
+    <section class="card auto-canvas" aria-labelledby="auto-flow-h">
+      <div class="card__head"><h2 class="card__title" id="auto-flow-h">${_(`split`)}Flow</h2><span class="card__aside auto-steps-n"></span></div>
+      <div class="auto-flowwrap">
+        <span class="auto-dot" aria-hidden="true"></span>
+        <ol class="auto-flow"></ol>
+        <div class="auto-end"><span>${_(`check`)}End of flow</span></div>
+      </div>
+      <p class="sr-only" role="status" id="auto-run-live"></p>
+    </section>`,U()}function ye(e){let t=`s${Date.now().toString(36)}${(pe++).toString(36)}`;switch(e){case`wait`:return{id:t,kind:e,hours:24};case`send`:return{id:t,kind:e,channel:`sms`,text:``};case`condition`:return{id:t,kind:e,question:`Clicked the link?`};case`tag`:return{id:t,kind:e,tag:`Loyal`}}}function be(e){let t=L().querySelector(`[data-key="${e}"]`);t&&(y.fromTo(c(`.auto-node`,t),{scale:.86,opacity:0},{scale:1,opacity:1,duration:f(.5),ease:`back.out(1.7)`,clearProps:`transform,opacity`}),y.fromTo(c(`.auto-line`,t),{scaleY:0},{scaleY:1,duration:f(.45),delay:f(.15),ease:`power2.out`,clearProps:`transform`}),y.fromTo(c(`.auto-add`,t),{scale:0},{scale:1,duration:f(.4),delay:f(.3),ease:`back.out(2)`,clearProps:`transform`}))}function xe(e,t){if(!A)return;let n=ye(e);M.add(n.id),g(L(),()=>{A.steps.splice(t,0,n),U()}),be(n.id),z();let r=L().querySelector(`#auto-ed-${n.id} input, #auto-ed-${n.id} textarea, #auto-ed-${n.id} select`);r?.focus({preventScroll:!0}),r?.closest(`.auto-step`)?.scrollIntoView({block:`nearest`,behavior:b?`auto`:`smooth`}),c(`#auto-run-live`,k).textContent=`${S[e]} step added as step ${t+1}.`}function Se(e,t){if(!A)return;let n=A.steps.findIndex(t=>t.id===e),r=n+t;if(n<0||r<0||r>=A.steps.length)return;g(L(),()=>{let[e]=A.steps.splice(n,1);A.steps.splice(r,0,e),U()}),z();let i=L().querySelector(`[data-key="${e}"]`),a=i.querySelector(`[data-tool="${t<0?`up`:`down`}"]`);(a.disabled?i.querySelector(`[data-tool="${t<0?`down`:`up`}"]`):a).focus(),c(`#auto-run-live`,k).textContent=`Moved to step ${r+1}.`}function Ce(e){if(!A)return;let t=A,n=t.steps.findIndex(t=>t.id===e);if(n<0)return;let r=L().querySelector(`[data-key="${e}"]`),i=t.steps[n];le(r,()=>{if(A!==t)return;g(L(),()=>{t.steps.splice(t.steps.indexOf(i),1),U()}),z();let e=m(`.auto-add`,L());e[Math.min(n,e.length-1)]?.focus(),l(`Deleted “${D(i).slice(0,40)}”.`,{label:`Undo`,run:()=>{A!==t||t.steps.includes(i)||(g(L(),()=>{t.steps.splice(Math.min(n,t.steps.length),0,i),U()}),be(i.id),z())}})})}function we(t){if(!A)return;let n=t.dataset.f;if(n===`trigger`){A.trigger=t.value,c(`.auto-step--trigger .auto-node__sum`,k).textContent=`When: ${t.value}`;let n=k.querySelector(`.auto-head__meta .auto-trig`);n&&(n.innerHTML=`${_(`bolt`)}${e(t.value)}`),B();return}let r=A.steps.find(e=>e.id===t.dataset.step);if(!r)return;let i=`auto-f-${r.id}`;if(n===`n`||n===`u`){let e=c(`#${i}-n`,k),t=c(`#${i}-u`,k).value,a=Math.min(999,Math.max(1,Math.round(Number(e.value)||1)));(n===`u`||e.value!==``)&&(r.hours=a*(t===`days`?24:1))}else if(n===`ch`){r.channel=t.value;let e=c(`#${i}-txt`,k);e.maxLength=w[r.channel],e.value.length>w[r.channel]&&(e.value=e.value.slice(0,w[r.channel]),r.text=e.value)}else n===`txt`?r.text=t.value:n===`q`?r.question=t.value:n===`tag`&&(r.tag=t.value);let a=L().querySelector(`[data-key="${r.id}"]`);a&&(c(`.auto-node__sum`,a).innerHTML=O(r));let o=k.querySelector(`#${i}-cnt`);o&&(o.textContent=V(r)),B()}function W(){I?.kill(),I=null;let e=k?.querySelector(`.auto-dot`);e&&y.set(e,{opacity:0});let t=k?.querySelector(`[data-ed="test"]`);t&&(t.removeAttribute(`aria-disabled`),c(`span`,t).textContent=`Test run`)}function Te(e){if(!A||I)return;let t=`${ee(o.settings.profile.name)}’s phone`;if(!A.steps.length){l(`Add a step first — there’s nothing to test yet.`);return}let n=c(`#auto-run-live`,k);if(b){n.textContent=`Test sent to ${t}.`,l(`Test sent to ${t}`);return}ue(e),e.setAttribute(`aria-disabled`,`true`),c(`span`,e).textContent=`Running…`;let r=c(`.auto-flowwrap`,k),i=c(`.auto-dot`,k),a=m(`.auto-node`,L()),s=r.getBoundingClientRect().top,u=a.map(e=>{let t=e.getBoundingClientRect();return t.top-s+t.height/2}),d=(e,t)=>{y.fromTo(e,{scale:1},{scale:1.03,duration:.16,ease:`power2.out`,yoyo:!0,repeat:1,clearProps:`transform`}),y.fromTo(c(`.auto-node__ring`,e),{opacity:1,scale:1},{opacity:0,scale:1.06,duration:.7,ease:`power2.out`}),n.textContent=t===0?`Test run started.`:`Step ${t} of ${a.length-1}: ${D(A.steps[t-1])}`;let r=e.getBoundingClientRect();if(r.bottom>innerHeight-16||r.top<0){let e=document.scrollingElement;y.to(e,{scrollTop:e.scrollTop+r.top+r.height/2-innerHeight/2,duration:f(.6),ease:`power2.inOut`})}};I=y.timeline({onComplete:()=>{W(),n.textContent=`Test sent to ${t}.`,l(`Test sent to ${t}`)}}),I.set(i,{y:u[0],opacity:1,scale:0}).to(i,{scale:1,duration:.25,ease:`back.out(2)`}).add(()=>d(a[0],0));for(let e=1;e<a.length;e++){let t=u[e]-u[e-1];I.to(i,{y:u[e],duration:Math.min(1,.35+t/500),ease:`power1.inOut`}).add(()=>d(a[e],e)).to({},{duration:.18})}I.to(i,{y:`+=56`,opacity:0,scale:.4,duration:.45,ease:`power2.in`})}function Ee(){let e=y.timeline({defaults:{ease:`power3.out`}});e.fromTo([c(`.auto-back`,k),c(`.auto-head`,k),c(`.auto-canvas`,k)],{opacity:0,y:20},{opacity:1,y:0,duration:f(.6),stagger:b?0:.07,clearProps:`transform,opacity`},0);let t=m(`.auto-step`,L());t.forEach((t,n)=>{let r=f(.25)+(b?0:n*.12);e.fromTo(c(`.auto-node`,t),{opacity:0,y:14,scale:.97},{opacity:1,y:0,scale:1,duration:f(.5),clearProps:`transform,opacity`},r),e.fromTo(c(`.auto-line`,t),{scaleY:0},{scaleY:1,duration:f(.35),ease:`power2.out`,clearProps:`transform`},r+f(.2)),e.fromTo(c(`.auto-add`,t),{scale:0},{scale:1,duration:f(.35),ease:`back.out(2)`,clearProps:`transform`},r+f(.3))}),e.fromTo(c(`.auto-end`,k),{opacity:0},{opacity:1,duration:f(.4),clearProps:`opacity`},f(.3)+(b?0:t.length*.12));let n=k.querySelector(`[data-stat="runs"]`),r=k.querySelector(`[data-stat="conv"]`);n&&h(n,A.runs,{from:0,duration:1.1}),r&&h(r,A.conversions,{from:0,duration:1.1})}var G={currentId:()=>A?.id??null,mount(e,t){k=e,j=t,k.addEventListener(`click`,async e=>{let t=e.target;if(!A)return;let n=t.closest(`.auto-node__open`);if(n){let e=n.closest(`.auto-step`).dataset.key,t=c(`#${n.getAttribute(`aria-controls`)}`,k),r=n.getAttribute(`aria-expanded`)!==`true`;n.setAttribute(`aria-expanded`,String(r)),r?(M.add(e),t.hidden=!1,y.fromTo(t,{opacity:0,y:-6},{opacity:1,y:0,duration:f(.3),ease:`power3.out`,clearProps:`transform,opacity`})):(M.delete(e),t.hidden=!0);return}let r=t.closest(`.auto-add`);if(r){let e=Number(r.dataset.at);ue(r),de(r,[`wait`,`send`,`condition`,`tag`].map(t=>({label:S[t],icon:x[t],run:()=>xe(t,e)})));return}let i=t.closest(`[data-tool]`);if(i&&!i.disabled){let e=i.closest(`.auto-step`).dataset.key;i.dataset.tool===`up`?Se(e,-1):i.dataset.tool===`down`?Se(e,1):Ce(e);return}let a=t.closest(`[data-ed]`);if(a?.dataset.ed===`test`){a.getAttribute(`aria-disabled`)!==`true`&&Te(a);return}if(a?.dataset.ed===`delete`){let e=A;if(!await te(`Delete ${e.name}?`,`It stops running right away and its ${p(e.runs)} past runs leave your reports. This can’t be undone.`,`Delete automation`)||!o.automations.includes(e))return;W(),clearTimeout(N),P=!1,o.automations=o.automations.filter(t=>t!==e),A=null,s(`automations`),v(),l(`Deleted ${e.name}.`),j.onDeleted()}}),k.addEventListener(`input`,e=>{let t=e.target;if(t.id===`auto-name`&&A){A.name=t.value.trim()||A.name,B();return}t.dataset.f&&we(t)}),k.addEventListener(`change`,e=>{let t=e.target;if(t.dataset.f===`n`&&A){let e=A.steps.find(e=>e.id===t.dataset.step);e&&(t.value=String(E(e.hours)[0]))}}),k.addEventListener(`focusout`,e=>{let t=e.target;t.id===`auto-name`&&A&&!t.value.trim()&&(t.value=A.name)}),k.addEventListener(`keydown`,e=>{let t=e.target;t.id===`auto-name`&&(e.key===`Enter`||e.key===`Escape`)&&(e.key===`Escape`&&A&&(t.value=A.name),t.blur())}),ce(k,(e,t)=>{e!==`auto-ed-active`||!A||j.setActive(A,t)})},open(e,t){A!==e&&(this.flush(),W(),M.clear()),A=e,ve(),t&&Ee()},sync(){if(F||!A||!k||k.hidden||!o.automations.includes(A))return;let e=k.querySelector(`#auto-ed-active`);e&&e.setAttribute(`aria-checked`,String(A.active));let t=k.querySelector(`.auto-head__sw .auto-state`);t&&(t.textContent=A.active?`Active`:`Paused`),k.querySelector(`.auto-head`)?.classList.toggle(`is-paused`,!A.active);let n=k.querySelector(`#auto-name`);n&&document.activeElement!==n&&(n.value=A.name),P||R(`saved`)},flush(){P&&z()},stopTest(){W()},close(){this.flush(),W(),A=null}},K,q,J,Y=`all`,X=`list`,De=!1;function Z(e,t){e.active=t,s(`automations`),v(),l(t?`${e.name} is live.`:`${e.name} is paused.`)}function Oe(t){let n=[`<span class="auto-mini auto-mini--trig">${_(`bolt`)}</span>`,...t.steps.map(t=>`<span class="auto-chain__seg"><i class="auto-chain__link"></i><span class="auto-mini" title="${e(D(t))}">${_(x[t.kind])}</span></span>`)];return`<div class="auto-chain" role="img" aria-label="${e(t.steps.length?`${t.steps.length} ${t.steps.length===1?`step`:`steps`}: ${t.steps.map(D).join(`; `)}`:`No steps yet`)}">${n.join(``)}</div>`}function ke(t){let n=t.runs?r(t.conversions,t.runs):`—`;return`<article class="card auto-card${t.active?``:` is-paused`}" data-key="${t.id}">
+    <div class="auto-card__top">
+      <h2 class="auto-card__name"><a class="auto-card__link" href="#/automations/${t.id}">${e(t.name)}</a></h2>
+      <div class="auto-card__sw">
+        <span class="auto-state" aria-hidden="true">${t.active?`Active`:`Paused`}</span>
+        ${d(`auto-sw-${t.id}`,t.active,`${t.name} active`)}
+      </div>
+    </div>
+    <span class="auto-trig">${_(`bolt`)}<span class="sr-only">Trigger: </span>${e(t.trigger)}</span>
+    <p class="auto-card__desc">${e(t.description||`No description yet.`)}</p>
+    ${Oe(t)}
+    <dl class="auto-card__stats">
+      <div><dt>Runs</dt><dd>${p(t.runs)}</dd></div>
+      <div><dt>Conversion</dt><dd>${n}</dd></div>
+      <div><dt>Steps</dt><dd>${t.steps.length}</dd></div>
+    </dl>
+  </article>`}function Ae(){return o.automations.filter(e=>Y===`all`||(Y===`active`?e.active:!e.active))}function Q(e=`none`){let t=c(`.auto-grid`,q),n=Ae(),r=()=>{t.innerHTML=n.length?n.map(ke).join(``):`<div class="card auto-empty">${re(Y===`paused`?`Nothing is paused`:Y===`active`?`Nothing is running`:`No automations yet`,Y===`all`?`Automations send the right message at the right moment, on their own. Start from a template.`:`Switch the filter to see the others.`,`bolt`,Y===`all`?`<button type="button" class="btn btn--accent" data-act="new">New automation</button>`:``)}</div>`};e===`flip`?g(t,r):r();let i=o.automations.filter(e=>e.active).length;c(`.auto-count`,q).textContent=`${i} of ${o.automations.length} active`}var $=[{id:`birthday`,name:`Birthday offer`,trigger:`Contact’s birthday`,icon:`star`,blurb:`A gift code on the day, a nudge if it goes unused.`,description:`Sends a birthday code on the morning of, then reminds once before it expires.`,steps:[{kind:`send`,channel:`sms`,text:`Happy birthday, {first}! Here’s 20% off anything this week: BDAY20`},{kind:`wait`,hours:72},{kind:`condition`,question:`Used the code?`},{kind:`send`,channel:`email`,text:`Your birthday code BDAY20 ends Sunday — treat yourself.`}]},{id:`restock`,name:`Back-in-stock alert`,trigger:`Product back in stock`,icon:`archive`,blurb:`Tells waiting customers the moment it’s back.`,description:`Messages everyone on a restock list when the item returns.`,steps:[{kind:`send`,channel:`whatsapp`,text:`Good news — the {item} is back in stock. Reply RESERVE to hold one for 48 hours.`},{kind:`wait`,hours:24},{kind:`condition`,question:`Bought it?`},{kind:`tag`,tag:`Loyal`}]},{id:`workshop`,name:`Post-workshop thank-you`,trigger:`Workshop attended`,icon:`smile`,blurb:`Photos, a thank-you and a supplies code.`,description:`Thanks attendees the same evening and tags them for the next invite.`,steps:[{kind:`wait`,hours:4},{kind:`send`,channel:`email`,text:`Thanks for joining us, {first}! Here are the photos from tonight and 10% off supplies: MAKE10`},{kind:`tag`,tag:`Workshop`}]},{id:`scratch`,name:`Start from scratch`,trigger:`Added manually`,icon:`plus`,blurb:`An empty flow with just a trigger.`,description:``,steps:[]}];function je(){return`a${o.automations.reduce((e,t)=>Math.max(e,Number(t.id.replace(/\D/g,``))||0),0)+1}`}async function Me(){let n=null;if(await ne({title:`New automation`,wide:!0,body:`<fieldset class="auto-tpls">
+        <legend class="field__label">Start from</legend>
+        <div class="auto-tpls__grid">
+          ${$.map((t,n)=>`<label class="auto-tpl">
+            <input type="radio" name="auto-tpl" value="${t.id}"${n===0?` checked`:``}>
+            <span class="auto-tpl__ico">${_(t.icon)}</span>
+            <span class="auto-tpl__name">${e(t.name)}</span>
+            <span class="auto-tpl__blurb">${e(t.blurb)}</span>
+            <span class="auto-tpl__meta">${t.steps.length?`${t.steps.length} steps · ${e(t.trigger)}`:`Trigger only`}</span>
+          </label>`).join(``)}
+        </div>
+      </fieldset>
+      ${ie(`auto-new-name`,`Name`,`<input id="auto-new-name" class="input" required maxlength="60" value="${e($[0].name)}" data-error="Give the automation a name.">`,`Only your team sees this.`)}`,actions:[{label:`Cancel`,value:`cancel`},{label:`Create and edit`,value:`create`,kind:`primary`,submit:!0}],onOpen(e){let t=c(`#auto-new-name`,e),n=!1;t.addEventListener(`input`,()=>{n=!0}),e.addEventListener(`change`,e=>{let r=e.target;if(r.name!==`auto-tpl`)return;let i=$.find(e=>e.id===r.value);n||(t.value=i.id===`scratch`?``:i.name);let a=r.closest(`.auto-tpl`);a&&y.fromTo(a,{scale:.97},{scale:1,duration:f(.4),ease:`back.out(2)`,clearProps:`transform`})}),c(`input[name="auto-tpl"]:checked`,e).focus()},onAction(e,t){if(e!==`create`)return;let r=$.find(e=>e.id===c(`input[name="auto-tpl"]:checked`,t).value),i=Date.now().toString(36);n={id:je(),name:c(`#auto-new-name`,t).value.trim(),trigger:r.trigger,description:r.description,active:!1,runs:0,conversions:0,createdAt:Date.now(),steps:r.steps.map((e,t)=>({...e,id:`s${i}${t}`}))}}}),!n)return;let r=n;o.automations.unshift(r),s(`automations`),v(),l(`Created ${r.name}. It stays paused until you switch it on.`),t(`#/automations/${r.id}`)}function Ne(e){K=e,K.innerHTML=`<div class="page auto">
+    <div class="auto-list">
+      <div class="toolbar auto-bar">
+        ${i(`auto-filter`,[[`all`,`All`],[`active`,`Active`],[`paused`,`Paused`]],Y,`Show automations`)}
+        <span class="toolbar__count auto-count" aria-live="polite"></span>
+        <span class="toolbar__grow"></span>
+        <button type="button" class="btn btn--accent" data-act="new">${_(`plus`)}New automation</button>
+      </div>
+      <div class="auto-grid"></div>
+    </div>
+    <div class="auto-editor" hidden></div>
+  </div>`,q=c(`.auto-list`,K),J=c(`.auto-editor`,K),oe(q,`auto-filter`,e=>{Y=e,Q(`flip`)}),q.addEventListener(`click`,e=>{e.target.closest(`[data-act="new"]`)&&Me()}),ce(q,(e,t)=>{let n=o.automations.find(t=>`auto-sw-${t.id}`===e);n&&Z(n,t)}),n(`automations`,()=>{let e=document.activeElement?.id;Q(Y===`all`?`none`:`flip`),e?.startsWith(`auto-sw-`)&&document.getElementById(e)?.focus(),G.sync()}),G.mount(J,{setActive:Z,onDeleted:()=>t(`#/automations`)}),Q()}function Pe(e){G.close(),X=`list`,J.hidden=!0,q.hidden=!1,Q(),e&&(ae([c(`.auto-bar`,q),...m(`.auto-card, .auto-empty`,q)],{stagger:.07,y:22}),De||(De=!0,m(`.auto-card`,q).forEach((e,t)=>{let n=m(`dd`,e)[0],r=o.automations.find(t=>t.id===e.dataset.key);n&&r&&y.delayedCall(f(.2+t*.07),()=>h(n,r.runs,{from:0,duration:1.2}))}),y.from(m(`.auto-chain`,q).flatMap(e=>m(`.auto-mini`,e)),{scale:.4,opacity:0,duration:f(.4),ease:`back.out(2)`,stagger:b?0:.02,delay:f(.3),clearProps:`transform,opacity`})))}function Fe(e,n){let r=o.automations.find(t=>t.id===e);if(!r){l(`That automation no longer exists.`),t(`#/automations`);return}X=`editor`,q.hidden=!0,J.hidden=!1,G.open(r,n)}var Ie={title:`Automations`,sub:()=>`${o.automations.filter(e=>e.active).length} active · ${p(o.automations.reduce((e,t)=>e+t.runs,0))} runs this month`,mount:Ne,enter({params:e,same:t}){let n=e[0];if(n){if(X===`editor`&&G.currentId()===n&&t)return;Fe(n,!0),t||window.scrollTo({top:0})}else Pe(!t||X===`editor`),t&&window.scrollTo({top:0,behavior:b?`auto`:`smooth`})},leave(){G.flush(),G.stopTest()}};export{Ie as page,Z as setActive};

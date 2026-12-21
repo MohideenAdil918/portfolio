@@ -53,3 +53,7 @@ server.log
 # Skills directory
 /skills/.reanimate/
 .reanimate/
+
+# cloudflare
+.open-next
+.wrangler

@@ -3,6 +3,7 @@
  * ========================================================================== */
 
 import { asset } from "@/lib/asset";
+import { designs } from "@/lib/designs";
 
 export const profile = {
   name: "Mohideen Adil",
@@ -30,23 +31,15 @@ export const profile = {
 export const nav = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
+  { label: "Work", href: "#designs" },
   { label: "Designs", href: "/designs" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export const navMore = [
-  { label: "Links", sub: "Socials & Profiles", href: "#contact" },
-  { label: "Uses", sub: "My gear & software", href: "#skills" },
-  { label: "Gallery", sub: "Code and Chill designs", href: "#designs" },
-];
-
-export const socials = [
-  { label: "GitHub", href: "https://github.com/ksparth12", hover: "#22c55e" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/ksparth128", hover: "#0A66C2" },
-  { label: "X", href: "https://x.com/ksparth12", hover: "#1DA1F2" },
-  { label: "Telegram", href: "https://t.me/ksparth12", hover: "#26A5E4" },
-  { label: "Instagram", href: "https://instagram.com/ksparth12", hover: "#E4405F" },
-  { label: "WhatsApp", href: "https://wa.me/971564687193", hover: "#25D366" },
+  { label: "Links", sub: "Socials & Profiles", href: "#guestbook" },
+  { label: "Uses", sub: "My gear & software", href: "#about" },
+  { label: "Gallery", sub: "Web & app designs", href: "#designs" },
 ];
 
 /* ------------------------------ skillset ---------------------------------- */
@@ -88,12 +81,6 @@ export const skillset: {
   { name: "Linux", icon: asset("/icons/linux.svg") },
 ];
 
-export const skillsIntro = {
-  eyebrow: "MY SKILLSET",
-  headingPlain: "The Magic ",
-  headingAccent: "Behind",
-};
-
 /* ------------------------- qualities marquee ------------------------------ */
 
 export const qualities = [
@@ -112,22 +99,29 @@ export const qualities = [
 
 export const aboutIntro = {
   label: "A QUICK GLANCE",
-  headline: "Building the bridge between ideas and ",
-  headlineHighlight: "experiences",
-  paragraphs: [
-    "I'm Mohideen Adil, an engineering-driven developer who turns complex technical challenges into high-speed web products. I manage the entire stack with a focus on clean, reusable code and seamless performance. I excel in Next.js and full-stack architecture, always delivering modern solutions that actually solve problems for every user.",
-    "As the founder of Rune, I manage platforms like Rune AI and Rune Hub. Building a startup ecosystem has taught me how to ship products that scale.",
-    "My code is built to last, helping your startup reach the next level !",
-  ],
+  headingPlain: "One expert.",
+  headingAccent: "Every detail.",
+  paragraph:
+    "I'm Mohideen Adil, an engineering-driven developer who turns complex challenges into fast, modern web products, with Next.js and full-stack architecture at the core and clean, reusable code built for performance. I design the interface, build the front end and develop the backend behind it, so nothing gets lost between a designer, a developer and an account manager. There is only me.",
+  points: [
+    "You talk directly to the person building your product, from the first call to launch.",
+    "You see working progress early, not just mock-ups and promises.",
+    "You get a clear scope, handover and support plan before anything goes live.",
+  ] as string[],
+  stack: [
+    "NextJS", "ReactJS", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Motion", "Three.js", "Prisma", "Zod",
+    "PostgreSQL", "Python", "Sanity", "Contentful", "NodeJS", "ExpressJS", "MongoDB", "Zustand", "pnpm", "Bun",
+    "Git", "GitHub", "Vercel", "AWS", "Docker", "Expo", "Clerk", "Linux",
+  ] as string[],
   ctaText: "Dive in deeper",
-  ctaLink: "#contact",
+  ctaLink: "#guestbook",
 };
 
-export const aboutCarousel = [
-  { src: asset("/images/webp/EAT.webp"), alt: "Food and dining experiences", title: "I Eat" },
-  { src: asset("/images/webp/TRAVEL.webp"), alt: "Travel and exploration adventures", title: "I Travel" },
-  { src: asset("/images/webp/CODE.webp"), alt: "Coding and development passion", title: "I Code" },
-];
+/** Three different app screens (Padelo, Homora, Trimly), reused from the designs gallery. */
+export const aboutCarousel = (["padelo", "homora", "trimly"] as const).map((slug) => {
+  const d = designs.find((x) => x.slug === slug)!;
+  return { src: d.image, alt: `${d.name} app screen: ${d.tagline}`, title: d.name };
+});
 
 /* ------------------------------ bento ------------------------------------- */
 
@@ -159,20 +153,15 @@ export const globeLocations = [
   { key: "uae", label: "UAE", lat: 25.2048, lng: 55.2708 },
 ];
 
-/* ---------------------------- livetouch ----------------------------------- */
-
-export const curtainsIntro = {
-  eyebrow: "Behind the Curtains",
-  headingPlain: "Decoding logic",
-  headingAccent: "&& the lyrics",
-};
-
 /* ------------------------------- footer ----------------------------------- */
 
 export const footerIntro = {
   headingTop: "Let's create",
   headingBottom: "something real.",
   signature: "Mohideen Adil",
+  contactBlurb:
+    "Open to freelance projects, contract roles and collaborations. WhatsApp gets the fastest reply.",
+  whatsappMessage: "Hi, I found your portfolio and I'd like to talk.",
   blurb:
     "Building digital experiences that matter, one line of code at a time. Crafting interfaces that feel alive, solving problems that make a difference, and turning ideas into reality. Every pixel has a purpose. Every interaction tells a story.",
 };
@@ -184,32 +173,15 @@ export const footerColumns: { title: string; links: { name: string; href: string
       { name: "Home", href: "#top" },
       { name: "Website Designs", href: "/designs" },
       { name: "Gallery", href: "#designs" },
-      { name: "Uses", href: "#skills" },
+      { name: "Uses", href: "#about" },
     ],
   },
   {
     title: "About",
     links: [
       { name: "About Me", href: "#about" },
-      { name: "Projects", href: "#work" },
-      { name: "Contact", href: "#contact" },
-    ],
-  },
-  {
-    title: "Startup",
-    links: [
-      { name: "Rune", href: "https://rune.codes" },
-      { name: "RuneHub", href: "https://rune.codes/hub" },
-      { name: "RuneLearn", href: "https://rune.codes/learn" },
-      { name: "RuneCareer", href: "https://rune.codes/career" },
-      { name: "RuneAI", href: "https://ai.rune.codes" },
-    ],
-  },
-  {
-    title: "Products",
-    links: [
-      { name: "Wensity", href: "https://wensity.com" },
-      { name: "Wensity UI", href: "https://ui.wensity.com" },
+      { name: "Projects", href: "#designs" },
+      { name: "Contact", href: "#guestbook" },
     ],
   },
   {
@@ -219,4 +191,65 @@ export const footerColumns: { title: string; links: { name: string; href: string
       { name: "Terms & Conditions", href: "#guestbook" },
     ],
   },
+];
+
+/* ------------------------------- coverage --------------------------------- */
+
+export const coverage: {
+  eyebrow: string;
+  headingPlain: string;
+  headingAccent: string;
+  intro: string;
+  /* pin and label.x/y are in the 640x460 map viewBox; labels are fanned out with leader lines. */
+  regions: { name: string; key: string; pin: { x: number; y: number }; label: { x: number; y: number; anchor: "start" | "end" } }[];
+  worldwide: string[];
+} = {
+  eyebrow: "Coverage",
+  headingPlain: "Every Emirate.",
+  headingAccent: "And far beyond.",
+  intro:
+    "Based in Dubai, I build websites, apps and business software for teams in all seven emirates, and work with clients in India and around the world remotely.",
+  regions: [
+    { name: "Abu Dhabi", key: "abu-dhabi", pin: { x: 363.5, y: 223.8 }, label: { x: 345, y: 229, anchor: "end" } },
+    { name: "Dubai", key: "dubai", pin: { x: 460, y: 134.4 }, label: { x: 440, y: 160, anchor: "end" } },
+    { name: "Sharjah", key: "sharjah", pin: { x: 476.3, y: 117.5 }, label: { x: 446, y: 134, anchor: "end" } },
+    { name: "Ajman", key: "ajman", pin: { x: 478.8, y: 110 }, label: { x: 450, y: 108, anchor: "end" } },
+    { name: "Umm Al Quwain", key: "umm-al-quwain", pin: { x: 490.6, y: 90.9 }, label: { x: 462, y: 82, anchor: "end" } },
+    { name: "Ras Al Khaimah", key: "ras-al-khaimah", pin: { x: 532.1, y: 64.1 }, label: { x: 506, y: 50, anchor: "end" } },
+    { name: "Fujairah", key: "fujairah", pin: { x: 573.2, y: 143 }, label: { x: 589, y: 148, anchor: "start" } },
+  ],
+  worldwide: ["India", "Remote, worldwide"],
+};
+
+/* --------------------------- process + faq sections ------------------------ */
+
+export const processIntro = {
+  headingPlain: "From first call to",
+  headingAccent: "launch day",
+  intro:
+    "You work directly with me from brief to launch: requirements, design, code, testing and deployment. No middlemen, no hand-offs.",
+};
+
+export const processSteps: { title: string; text: string }[] = [
+  { title: "Discover", text: "We go through your goals, users and must-haves. I then define a clear first release and what it needs to connect to." },
+  { title: "Design", text: "I map out the screens and flow, then design the key tasks for the devices your users actually use." },
+  { title: "Develop", text: "I build the interface, data and backend logic together, sharing working builds along the way for your feedback." },
+  { title: "Test", text: "I walk through real workflows, permissions, edge cases and screen sizes before anything goes live." },
+  { title: "Launch", text: "I deploy the agreed release, hand it over with clear notes and set up how ongoing support will work." },
+];
+
+export const faqIntro = {
+  headingPlain: "Questions,",
+  headingAccent: "answered",
+  subtitle: "Can't see your question? Send it over and I'll reply personally.",
+  link: { label: "Ask me directly", href: "#guestbook" },
+};
+
+export const faqs: { question: string; answer: string }[] = [
+  { question: "How much does a custom website cost in the UAE?", answer: "It depends on scope. Send me your requirements and I'll give you a fixed quote." },
+  { question: "How long will development take?", answer: "It depends on scope. Once I've seen your requirements I'll share a realistic timeline with clear milestones." },
+  { question: "What support is available after launch?", answer: "Support is agreed up front, so you know who looks after what once the site is live. Tell me what you need and I'll outline the options." },
+  { question: "Can you develop both the frontend and backend?", answer: "Yes. I build the interface and the backend behind it, including the database, logins and APIs, as one piece of work." },
+  { question: "Can you replace an existing WordPress website?", answer: "Yes. I review what you have today, rebuild it and move your content across, keeping your important URLs working." },
+  { question: "Do you work with businesses outside the UAE?", answer: "Yes. I work remotely with clients in the UAE and abroad, and we agree communication and review times at the start." },
 ];

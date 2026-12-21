@@ -1,19 +1,20 @@
 import { PillNav } from "@/components/portfolio/pill-nav";
 import { Hero } from "@/components/portfolio/hero";
 import { Bento } from "@/components/portfolio/bento";
-import { Projects } from "@/components/portfolio/projects";
-import { Skills } from "@/components/portfolio/skills";
 import { RibbonMarquee } from "@/components/portfolio/ribbon";
 import { About } from "@/components/portfolio/about";
 import { DesignsGallery } from "@/components/portfolio/designs-gallery";
-import { LiveTouch } from "@/components/portfolio/livetouch";
+// import { Coverage } from "@/components/portfolio/coverage"; // hidden for now
+import { Process } from "@/components/portfolio/process";
+import { Faq } from "@/components/portfolio/faq";
+import { Blog } from "@/components/portfolio/blog";
 import { Footer } from "@/components/portfolio/footer";
 import { CommandMenu } from "@/components/portfolio/command-menu";
 
 /* Section order mirrors parthh.in's <main> exactly:
    hero → 6-cell bento grid (identity cube / philosophy / clock / globe /
-   contact / founder) → venture showcase → skills flower → red ribbon
-   marquee → about → designs gallery → live touch → footer. */
+   contact / founder) → designs gallery → red ribbon marquee → about
+   (merged) → coverage → process → FAQ → blog → footer. */
 export default function Home() {
   return (
     <div className="portfolio-page-shell" id="top">
@@ -26,14 +27,13 @@ export default function Home() {
       <main>
         <Hero />
         <Bento />
-        <div className="bg-neutral-50 dark:bg-black">
-          <Projects />
-        </div>
-        <Skills />
+        <DesignsGallery />
         <RibbonMarquee />
         <About />
-        <DesignsGallery />
-        <LiveTouch />
+        {/* <Coverage /> — "Every Emirate. And far beyond." hidden for now */}
+        <Process />
+        <Faq />
+        <Blog />
       </main>
 
       <Footer />
