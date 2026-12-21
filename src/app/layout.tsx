@@ -65,16 +65,16 @@ export default async function RootLayout({
       <head>
         <link
           rel="preload"
-          href={asset("/fonts/Outfit-VariableFont_wght.ttf")}
+          href={asset("/fonts/Outfit-VariableFont_wght.woff2?v=2")}
           as="font"
-          type="font/ttf"
+          type="font/woff2"
           crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          href={asset("/fonts/NyghtSerif-MediumItalic.ttf")}
+          href={asset("/fonts/NyghtSerif-MediumItalic.woff2?v=2")}
           as="font"
-          type="font/ttf"
+          type="font/woff2"
           crossOrigin="anonymous"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />

@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { getContent } from "@/lib/data.ar";
 import { getLang } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
-import { DesignCard, SectionHeading } from "@/components/portfolio/designs-gallery";
+import { DesignCard, GRID_IMG_SIZES, SectionHeading } from "@/components/portfolio/designs-gallery";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
 import { LangToggle } from "@/components/portfolio/lang-toggle";
 
@@ -33,7 +33,7 @@ export default async function DesignsPage() {
       <SectionHeading plain={t.websiteWord} accent={t.designsWord} />
       <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-6 px-4 pb-16 sm:px-6 md:grid-cols-2 xl:grid-cols-3 md:pb-24">
         {designs.map((d) => (
-          <DesignCard key={d.slug} design={d} className="w-full" />
+          <DesignCard key={d.slug} design={d} className="w-full" sizes={GRID_IMG_SIZES} />
         ))}
       </div>
     </main>

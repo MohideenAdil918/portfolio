@@ -31,7 +31,7 @@ export async function Blog() {
   const lang = await getLang();
   const t = getUi(lang);
   return (
-    <section id="blog" className="bg-neutral-50 pb-16 dark:bg-black md:pb-24">
+    <section id="blog" className="cv-auto bg-neutral-50 pb-16 dark:bg-black md:pb-24">
       <SectionHeading plain={t.latest} accent={t.notes} eyebrow={t.journal} />
       <div className="mx-auto grid max-w-[1800px] grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 xl:grid-cols-3">
         {getLatestPostsL(3, lang).map((p) => (

@@ -23,6 +23,15 @@ export interface ShowcaseProject {
 /** Design screenshots live in the Cloudflare R2 bucket "portfolio-designs" (source files: public/images/designs/). */
 export const DESIGN_IMG_BASE = `${ASSET_BASE}/images/designs`;
 
+/** Pre-generated width variants sit next to each original: desktop.webp -> desktop-560.webp. */
+export const DESKTOP_WIDTHS = { widths: [360, 560, 800], full: 1440 };
+export const SCREEN_WIDTHS = { widths: [240, 320], full: 562 };
+
+/** srcset for an original `.webp` and its `-<w>.webp` variants (the original is the largest candidate). */
+export function imgSrcSet(url: string, { widths, full }: { widths: number[]; full: number }) {
+  return [...widths.map((w) => `${url.replace(/\.webp$/, `-${w}.webp`)} ${w}w`), `${url} ${full}w`].join(", ");
+}
+
 export const showcase: ShowcaseProject[] = [
   {
     id: "halvard",

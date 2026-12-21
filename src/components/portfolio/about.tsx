@@ -118,7 +118,7 @@ export function About() {
   const { aboutIntro } = useContent();
   const t = useUi();
   return (
-    <section className="relative w-full z-30 mt-12 md:mt-20 px-4 sm:px-6 lg:px-8" id="about">
+    <section className="cv-auto relative w-full z-30 mt-12 md:mt-20 px-4 sm:px-6 lg:px-8" id="about">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         {/* 3D carousel */}
         <div className="flex justify-center">

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import type { Design } from "@/lib/designs";
+import { DESKTOP_WIDTHS, SCREEN_WIDTHS, imgSrcSet, type Design } from "@/lib/designs";
 import { useContent, useLang, useUi } from "./lang-provider";
 import { PhoneMock } from "./phone-mock";
 import { ShowAllLink } from "./show-all-link";
@@ -18,10 +18,12 @@ export function SectionHeading({ plain, accent, eyebrow }: { plain?: string; acc
   const { designsIntro } = useContent();
   plain ??= designsIntro.headingPlain;
   accent ??= designsIntro.headingAccent;
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref); // the glow only pulses while on screen
   return (
-    <div className="w-full text-center relative pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-10 md:pb-12">
+    <div ref={ref} className="w-full text-center relative pt-8 sm:pt-12 md:pt-16 pb-8 sm:pb-10 md:pb-12">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 sm:w-75 sm:h-75 md:w-100 md:h-100 opacity-20 pointer-events-none">
-        <div className="absolute inset-0 rounded-full bg-linear-to-r from-purple-500/30 to-blue-500/30 blur-[60px] animate-pulse" />
+        <div className={`absolute inset-0 rounded-full bg-linear-to-r from-purple-500/30 to-blue-500/30 blur-[60px] motion-reduce:animate-none ${visible ? "animate-pulse" : ""}`} />
       </div>
       <div className="relative flex flex-col items-center px-4">
         {eyebrow && (
@@ -42,7 +44,7 @@ export function SectionHeading({ plain, accent, eyebrow }: { plain?: string; acc
   );
 }
 
-function BrowserFrame({ src, alt }: { src: string; alt: string }) {
+function BrowserFrame({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
   return (
     <div className="overflow-hidden rounded-xl bg-[#1a1a1a] ring-1 ring-white/10 shadow-2xl">
       <div className="flex items-center gap-1.5 px-3 py-2 bg-[#222]">
@@ -52,6 +54,8 @@ function BrowserFrame({ src, alt }: { src: string; alt: string }) {
       </div>
       <img
         src={src}
+        srcSet={imgSrcSet(src, DESKTOP_WIDTHS)}
+        sizes={sizes}
         alt={alt}
         width={1440}
         height={900}
@@ -64,9 +68,24 @@ function BrowserFrame({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+/* rendered width of the screenshot inside a card (card width minus its padding) */
+const TRACK_IMG_SIZES = "(min-width: 1024px) 552px, (min-width: 768px) 472px, (min-width: 640px) calc(70vw - 88px), calc(82vw - 64px)";
+export const GRID_IMG_SIZES =
+  "(min-width: 1280px) calc((100vw - 96px) / 3 - 88px), (min-width: 768px) calc((100vw - 72px) / 2 - 88px), (min-width: 640px) calc(100vw - 136px), calc(100vw - 96px)";
+const APP_SCREEN_SIZES = "(min-width: 640px) 138px, 106px";
+
 const TRACK_WIDTH = "w-[82vw] sm:w-[70vw] md:w-[560px] lg:w-[640px] shrink-0 snap-center";
 
-export function DesignCard({ design, className = TRACK_WIDTH }: { design: Design; className?: string }) {
+export function DesignCard({
+  design,
+  className = TRACK_WIDTH,
+  sizes = TRACK_IMG_SIZES,
+}: {
+  design: Design;
+  className?: string;
+  /** `sizes` hint for the website screenshot, matching how wide the card is laid out */
+  sizes?: string;
+}) {
   const t = useUi();
   const { lang } = useLang();
   return (
@@ -86,12 +105,12 @@ export function DesignCard({ design, className = TRACK_WIDTH }: { design: Design
         {design.kind === "app" ? (
           <div className="flex justify-center gap-4">
             {[design.image, ...(design.screens ?? [])].slice(0, 2).map((src) => (
-              <PhoneMock key={src} image={src} compact hover={false} className="w-28 sm:w-36 aspect-[9/19]" />
+              <PhoneMock key={src} image={src} imageSizes={APP_SCREEN_SIZES} compact hover={false} className="w-28 sm:w-36 aspect-[9/19]" />
             ))}
           </div>
         ) : (
-          <div className="transition-transform duration-500 group-hover:scale-[1.02]">
-            <BrowserFrame src={design.image} alt={t.desktopPreview(design.name)} />
+          <div className="transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            <BrowserFrame src={design.image} alt={t.desktopPreview(design.name)} sizes={sizes} />
           </div>
         )}
       </div>
@@ -139,16 +158,22 @@ function PinnedTrack() {
   const [distance, setDistance] = useState(0);
 
   useEffect(() => {
-    const measure = () => {
-      if (trackRef.current) setDistance(Math.max(0, trackRef.current.scrollWidth - window.innerWidth));
-    };
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => setDistance(Math.max(0, track.scrollWidth - window.innerWidth));
     measure();
+    // observe the track (not just window resize) so fonts/images settling re-measure once, not per frame
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const smooth = useSpring(scrollYProgress, { damping: 30, stiffness: 100, mass: 0.5 });
+  const smooth = useSpring(scrollYProgress, { damping: 30, stiffness: 100, mass: 0.5, restDelta: 0.0005 });
   const x = useTransform(smooth, [0, 1], [0, -distance]);
 
   return (

@@ -27,7 +27,7 @@ export function Process() {
   useMotionValueEvent(scrollYProgress, "change", (v) => reduced && track.current?.style.setProperty("--progress", String(v)));
 
   return (
-    <section id="process" className={`${refSection}`}>
+    <section id="process" className={`cv-auto ${refSection}`}>
       <div className="mb-[clamp(48px,6vw,88px)] grid gap-7 min-[900px]:grid-cols-[minmax(0,1.35fr)_minmax(0,.9fr)] min-[900px]:items-end min-[900px]:gap-16">
         <h2 className={`${refHeading} max-w-[15ch]`}>
           <SplitWords text={processIntro.headingPlain} />

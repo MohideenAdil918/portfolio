@@ -103,6 +103,9 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
     let raf = 0;
     let isIntersecting = true;
     const theta = 0.3;
+    /* lighter globe on small screens: fewer land samples, lower DPR */
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    let lastKey = "";
     const glowRef = { current: glowForTheme() };
     const mo = new MutationObserver(() => {
       glowRef.current = glowForTheme();
@@ -114,14 +117,14 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
       widthRef.current = w;
       if (w > 0 && !globe) {
         globe = createGlobe(canvas, {
-          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2),
           width: w * 2,
           height: w * 2,
           phi: basePhiRef.current,
           theta,
           dark: 1,
           diffuse: 5,
-          mapSamples: 16000,
+          mapSamples: small ? 9000 : 16000,
           mapBrightness: 6,
           baseColor: [0.1, 0.1, 0.1],
           markerColor: [1, 1, 1],
@@ -143,6 +146,14 @@ export function CobeGlobe({ activeLocation }: { activeLocation: string }) {
       ensureGlobe();
       if (globe && widthRef.current > 0) {
         const phi = basePhiRef.current + dragOffsetRef.current;
+        /* idle globe: skip redraw + label writes when nothing changed */
+        const g = glowRef.current;
+        const key = `${phi}|${widthRef.current}|${g[0]}`;
+        if (key === lastKey) {
+          raf = requestAnimationFrame(loop);
+          return;
+        }
+        lastKey = key;
         globe.update({
           phi,
           width: widthRef.current * 2,

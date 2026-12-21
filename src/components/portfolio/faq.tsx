@@ -16,7 +16,7 @@ export function Faq() {
   const { faqIntro, faqs } = useContent();
   const reduced = useReducedMotion();
   return (
-    <section id="faq" className={`${refSection} grid gap-12 min-[960px]:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] min-[960px]:gap-20`}>
+    <section id="faq" className={`cv-auto ${refSection} grid gap-12 min-[960px]:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] min-[960px]:gap-20`}>
       <div className="grid content-start justify-items-start gap-5 min-[960px]:sticky min-[960px]:top-[116px] min-[960px]:self-start">
         <h2 className={`${refHeading} max-w-[10ch]`}>
           <SplitWords text={faqIntro.headingPlain} />

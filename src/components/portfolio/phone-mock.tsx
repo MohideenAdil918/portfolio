@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { SCREEN_WIDTHS, imgSrcSet } from "@/lib/designs";
 import { ScreenMock, type ScreenType } from "./screen-mock";
 
 /* ------------------------------------------------------------------ */
@@ -16,6 +17,7 @@ export function PhoneMock({
   compact = false,
   hover = true,
   image,
+  imageSizes,
   children,
 }: {
   screen?: ScreenType;
@@ -25,9 +27,12 @@ export function PhoneMock({
   hover?: boolean;
   /** real screenshot; replaces the drawn screen mock */
   image?: string;
+  /** `sizes` hint; when set the screenshot loads its smaller width variants via srcset */
+  imageSizes?: string;
   /** live content (e.g. an iframe); replaces the screenshot and drawn mock */
   children?: ReactNode;
 }) {
+  const reduced = useReducedMotion();
   const iOuter = compact ? "rounded-[14px]" : "rounded-[28px]";
   const iInner = compact ? "rounded-[12px]" : "rounded-[24px]";
   const padding = compact ? "2px" : "3px";
@@ -76,7 +81,7 @@ export function PhoneMock({
       {/* screen */}
       <div className={`relative w-full h-full overflow-hidden ${iInner} bg-black`} style={{ border: "1px solid rgba(0,0,0,0.8)" }}>
         {children ?? (image ? (
-          <img src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" draggable={false} />
+          <img src={image} srcSet={imageSizes ? imgSrcSet(image, SCREEN_WIDTHS) : undefined} sizes={imageSizes} width={562} height={1215} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" draggable={false} />
         ) : (
           <ScreenMock type={screen} accent={accent} />
         ))}
@@ -93,7 +98,7 @@ export function PhoneMock({
     </>
   );
 
-  if (!hover) {
+  if (!hover || reduced) {
     return (
       <div className={`relative ${className}`} style={{ padding }}>
         {inner}

@@ -7,72 +7,72 @@
 
 @font-face {
   font-family: "Outfit";
-  src: url("https://cdn.mohideenadil.com/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/Outfit-VariableFont_wght.woff2?v=2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Clash Display";
-  src: url("https://cdn.mohideenadil.com/fonts/ClashDisplay-Variable.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/ClashDisplay-Variable.woff2?v=2") format("woff2");
   font-weight: 200 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-Regular.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-Regular.woff2?v=2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-RegularItalic.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-RegularItalic.woff2?v=2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Nyght Serif";
-  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-MediumItalic.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/NyghtSerif-MediumItalic.woff2?v=2") format("woff2");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Fjalla One";
-  src: url("https://cdn.mohideenadil.com/fonts/FjallaOne-Regular.ttf") format("truetype");
+  src: url("https://cdn.mohideenadil.com/fonts/FjallaOne-Regular.woff2?v=2") format("woff2");
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Regular.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Regular.woff2?v=2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Medium.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Medium.woff2?v=2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Bold.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Bold.woff2?v=2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Cabinet Grotesk";
-  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Extrabold.woff2") format("woff2");
+  src: url("https://cdn.mohideenadil.com/fonts/CabinetGrotesk-Extrabold.woff2?v=2") format("woff2");
   font-weight: 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Autography";
-  src: url("https://cdn.mohideenadil.com/fonts/Autography.otf") format("opentype");
+  src: url("https://cdn.mohideenadil.com/fonts/Autography.woff2?v=2") format("woff2");
   font-display: swap;
 }
 
@@ -429,6 +429,7 @@ html.page-transition .liquid-glass-bend {
 
 .animate-marquee {
   animation: marquee var(--duration, 30s) linear infinite;
+  animation-play-state: var(--marquee-state, running);
 }
 
 .animate-fade-up {
@@ -757,4 +758,15 @@ html[dir="rtl"] .italic {
 @media (prefers-reduced-motion: reduce) {
   .emap .emap-pin-in { opacity: 1; transform: none; animation: none !important; }
   .emap .emap-pulse { animation: none; }
+}
+
+/* perf: CSS replacement for the looping framer opacity pulse (compositor-only) */
+@keyframes soft-pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+.animate-soft-pulse { animation: soft-pulse 2s ease-in-out infinite; }
+
+/* perf: skip style/layout/paint of below-the-fold sections until they near the viewport */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-pulse { animation: none; opacity: 0.6; }
 }

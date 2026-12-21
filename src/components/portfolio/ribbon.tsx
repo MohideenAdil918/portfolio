@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useContent, useUi } from "./lang-provider";
 import { asset } from "@/lib/asset";
 
@@ -37,8 +38,21 @@ function MarqueeRow() {
 }
 
 export function RibbonMarquee() {
+  const ref = useRef<HTMLElement>(null);
+
+  /* pause the CSS marquee while off-screen (no off-screen style/paint work) */
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      el.style.setProperty("--marquee-state", e.isIntersecting ? "running" : "paused");
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section className="relative w-full z-30 my-20 py-10">
+    <section ref={ref} className="relative w-full z-30 my-20 py-10">
       <div className="z-0 translate-y-10 rotate-6 bg-gradient-to-r from-red-600 to-red-700 py-4 opacity-60 md:rotate-3 lg:translate-y-16 lg:py-8" />
       <div className="z-2 -mx-1 flex -rotate-3 items-center justify-center overflow-x-clip bg-gradient-to-r from-red-600 to-red-700 py-1.5 lg:py-3">
         <div

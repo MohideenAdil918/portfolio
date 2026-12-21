@@ -14,7 +14,7 @@ import { ArrowUpRight, MousePointer2, MessageCircle } from "lucide-react";
 import type { profile as profileEn } from "@/lib/data";
 import { useContent, useLang, useUi } from "./lang-provider";
 import { asset } from "@/lib/asset";
-import { showcase } from "@/lib/designs";
+import { imgSrcSet, showcase } from "@/lib/designs";
 
 const phone = (id: string) => showcase.find((p) => p.id === id)?.mobile1 ?? "";
 import { GlassPin } from "./glass-icons";
@@ -722,7 +722,7 @@ function FounderPhoneFrame({
           className={`absolute ${notchTop} left-1/2 -translate-x-1/2 ${notchW} ${notchH} bg-black rounded-full z-20`}
           style={{ boxShadow: "inset 0 1px 2px rgba(0,0,0,0.8)" }}
         />
-        <img src={src} alt={alt} width={260} height={560} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" draggable={false} />
+        <img src={src} srcSet={imgSrcSet(src, { widths: [240, 480], full: 780 })} sizes="(min-width:1024px) 165px, 90px" alt={alt} width={260} height={560} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" draggable={false} />
         <div className="absolute inset-0 bg-gradient-to-br from-white/6 via-transparent to-transparent pointer-events-none" />
       </div>
     </div>
@@ -800,13 +800,13 @@ function FounderCell() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <motion.span animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>
+            <span className="animate-soft-pulse inline-block">
               &lt;
-            </motion.span>{" "}
+            </span>{" "}
             {t.crafting}{" "}
-            <motion.span animate={{ opacity: [0.4, 0.8, 0.4] }} transition={{ duration: 2, repeat: Infinity }}>
+            <span className="animate-soft-pulse inline-block">
               /&gt;
-            </motion.span>
+            </span>
           </motion.p>
         </div>
 
