@@ -12,3 +12,6 @@ public/*.svg
 public/*/
 r2-source/
 .reanimate/
+.open-next/
+.wrangler/
+.playwright-mcp/
